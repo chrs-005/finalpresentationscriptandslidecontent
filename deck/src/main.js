@@ -30,10 +30,10 @@ const raised = (await parsed()).slice(0, 4).map(g => bakeSitting(g, 'raise'));
 const prof = bakeSitting((await parsed())[13], 'point');
 const ctx = { H, U, env, variants, raised, prof };
 
-const builders = { hall: S.hallSet, tiles: S.tileSet, stack: S.stackSet, graph: S.graphSet, hero: S.heroSet, cube: S.cubeSet, podiums: S.podiumSet, seatmap: S.seatmapSet, timeline: S.timelineSet };
+const builders = { hall: S.hallSet, tiles: S.tileSet, stack: S.stackSet, graph: S.graphSet, hero: S.heroSet, cube: S.cubeSet, podiums: S.podiumSet, seatmap: S.seatmapSet, timeline: S.timelineSet, skyline: S.skylineSet };
 const sets = {};
 for (const [k, f] of Object.entries(builders)) { const s = f(ctx); s.group.visible = false; scene.add(s.group); sets[k] = s; }
-const anchors = { ...sets.hall.anchors, ...(sets.tiles.anchors || {}) };
+const anchors = { ...sets.hall.anchors, ...(sets.tiles.anchors || {}), ...(sets.skyline.anchors || {}) };
 const K = SLIDES.map(s => ({ set: s.set, p: s.p || {}, fog: s.fog ?? 0.03, drift: s.drift ?? 1, ...s.cam(anchors) }));
 
 // ---------------- camera + transitions ----------------

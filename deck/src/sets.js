@@ -751,3 +751,43 @@ export function timelineSet(ctx) {
   const flows = [road.material, road2.material];
   return { group: g, enter() { }, update(t) { flows.forEach(m => m.uniforms.uTime.value = t); const u = (t * 0.06) % 1; dot.position.copy(curve.getPoint(u)).add(V(0, 0.05, 0)); mons.forEach((m, i) => m.position.y = m.userData.h / 2 + 0.05 + Math.sin(t + i) * 0.03); } };
 }
+
+// =====================================================================================
+// SKYLINE — every algorithm as a glass tower, grouped by family; height = witness quality
+// =====================================================================================
+export const SKY = [["Baseline", "Loudest signal", 81], ["Spectral", "Classical MDS", 51], ["Spectral", "Classical MDS + offsets", 48], ["Spectral", "Laplacian eigenmap", 62], ["Spectral", "Diffusion map", 64], ["Spectral", "Double-centred spectral", 61], ["Stress & graph", "Weighted MDS", 88], ["Stress & graph", "Weighted MDS + offsets", 87], ["Stress & graph", "Non-metric MDS", 87], ["Stress & graph", "Isomap", 78], ["Stress & graph", "Spring layout", 84], ["Stress & graph", "t-SNE", 84], ["Metric embedding", "Bourgain", 50], ["Metric embedding", "Min-distortion SDP", 86], ["Convex SDP", "SDP (L1)", 75], ["Convex SDP", "SDP + offsets", 87], ["MLE", "MLE + offsets", 93], ["MLE", "Student-t + offsets", 93], ["MLE", "Robust (Huber) + offsets", 93], ["MLE", "Blocked-link mixture", 92]];
+export function skylineSet(ctx) {
+  const { H, env } = ctx; const g = new THREE.Group(); lightRig(g, 0.25);
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0x04050c, roughness: 0.25, metalness: 0.6, envMap: env, envMapIntensity: 0.15 })); fl.rotation.x = -Math.PI / 2; g.add(fl);
+  const grid = new THREE.GridHelper(40, 80, 0x2a2f60, 0x15183a); grid.position.y = 0.002; grid.material.transparent = true; grid.material.opacity = 0.35; g.add(grid);
+  const fams = [...new Set(SKY.map(r => r[0]))];
+  const W = 0.5, GAP = 0.14, FG = 0.9; let x = 0; const towers = []; const famX = {};
+  fams.forEach(f => { const list = SKY.filter(r => r[0] === f); const x0 = x; list.forEach(r => { towers.push({ f, n: r[1], v: r[2], x: x + W / 2 }); x += W + GAP; }); famX[f] = [x0, x - GAP]; x += FG; });
+  const total = x - FG; towers.forEach(t => t.x -= total / 2); for (const f in famX) famX[f] = famX[f].map(v => v - total / 2);
+  const hOf = v => Math.max(0.15, (v - 40) / 55 * 3.6);
+  const label = (txt, col, w = 512, h = 128, fs = 64, weight = 600) => { const tx = H.canvasTex(w, h, (c) => { c.fillStyle = col; c.font = `${weight} ${fs}px Inter, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, w / 2, h / 2); });
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, depthWrite: false, toneMapped: false })); sp.scale.set(w / h * 0.46, 0.46, 1); return sp; };
+  const win = towers.reduce((a, b) => (b.v > a.v || (b.v === a.v && b.n === 'MLE + offsets')) ? b : a);
+  towers.forEach(t => {
+    const h = hOf(t.v), isWin = t === win, isMLE = t.f === 'MLE';
+    const geo = new RoundedBoxGeometry(W, h, W, 3, 0.04); geo.translate(0, h / 2, 0);
+    const c = isWin ? new THREE.Color(0x2ff3e0) : new THREE.Color().setHSL(0.72 - (t.v - 45) / 50 * 0.1, 0.65, 0.45 + (t.v - 45) / 50 * 0.12);
+    const mat = new THREE.MeshPhysicalMaterial({ color: c, transparent: true, opacity: isWin ? 0.55 : 0.32, roughness: 0.15, metalness: 0.1, envMap: env, envMapIntensity: 0.5, emissive: c, emissiveIntensity: isWin ? 0.45 : 0.08, depthWrite: false });
+    const m = new THREE.Mesh(geo, mat); m.position.x = t.x; g.add(m);
+    const e = H.edges(geo, isWin ? 0x9ffcf3 : (isMLE ? 0x8fe8ff : 0xa58cff), isWin ? 1.6 : 0.6, 20); e.position.x = t.x; g.add(e);
+    const cap = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.92, W * 0.92), new THREE.MeshBasicMaterial({ color: c.clone().multiplyScalar(isWin ? 2.2 : 0.9), toneMapped: false })); cap.rotation.x = -Math.PI / 2; cap.position.set(t.x, h + 0.003, 0); g.add(cap);
+    const pl = label(t.v + '%', isWin ? '#2ff3e0' : '#c9d0ff', 256, 128, isWin ? 76 : 60, isWin ? 700 : 500); pl.position.set(t.x, h + 0.3, 0); if (isWin) pl.scale.multiplyScalar(1.5); g.add(pl);
+    t.h = h; t.mesh = m; t.edge = e; t.cap = cap; t.lab = pl; t.isWin = isWin; t.op = mat.opacity;
+  });
+  fams.forEach(f => { const [a, b] = famX[f]; const sp = label(f, f === 'MLE' ? '#2ff3e0' : '#b9a2ff', 768, 128, 54); sp.position.set((a + b) / 2, 0.2, 1.1); sp.scale.multiplyScalar(1.25); g.add(sp);
+    const bar = new THREE.Mesh(new THREE.PlaneGeometry(b - a + 0.2, 0.03), new THREE.MeshBasicMaterial({ color: f === 'MLE' ? new THREE.Color(0.4, 1.8, 1.7) : new THREE.Color(0.45, 0.35, 0.95), toneMapped: false })); bar.rotation.x = -Math.PI / 2; bar.position.set((a + b) / 2, 0.004, 0.55); g.add(bar); });
+  // winner beam + base ring
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 6, 8, 1, true), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.6, 2.2, 2.0), transparent: true, opacity: 0.5, toneMapped: false, depthWrite: false })); beam.position.set(win.x, win.h + 3.2, 0); g.add(beam);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.56, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.5, 2.2, 2.0), toneMapped: false, transparent: true, side: THREE.DoubleSide, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.set(win.x, 0.01, 0); g.add(ring);
+  const wl = new THREE.PointLight(0x2ff3e0, 6, 5); wl.position.set(win.x, win.h + 0.6, 0.6); g.add(wl);
+  const famLabs = g.children.filter(o => o.isSprite && !towers.some(t => t.lab === o)); let focT = 0, focA = 0;
+  return { group: g, anchors: { winTop: V(win.x, win.h, 0) }, enter(p = {}) { focT = p.focus === 'win' ? 1 : 0; },
+    update(t) { focA += (focT - focA) * 0.05; const k = 1 - focA * 0.9;
+      towers.forEach(tw => { if (tw.isWin) return; tw.mesh.material.opacity = tw.op * k; tw.lab.material.opacity = k; tw.edge.material.opacity = k; tw.edge.material.transparent = true; tw.cap.material.transparent = true; tw.cap.material.opacity = k; });
+      famLabs.forEach(l => l.material.opacity = k); ring.scale.setScalar(1 + ((t * 0.6) % 1) * 1.2); ring.material.opacity = 1 - ((t * 0.6) % 1); beam.material.opacity = 0.35 + 0.15 * Math.sin(t * 2); } };
+}

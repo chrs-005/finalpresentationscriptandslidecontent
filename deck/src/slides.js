@@ -143,26 +143,26 @@ export const SLIDES = [
     cam: a => ({ pos: V(-3.9, 2.5, 6.4), tgt: V(-1.7, 1.25, 0), fov: 42 }),
     html: `
       <h2 data-e>So the model includes the offsets</h2>
-      <div class="eq">M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>‖ + <mark>t<sub>j</sub> + r<sub>i</sub></mark> + ε<sub>ij</sub></div>
+      <div class="eq">M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>‖ + t<sub>j</sub> + r<sub>i</sub> + ε<sub>ij</sub></div>
       <div class="legend"><span data-e><b>M<sub>ij</sub></b> signal phone i hears from phone j</span><span data-e><b>x<sub>i</sub></b> unknown position of phone i</span><span data-e><b>t<sub>j</sub></b> how loud phone j transmits</span><span data-e><b>r<sub>i</sub></b> how well phone i listens</span><span data-e><b>ε<sub>ij</sub></b> noise: bodies, posture, reflections</span></div>
       <p class="note" data-e>Goal: find every x<sub>i</sub> in a unit square, relative positions only.</p>`,
   },
   {
-    id: 'algorithms', layout: 'wide', time: '1:00', set: 'podiums', fog: 0.035,
-    cam: a => ({ pos: V(0, 2.5, 6.6), tgt: V(0, 1.55, 0), fov: 42 }),
+    id: 'algorithms', layout: 'wide', time: '1:00', set: 'skyline', fog: 0.02, bloom: 0.45, bloomTh: 0.4,
+    cam: a => ({ pos: V(0.0, 3.5, 15.2), tgt: V(0.0, 1.45, 0), fov: 42 }),
     html: `
       <h2 data-e>Every major family, on the same data</h2>
-      <div class="chips"><span data-e>Loudest-signal baseline</span><span data-e>Spectral methods</span><span data-e>Stress &amp; graph embedding (MDS)</span><span data-e>Metric embedding</span><span data-e>Convex SDP relaxation</span><span class="hl" data-e>Maximum likelihood + offsets</span></div>`,
+      <p class="note" data-e>Each tower is one algorithm. Height = witness quality (share of the 5 classmates we ask who are among your nearest).</p>`,
   },
   {
-    id: 'results', layout: 'left', time: '1:45', set: 'tiles', fog: 0.03,
-    cam: a => ({ pos: V(-6.2, 4.0, 6.0), tgt: V(-2.8, 0.2, 0.4), fov: 40 }),
+    id: 'results', layout: 'left', time: '1:45', set: 'skyline', fog: 0.02, bloom: 0.45, bloomTh: 0.4, p: { focus: 'win' },
+    cam: a => ({ pos: at(a.winTop, -1.2, 1.2, 4.6), tgt: at(a.winTop, -1.7, -0.9, 0), fov: 40 }),
     html: `
       <div class="big" data-e>93%</div>
       <div class="tag" data-e>Witness quality</div>
       <h2 class="sub" data-e>of the 5 classmates we ask about you are among your nearest</h2>
       <div class="rule"><b data-e>A pick counts</b><span data-e>if it sits at most <em>1 m farther from you</em> than your 5th-closest classmate (≈ two seats)</span></div>
-      <div class="bars">${bar('Loudest signal', 80)}${bar('Weighted MDS + offsets', 87)}${bar('MLE + offsets', 93, 1)}</div>
+      <div class="bars">${bar('Loudest signal', 81)}${bar('Weighted MDS + offsets', 87)}${bar('MLE + offsets', 93, 1)}</div>
       <p class="note" data-e>Strict, no tolerance: your 5 nearest found in our top 7: MLE <b>76%</b> vs 65% and 62%.</p>`,
   },
   {
