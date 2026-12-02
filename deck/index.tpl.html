@@ -105,6 +105,17 @@ h2.sub{font-size:clamp(20px,1.9vw,28px);margin:8px 0 20px;font-weight:500}
 table.lit td.y{color:var(--cyan);text-align:center}table.lit td.n{color:var(--red);opacity:.8;text-align:center}table.lit th{text-align:center}table.lit th:first-child{text-align:left}
 .steps small{display:block;color:var(--dim);font-size:13.5px;margin-top:3px}.steps em{font-style:normal;color:#fff;font-weight:600}
 code{font-family:"JetBrains Mono",monospace;color:var(--cyan);font-size:.9em}
+
+#brand{position:fixed;z-index:20;font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:rgba(154,163,199,.75);white-space:nowrap;pointer-events:none}
+#brand.big{color:#c9d0ff}
+#brand.anim{transition:left .9s cubic-bezier(.65,0,.35,1),top .9s cubic-bezier(.65,0,.35,1),color .9s}
+.brand-ph{visibility:hidden;font-size:12px}
+#num{position:fixed;z-index:20;right:clamp(28px,5vw,88px);bottom:22px;font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;font-size:11px;color:rgba(154,163,199,.7);pointer-events:none}
+body.clean #brand,body.clean #num{opacity:0}
+.s-cover .panel{max-width:min(1150px,72vw)!important}
+.s-cover h1.title{font-size:clamp(52px,6.1vw,118px);line-height:.98;max-width:none;white-space:nowrap}
+.s-cover .subtitle{font-size:clamp(19px,1.7vw,26px);max-width:60ch}
+.s-cover .meta{gap:56px}
 </style>
 </head>
 <body>
