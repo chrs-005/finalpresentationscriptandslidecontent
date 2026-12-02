@@ -45,7 +45,7 @@ export const SLIDES = [
       <ul class="pts">${pt('y', '<b>Parallel:</b> the whole class at once')}${pt('n', '<b>Transferable:</b> a friend signs the sheet for you')}${pt('n', '<b>Transferable:</b> a photo of the QR gets forwarded')}</ul>`,
   },
   {
-    id: 'origin', layout: 'left', time: '1:00', set: 'hall', fog: 0.02, drift: 0.25, p: { focus: 'pair', dim: 0.85, spot: 1, pair: 1, rings: 0, arcs: 0 },
+    id: 'origin', layout: 'left', time: '1:00', set: 'hall', fog: 0.02, drift: 0.25, bloom: 0.25, bloomTh: 0.7, p: { focus: 'form', dim: 0.82, rings: 0, arcs: 0 },
     cam: a => ({ pos: at(a.pair, -1.1, 0.55, -2.6), tgt: at(a.pair, 0.75, 0.05, 0), fov: 40 }),
     html: `
       <h2 data-e>“Are the seats around you occupied?”</h2>
@@ -76,8 +76,8 @@ export const SLIDES = [
       <ul class="pts">${pt('n', '<b>Raise a hand</b>, a partner reads your number <small>disruptive</small>')}${pt('n', '<b>Live gestures or visual codes</b> <small>disruptive · can be relayed</small>')}${pt('n', '<b>Name who sits near you</b> <small>strangers don’t know names</small>')}${pt('n', '<b>Mutual verification</b>, A confirms B and B confirms A <small>friends cover for each other</small>')}</ul>`,
   },
   {
-    id: 'quiz', layout: 'left', time: '1:15', set: 'hero', fog: 0.045, bloom: 0.3, p: { shield: false, screen: 'quiz', rings: false },
-    cam: a => ({ pos: V(-1.45, 0.35, 3.5), tgt: V(-1.25, 0.05, 0), fov: 40 }),
+    id: 'quiz', layout: 'left', time: '1:15', set: 'hall', fog: 0.14, drift: 0.01, bloom: 0.3, bloomTh: 0.55, p: { focus: 'quiz', dim: 0.92, rings: 0, arcs: 0 },
+    cam: a => ({ pos: a.quizCam, tgt: a.quizTgt, fov: 40 }),
     html: `
       <h2 data-e>A photo quiz: verify others, not yourself</h2>
       <ul class="pts">${pt('a', 'You see a few classmates’ <b>profile pictures</b>')}${pt('a', 'Tap the ones <b>you can see</b> in the room')}${pt('y', 'Your attendance comes from what <b>others</b> report')}</ul>

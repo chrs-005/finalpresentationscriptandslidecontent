@@ -51,31 +51,36 @@ function goTo(i, instant) {
   tr.from = { pos: cur.pos.clone(), tgt: cur.tgt.clone(), fov: cur.fov, fog: scene.fog.density };
   tr.to = to; tr.i = i; tr.t0 = performance.now() / 1000;
   tr.dip = !instant && prev.set !== to.set;
-  tr.dur = instant ? 1e-4 : tr.dip ? 1.9 : 2.3;
+  tr.dur = instant ? 1e-4 : tr.dip ? 1.8 : 2.3;
   tr.swapped = !tr.dip;
   if (!tr.dip) { showSet(to.set, to.p); }
   const sl = SLIDES[i]; bloomT.s = sl.bloom ?? (to.set === 'hall' ? 0.65 : 0.38); bloomT.th = sl.bloomTh ?? (to.set === 'hall' ? 0.28 : 0.42);
   if (instant) { cur.pos.copy(to.pos); cur.tgt.copy(to.tgt); cur.fov = to.fov; scene.fog.density = to.fog; bloom.strength = bloomT.s; bloom.threshold = bloomT.th; }
 }
 const bloomT = { s: 0.65, th: 0.28 };
+const snap = document.getElementById('snap'), snapCtx = snap.getContext('2d');
 function camUpdate(now) {
   const t = Math.min(1, (now - tr.t0) / tr.dur), fr = tr.from, to = tr.to; if (!to) return;
+  dipEl.style.opacity = 0;
   if (tr.dip) {
-    // push into darkness, swap set at black, glide in on the new set
-    dipEl.style.opacity = Math.pow(Math.max(0, 1 - Math.abs(t - 0.45) * 3.0), 1.2).toFixed(3);
-    if (t < 0.45) { const k = ease(t / 0.45); cur.pos.lerpVectors(fr.pos, fr.tgt, k * 0.55); cur.tgt.copy(fr.tgt); cur.fov = fr.fov - k * 6; }
-    else {
-      if (!tr.swapped) { tr.swapped = true; showSet(to.set, to.p); scene.fog.density = to.fog; }
-      const k = ease((t - 0.45) / 0.55); const back = to.pos.clone().sub(to.tgt).multiplyScalar(1.45).add(to.tgt);
-      cur.pos.lerpVectors(back, to.pos, k); cur.tgt.copy(to.tgt); cur.fov = to.fov + (1 - k) * 8;
-    }
+    // cross-scene: freeze the old frame, cross-fade it away while the new scene glides in (no black)
+    if (!tr.swapped) return;
+    const k = ease(t); const back = to.pos.clone().sub(to.tgt).multiplyScalar(1.28).add(to.tgt);
+    cur.pos.lerpVectors(back, to.pos, k); cur.tgt.copy(to.tgt); cur.fov = to.fov + (1 - k) * 6;
+    const f = Math.min(1, t / 0.55), sm = f * f * (3 - 2 * f);
+    snap.style.opacity = (1 - sm).toFixed(3); snap.style.transform = `scale(${(1 + 0.07 * sm).toFixed(4)})`; snap.style.filter = `blur(${(sm * 8).toFixed(1)}px)`;
   } else {
-    dipEl.style.opacity = 0;
+    snap.style.opacity = 0;
     const k = ease(t);
     cur.pos.lerpVectors(fr.pos, to.pos, k); cur.pos.y += Math.sin(k * Math.PI) * Math.min(3, fr.pos.distanceTo(to.pos) * 0.15);
     cur.tgt.lerpVectors(fr.tgt, to.tgt, k); cur.fov = fr.fov + (to.fov - fr.fov) * k;
     scene.fog.density = fr.fog + (to.fog - fr.fog) * k;
   }
+}
+function takeSnap() {
+  const c = renderer.domElement; snap.width = c.width; snap.height = c.height; snapCtx.drawImage(c, 0, 0);
+  snap.style.opacity = 1; snap.style.transform = 'scale(1)'; snap.style.filter = 'blur(0px)';
+  showSet(tr.to.set, tr.to.p); scene.fog.density = tr.to.fog; tr.swapped = true; tr.t0 = performance.now() / 1000;
 }
 
 const ui = initUI({ slides: SLIDES, onGo: i => goTo(i) });
@@ -99,6 +104,7 @@ function frame() {
   camera.fov = cur.fov; camera.updateProjectionMatrix(); camera.lookAt(cur.tgt);
   bloom.strength += (bloomT.s - bloom.strength) * 0.05; bloom.threshold += (bloomT.th - bloom.threshold) * 0.05;
   composer.render();
+  if (tr.dip && !tr.swapped) takeSnap();
   requestAnimationFrame(frame);
 }
 ui.ready(); window.DONE = 1; frame();

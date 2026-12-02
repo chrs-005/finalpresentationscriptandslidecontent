@@ -185,7 +185,32 @@ export function hallSet(ctx) {
   parts.frustumCulled = false; g.add(parts);
   const hsLine = H.tube(hsCurve.getPoints(30), 0.004, H.flowMat(CYAN, 0.8, 0.3)); hsLine.material.uniforms.uA.value = 0; g.add(hsLine);
 
+  // FORM: the dull EECE 331 seat-occupancy form, floating in front of the camera
+  const formG = new THREE.Group(); formG.visible = false; g.add(formG);
+  {
+    const pairM = pa.clone().add(pb).multiplyScalar(0.5), fc = pairM.clone().add(V(-1.1, 0.55, -2.6)), ft = pairM.clone().add(V(0.75, 0.05, 0));
+    const fwd = ft.clone().sub(fc).normalize(), right = fwd.clone().cross(V(0, 1, 0)).normalize(), up = right.clone().cross(fwd).normalize();
+    const tex = H.canvasTex(900, 1100, (x) => {
+      x.fillStyle = '#c9ccd6'; x.fillRect(0, 0, 900, 1100); x.fillStyle = '#7a7f93'; x.fillRect(0, 0, 900, 120);
+      x.fillStyle = '#eef0f5'; x.font = '600 46px Inter, sans-serif'; x.fillText('EECE 331 · Attendance', 50, 78);
+      x.fillStyle = '#3a3e4e'; x.font = '600 44px Inter, sans-serif'; x.fillText('Are the seats around you occupied?', 50, 210);
+      x.fillStyle = '#5c6072'; x.font = '30px Inter, sans-serif'; x.fillText('Name: ____________________   ID: __________', 50, 270);
+      const S = 170, ox = 195, oy = 330; const lab = { '1,0': 'Front', '0,1': 'Left', '2,1': 'Right', '1,2': 'Behind' }, chk = { '1,0': 1, '0,1': 1, '2,1': 0, '1,2': 1 };
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const X = ox + i * (S + 10), Y = oy + j * (S + 10), k = i + ',' + j;
+        x.strokeStyle = '#8a8fa3'; x.lineWidth = 4; x.setLineDash(lab[k] || (i === 1 && j === 1) ? [] : [10, 10]); x.strokeRect(X, Y, S, S); x.setLineDash([]);
+        if (i === 1 && j === 1) { x.fillStyle = '#6a6f84'; x.fillRect(X, Y, S, S); x.fillStyle = '#eef0f5'; x.font = '600 38px Inter, sans-serif'; x.textAlign = 'center'; x.fillText('YOU', X + S / 2, Y + S / 2 + 14); x.textAlign = 'left'; }
+        else if (lab[k]) { x.fillStyle = '#4a4e60'; x.font = '600 30px Inter, sans-serif'; x.textAlign = 'center'; x.fillText(lab[k], X + S / 2, Y + 60); x.textAlign = 'left';
+          x.strokeStyle = '#4a4e60'; x.lineWidth = 4; x.strokeRect(X + S / 2 - 22, Y + 88, 44, 44); if (chk[k]) { x.beginPath(); x.moveTo(X + S / 2 - 14, Y + 110); x.lineTo(X + S / 2 - 3, Y + 122); x.lineTo(X + S / 2 + 16, Y + 96); x.stroke(); } } }
+            x.fillStyle = '#7a7f93'; x.fillRect(560, 960, 290, 80); x.fillStyle = '#eef0f5'; x.font = '600 32px Inter, sans-serif'; x.fillText('Submit', 655, 1010);
+    });
+    const card = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.1), new THREE.MeshBasicMaterial({ map: tex, color: new THREE.Color(0.72, 0.72, 0.75), depthTest: false }));
+    card.position.copy(fc).addScaledVector(fwd, 1.9).addScaledVector(right, 0.5).addScaledVector(up, 0.06); card.lookAt(fc); card.rotateY(-0.22); card.renderOrder = 21;
+    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.98, 1.18), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.45, depthTest: false }));
+    shadow.position.copy(card.position).addScaledVector(fwd, 0.02).addScaledVector(up, -0.02); shadow.quaternion.copy(card.quaternion); shadow.renderOrder = 20;
+    formG.add(shadow, card); formG.userData.card = card; formG.userData.base = card.position.clone();
+  }
   const pv = povViewer(), pt_ = povTarget();
+  let povPhone, karimTex, gridTex2, farMarks, quizCam, quizTgt;
   const povCam = pv.head.clone().add(V(0, 0.32, 0)).add(pt_.head.clone().sub(pv.head).setY(0).normalize().multiplyScalar(0.05));
   const povTgt = (() => { const t0 = pt_.head.clone().add(V(0, 0.15, 0)), d = t0.clone().sub(povCam); d.applyAxisAngle(V(0, 1, 0), 0.24); return povCam.clone().add(d); })();
   {
@@ -203,18 +228,34 @@ export function hallSet(ctx) {
       x.fillStyle = '#2ff3e0'; x.beginPath(); x.roundRect(60, 900, 480, 100, 50); x.fill(); x.fillStyle = '#04151a'; x.font = '600 40px Inter, sans-serif'; x.fillText('I see them', 300, 965);
       x.strokeStyle = 'rgba(200,210,255,.5)'; x.lineWidth = 4; x.beginPath(); x.roundRect(60, 1030, 480, 100, 50); x.stroke(); x.fillStyle = '#c9d0ff'; x.fillText('I don’t', 300, 1095);
     });
-    ph.userData.screen.material.map = tex; ph.userData.screen.material.color.setScalar(0.55);
+    ph.userData.screen.material.map = tex; ph.userData.screen.material.color.setScalar(0.55); povPhone = ph; karimTex = tex;
+    gridTex2 = H.canvasTex(600, 1240, (x) => {
+      const gr = x.createLinearGradient(0, 0, 0, 1240); gr.addColorStop(0, '#0b0d26'); gr.addColorStop(1, '#130b33'); x.fillStyle = gr; x.fillRect(0, 0, 600, 1240);
+      x.fillStyle = '#000'; x.beginPath(); x.roundRect(220, 34, 160, 46, 23); x.fill();
+      x.textAlign = 'center'; x.fillStyle = '#e8ecff'; x.font = '600 46px Inter, sans-serif'; x.fillText('Who do you see?', 300, 190);
+      x.fillStyle = '#8f98c9'; x.font = '28px Inter, sans-serif'; x.fillText('Tap the classmates around you', 300, 236);
+      const cols = ['#c9a27e', '#8d5a3b', '#e0b896', '#6b4a35', '#d9b08c', '#a87452', '#f0c8a8', '#7b5640', '#b98a68'], hair = ['#1b1410', '#3a2618', '#121212', '#5a3a22', '#2a1c14', '#0e0b09', '#6b4a2b', '#1d1d1d', '#402a1a'], sel = [0, 4, 5, 7];
+      for (let k = 0; k < 9; k++) { const cx = 120 + (k % 3) * 180, cy = 380 + Math.floor(k / 3) * 210, r = 72;
+        x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.clip(); x.fillStyle = '#26285a'; x.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+        x.fillStyle = cols[k]; x.beginPath(); x.ellipse(cx, cy + 92, 64, 50, 0, 0, 7); x.fill(); x.beginPath(); x.arc(cx, cy - 6, 30, 0, 7); x.fill();
+        x.fillStyle = hair[k]; x.beginPath(); x.arc(cx, cy - 16, 31, Math.PI, 0); x.fill(); if (k % 3 === 1) { x.fillRect(cx - 31, cy - 18, 12, 40); x.fillRect(cx + 19, cy - 18, 12, 40); } x.restore();
+        const on = sel.includes(k); x.lineWidth = on ? 7 : 3; x.strokeStyle = on ? '#2ff3e0' : 'rgba(150,160,220,.35)'; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke();
+        if (on) { x.fillStyle = '#2ff3e0'; x.beginPath(); x.arc(cx + 52, cy + 52, 20, 0, 7); x.fill(); x.strokeStyle = '#06222a'; x.lineWidth = 6; x.beginPath(); x.moveTo(cx + 42, cy + 52); x.lineTo(cx + 50, cy + 60); x.lineTo(cx + 63, cy + 44); x.stroke(); } }
+      x.fillStyle = '#2ff3e0'; x.beginPath(); x.roundRect(60, 1040, 480, 92, 46); x.fill(); x.fillStyle = '#04151a'; x.font = '600 38px Inter, sans-serif'; x.fillText('Submit', 300, 1100);
+    });
     ph.position.copy(povCam).addScaledVector(fwd, 0.36).addScaledVector(up, -0.1).addScaledVector(right, 0.12);
     ph.lookAt(povCam.clone().addScaledVector(up, 0.12)); povG.add(ph);
+    { const n = povCam.clone().addScaledVector(up, 0.12).sub(ph.position).normalize(); quizCam = ph.position.clone().addScaledVector(n, 0.3).addScaledVector(right, -0.07); quizTgt = ph.position.clone().addScaledVector(right, -0.085); }
+    farMarks = new THREE.Group(); povG.add(farMarks);
     const pl = new THREE.PointLight(0xbfc8ff, 0.6, 1.2); pl.position.copy(ph.position).addScaledVector(fwd, -0.15); povG.add(pl);
     // marker over the far person
     const ring = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.56, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.0, 0.5, 0.7), toneMapped: false, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false }));
-    ring.position.copy(pt_.seat.p).add(V(0, 0.03, 0)); ring.rotation.x = -Math.PI / 2; povG.add(ring);
+    ring.position.copy(pt_.seat.p).add(V(0, 0.03, 0)); ring.rotation.x = -Math.PI / 2; farMarks.add(ring);
     const tagTex = H.canvasTex(512, 256, (x) => { x.fillStyle = 'rgba(40,6,16,.85)'; x.strokeStyle = '#ff4d6d'; x.lineWidth = 8; x.beginPath(); x.roundRect(16, 40, 480, 130, 65); x.fill(); x.stroke();
       x.beginPath(); x.moveTo(236, 170); x.lineTo(256, 210); x.lineTo(276, 170); x.fillStyle = '#ff4d6d'; x.fill();
       x.fillStyle = '#ffd6de'; x.font = '600 64px Inter, sans-serif'; x.textAlign = 'center'; x.fillText('Karim?', 256, 128); });
     const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: tagTex, depthTest: false, transparent: true, toneMapped: false }));
-    tag.scale.set(1.3, 0.65, 1); tag.position.copy(pt_.head).add(V(0, 0.75, 0)); tag.renderOrder = 10; povG.add(tag);
+    tag.scale.set(1.3, 0.65, 1); tag.position.copy(pt_.head).add(V(0, 0.75, 0)); tag.renderOrder = 10; farMarks.add(tag);
   }
   // NEAR: floating 3D Bluetooth badge + links from the target to its nearest classmates
   const nearG = new THREE.Group(); nearG.visible = false; g.add(nearG);
@@ -242,8 +283,9 @@ export function hallSet(ctx) {
     { const o = new THREE.Object3D(); holders.forEach((h, i) => { if (!scanners.includes(h)) return; o.position.copy(h.phone); o.rotation.set(-Math.PI / 2 + 0.85, h.seat.yaw, 0, 'YXZ'); o.scale.setScalar(mode === 'qr' ? 0 : 1); o.updateMatrix(); pScr.setMatrixAt(i, o.matrix); }); pScr.instanceMatrix.needsUpdate = true; }
     const nearC = students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0];
     const nearSet = new Set(students.map(x => [x, x.seat.p.distanceTo(nearC.seat.p)]).sort((a, b) => a[1] - b[1]).slice(0, 6).map(x => x[0]));
-    const farT = povTarget(); povG.visible = mode === 'far'; nearG.visible = mode === 'near';
-    { const v = povViewer(); v.mesh.setMatrixAt(v.k, mode === 'far' ? zero : v.mat); v.mesh.instanceMatrix.needsUpdate = true; }
+    const farT = povTarget(); povG.visible = mode === 'far' || mode === 'quiz'; formG.visible = mode === 'form'; farMarks.visible = mode === 'far'; nearG.visible = mode === 'near';
+    povPhone.userData.screen.material.map = mode === 'quiz' ? gridTex2 : karimTex; povPhone.userData.screen.material.color.setScalar(mode === 'quiz' ? 0.75 : 0.55); povPhone.userData.screen.material.needsUpdate = true;
+    { const v = povViewer(); v.mesh.setMatrixAt(v.k, (mode === 'far' || mode === 'quiz') ? zero : v.mat); v.mesh.instanceMatrix.needsUpdate = true; }
     students.forEach(s => { const f = (mode === 'pair' && (s.seat === pairA || s.seat === pairB)) || (mode === 'near' && nearSet.has(s)) || (mode === 'far' && s === farT) ? 1 : 0; s.mesh.geometry.attributes.aFocus.setX(s.k, f); s.f = f; });
     rollIdx = -1;
     meshes.forEach(m => m.geometry.attributes.aFocus.needsUpdate = true);
@@ -253,7 +295,7 @@ export function hallSet(ctx) {
   }
   return {
     group: g,
-    anchors: { povCam: povCam.clone(), povTgt: povTgt.clone(), near: (students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0]).seat.p.clone(), rogue: rogueSeat.p.clone(), rogueDesk: holders.at(-1).phone.clone(), pair: pa.clone().add(pb).multiplyScalar(0.5), pairHead: pairA.student.head.clone().add(pairB.student.head).multiplyScalar(0.5) },
+    anchors: { quizCam: quizCam.clone(), quizTgt: quizTgt.clone(), povCam: povCam.clone(), povTgt: povTgt.clone(), near: (students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0]).seat.p.clone(), rogue: rogueSeat.p.clone(), rogueDesk: holders.at(-1).phone.clone(), pair: pa.clone().add(pb).multiplyScalar(0.5), pairHead: pairA.student.head.clone().add(pairB.student.head).multiplyScalar(0.5) },
     enter(p = {}) { Object.assign(target, { dim: 0, rings: 1, arcs: 1, rogue: 0, pair: 0, spot: 0, qr: 0 }, p); setFocus(p.focus || 'none'); },
     update(t, dt) {
       const k = 1 - Math.exp(-dt * 2.2);
@@ -272,6 +314,7 @@ export function hallSet(ctx) {
       hemi.intensity = 1.1 * (1 - st.dim * 0.9); key.intensity = 1.3 * (1 - st.dim * 0.85);
       glows.forEach(m => m.color.copy(m.userData.base).multiplyScalar(1 - st.dim * 0.75));
       ringU.uAll.value = st.rings * (1 - st.dim); ringU.uFoc.value = focusMode === 'near' ? 1.6 : st.pair; ringU.uRogue.value = st.rogue;
+      if (formG.visible) { formG.position.y = Math.sin(t * 0.9) * 0.012; }
       if (nearG.visible) { bt.rotation.y = Math.sin(t * 0.8) * 0.45; bt.position.y = nC.seat.p.y + 2.6 + Math.sin(t * 1.3) * 0.08; nearLinks.forEach(m => m.material.uniforms.uTime.value = t); }
       arcU.uA.value = st.arcs * (1 - st.dim * 0.92);
       holders.forEach((h, i) => { const f = h.rogue ? 0 : (h.f || 0); const lit = h.rogue ? (0.15 + st.rogue) : (1 - st.dim * (1 - f) * 0.97); const c = h.rogue ? RED : CYAN; pScr.instanceColor.setXYZ(i, c.r * 1.6 * lit + 0.2 * lit, c.g * 1.6 * lit + 0.2 * lit, c.b * 1.6 * lit + 0.2 * lit); });
