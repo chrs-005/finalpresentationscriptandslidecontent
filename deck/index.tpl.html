@@ -15,6 +15,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#03040a;color:var(--in
 #photo{position:fixed;inset:0;pointer-events:none}
 #photo .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.2s ease,transform 14s linear}
 #photo .ph.on{opacity:1;transform:scale(1.14)}
+#snap{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;opacity:0;transform-origin:50% 50%;will-change:opacity,transform,filter}
 #flash{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,#05121a 0%,#020309 60%)}
 #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(2,3,10,.75) 100%)}
 #slides{position:fixed;inset:0;pointer-events:none}
@@ -149,6 +150,7 @@ h2.huge{font-size:clamp(56px,6.4vw,110px);letter-spacing:-.04em;margin-bottom:10
 </head>
 <body>
 <canvas id="stage" aria-label="3D scene of a lecture hall with Bluetooth-connected phones"></canvas>
+<canvas id="snap"></canvas>
 <div id="photo"></div>
 <div id="vignette"></div>
 <div id="flash"></div>
