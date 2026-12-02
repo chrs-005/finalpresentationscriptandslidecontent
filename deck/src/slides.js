@@ -112,12 +112,23 @@ export const SLIDES = [
       <div class="callout"><p data-e>One link can’t tell you who is close. <b>All links together might.</b></p></div>`,
   },
   {
+    id: 'matrix', layout: 'left', time: '1:00', set: 'seatmap', fog: 0.03,
+    cam: a => ({ pos: V(-0.6, 2.7, 3.6), tgt: V(1.2, 1.9, -2.4), fov: 42 }),
+    html: `
+      <h2 data-e>So what’s the fix? Use every link.</h2>
+      <ol class="steps"><li><b>1</b><span data-e><em>Everyone transmits and listens</em> at the same time</span></li>
+      <li><b>2</b><span data-e>→ a full <em>matrix of RSSI readings</em>: who hears whom, and how loud</span></li>
+      <li><b>3</b><span data-e><em>Reconstruct the class layout</em> from it, accurately enough</span></li>
+      <li><b>4</b><span data-e>→ <em>proximity sets</em>: ask the right classmates about you</span></li></ol>
+      <p class="note" data-e>We don’t need exact seats, only who sits near whom.</p>`,
+  },
+  {
     id: 'classtest', layout: 'left', time: '1:00', set: 'seatmap', fog: 0.03,
     cam: a => ({ pos: V(-3.8, 6.0, 6.4), tgt: V(-0.7, 1.1, -0.6), fov: 44 }),
     html: `
-      <h2 data-e>Every phone broadcasts and listens</h2>
-      <ul class="pts">${pt('a', 'Phones advertise their seat code (<code>ATT_B3</code>)')}${pt('a', 'Each phone records everyone it hears for 10 s')}${pt('a', 'True seats used <b>only to grade</b>, never as input')}</ul>
-      <div class="stats"><div><b data-e>39</b><span data-e>phones</span></div><div><b data-e>1,165</b><span data-e>directed readings</span></div><div><b data-e>0</b><span data-e>anchors or room layout</span></div></div>`,
+      <h2 data-e>We tested it in a real class</h2>
+      <ul class="pts">${pt('a', 'ALH lecture hall, Prof. Bazzi’s class')}${pt('a', 'Phones advertise their seat code (<code>ATT_B3</code>)')}${pt('a', 'Each phone records everyone it hears for 10 s')}${pt('a', 'True seats used <b>only to grade</b>, never as input')}</ul>
+      <div class="stats"><div><b data-e>39</b><span data-e>phones (seats)</span></div><div><b data-e>35</b><span data-e>phones that listened</span></div><div><b data-e>1,165</b><span data-e>directed readings</span></div><div><b data-e>0</b><span data-e>anchors or room layout</span></div></div>`,
   },
   {
     id: 'model', layout: 'left', time: '1:30', set: 'cube', fog: 0.03,
