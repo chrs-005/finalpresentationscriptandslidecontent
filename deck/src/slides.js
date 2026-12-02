@@ -90,12 +90,20 @@ export const SLIDES = [
       <p class="note" data-e>A friend can carry your phone, but they can’t make others see your face.</p>`,
   },
   {
-    id: 'far', layout: 'left', time: '1:00', set: 'hall', fog: 0.02, drift: 0.3, p: { focus: 'near', dim: 0.85, spot: 1, rings: 1, arcs: 0 },
-    cam: a => ({ pos: at(a.near, 2.0, 6.8, 7.2), tgt: at(a.near, -2.2, 0.0, -0.6), fov: 46 }),
+    id: 'far', layout: 'left', time: '0:40', set: 'hall', bloom: 0.35, bloomTh: 0.5, fog: 0.012, drift: 0.04, p: { focus: 'far', dim: 0.55, spot: 1, rings: 0, arcs: 0 },
+    cam: a => ({ pos: a.povCam, tgt: a.povTgt, fov: 52 }),
     html: `
       <div class="kicker" data-e>BUT WHAT IF THEY SIT FAR AWAY?</div>
+      <h2 data-e>You can’t verify someone you can’t see</h2>
+      <ul class="pts">${pt('n', 'The quiz may ask about someone <b>across the hall</b>')}${pt('n', 'Your answer is then a <b>guess</b>, not evidence')}</ul>`,
+  },
+  {
+    id: 'near', layout: 'left', time: '0:50', set: 'hall', fog: 0.02, drift: 0.3, p: { focus: 'near', dim: 0.85, spot: 1, rings: 1, arcs: 0 },
+    cam: a => ({ pos: at(a.near, 2.0, 6.8, 7.2), tgt: at(a.near, -2.2, 0.0, -0.6), fov: 46 }),
+    html: `
+      <div class="kicker" data-e>THE FIX: BLUETOOTH</div>
       <h2 data-e>Only ask classmates who can see you</h2>
-      <ul class="pts">${pt('n', 'A random classmate across the room can’t tell if you’re there')}${pt('y', '<b>Bluetooth:</b> phones hear nearby phones, so we ask your neighbours')}${pt('a', 'It only chooses <b>who gets asked</b>, it never proves presence')}</ul>`,
+      <ul class="pts">${pt('y', 'Phones hear nearby phones, so we ask <b>your neighbours</b>')}${pt('a', 'It only chooses <b>who gets asked</b>, it never proves presence')}</ul>`,
   },
   {
     id: 'pilot', layout: 'left', time: '1:15', set: 'hall', fog: 0.02, drift: 0.3, p: { focus: 'rogue', dim: 0.9, spot: 1, rogue: 1, rings: 1.2, arcs: 0 },

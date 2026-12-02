@@ -119,6 +119,10 @@ export function hallSet(ctx) {
   // ---- QR attendance scene: professor, QR on screen, students scanning ----
   const { raised, prof } = ctx;
   const qrGroup = new THREE.Group(); qrGroup.visible = false; g.add(qrGroup);
+  // POV: a student looking at the quiz on their phone; the person asked about sits far away
+  const povViewer = () => students.find(x => x.seat.r === 5 && x.seat.s === 2) || students[0];
+  const povTarget = () => students.find(x => x.seat.r === 1 && x.seat.s === 9) || students.at(-1);
+  const povG = new THREE.Group(); povG.visible = false; g.add(povG);
   const scanners = students.filter(s => scanSeats.includes(s.seat));
   const mkClay = (geo) => { const gg = geo.clone(); gg.setAttribute('aFocus', new THREE.InstancedBufferAttribute(new Float32Array([1]), 1)); gg.setAttribute('aSeed', new THREE.InstancedBufferAttribute(new Float32Array([0.4]), 1)); const im = new THREE.InstancedMesh(gg, clay, 1); im.frustumCulled = false; return im; };
   const qrTex = H.canvasTex(512, 512, (x) => { x.fillStyle = '#021417'; x.fillRect(0, 0, 512, 512); x.fillStyle = '#9ffcff'; x.shadowColor = '#2ff3e0'; x.shadowBlur = 14; const N = 25, c = 16, o = 56;
@@ -181,6 +185,37 @@ export function hallSet(ctx) {
   parts.frustumCulled = false; g.add(parts);
   const hsLine = H.tube(hsCurve.getPoints(30), 0.004, H.flowMat(CYAN, 0.8, 0.3)); hsLine.material.uniforms.uA.value = 0; g.add(hsLine);
 
+  const pv = povViewer(), pt_ = povTarget();
+  const povCam = pv.head.clone().add(V(0, 0.32, 0)).add(pt_.head.clone().sub(pv.head).setY(0).normalize().multiplyScalar(0.05));
+  const povTgt = (() => { const t0 = pt_.head.clone().add(V(0, 0.15, 0)), d = t0.clone().sub(povCam); d.applyAxisAngle(V(0, 1, 0), 0.24); return povCam.clone().add(d); })();
+  {
+    const fwd = povTgt.clone().sub(povCam).normalize(), right = fwd.clone().cross(V(0, 1, 0)).normalize(), up = right.clone().cross(fwd).normalize();
+    const ph = H.phone(0.095);
+    const tex = H.canvasTex(600, 1240, (x) => {
+      const gr = x.createLinearGradient(0, 0, 0, 1240); gr.addColorStop(0, '#0b0d26'); gr.addColorStop(1, '#140b34'); x.fillStyle = gr; x.fillRect(0, 0, 600, 1240);
+      x.fillStyle = '#000'; x.beginPath(); x.roundRect(220, 34, 160, 46, 23); x.fill();
+      x.textAlign = 'center'; x.fillStyle = '#8f98c9'; x.font = '30px Inter, sans-serif'; x.fillText('Question 3 of 5', 300, 170);
+      x.fillStyle = '#e8ecff'; x.font = '600 52px Inter, sans-serif'; x.fillText('Do you see', 300, 260); x.fillText('Karim?', 300, 325);
+      const cx = 300, cy = 590, r = 175; x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.clip(); x.fillStyle = '#2a2c66'; x.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+      x.fillStyle = '#b98a68'; x.beginPath(); x.ellipse(cx, cy + 210, 150, 120, 0, 0, 7); x.fill(); x.beginPath(); x.arc(cx, cy - 15, 72, 0, 7); x.fill();
+      x.fillStyle = '#1b1410'; x.beginPath(); x.arc(cx, cy - 38, 75, Math.PI, 0); x.fill(); x.restore();
+      x.lineWidth = 6; x.strokeStyle = 'rgba(150,160,220,.5)'; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke();
+      x.fillStyle = '#2ff3e0'; x.beginPath(); x.roundRect(60, 900, 480, 100, 50); x.fill(); x.fillStyle = '#04151a'; x.font = '600 40px Inter, sans-serif'; x.fillText('I see them', 300, 965);
+      x.strokeStyle = 'rgba(200,210,255,.5)'; x.lineWidth = 4; x.beginPath(); x.roundRect(60, 1030, 480, 100, 50); x.stroke(); x.fillStyle = '#c9d0ff'; x.fillText('I don’t', 300, 1095);
+    });
+    ph.userData.screen.material.map = tex; ph.userData.screen.material.color.setScalar(0.55);
+    ph.position.copy(povCam).addScaledVector(fwd, 0.36).addScaledVector(up, -0.1).addScaledVector(right, 0.12);
+    ph.lookAt(povCam.clone().addScaledVector(up, 0.12)); povG.add(ph);
+    const pl = new THREE.PointLight(0xbfc8ff, 0.6, 1.2); pl.position.copy(ph.position).addScaledVector(fwd, -0.15); povG.add(pl);
+    // marker over the far person
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.56, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.0, 0.5, 0.7), toneMapped: false, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false }));
+    ring.position.copy(pt_.seat.p).add(V(0, 0.03, 0)); ring.rotation.x = -Math.PI / 2; povG.add(ring);
+    const tagTex = H.canvasTex(512, 256, (x) => { x.fillStyle = 'rgba(40,6,16,.85)'; x.strokeStyle = '#ff4d6d'; x.lineWidth = 8; x.beginPath(); x.roundRect(16, 40, 480, 130, 65); x.fill(); x.stroke();
+      x.beginPath(); x.moveTo(236, 170); x.lineTo(256, 210); x.lineTo(276, 170); x.fillStyle = '#ff4d6d'; x.fill();
+      x.fillStyle = '#ffd6de'; x.font = '600 64px Inter, sans-serif'; x.textAlign = 'center'; x.fillText('Karim?', 256, 128); });
+    const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: tagTex, depthTest: false, transparent: true, toneMapped: false }));
+    tag.scale.set(1.3, 0.65, 1); tag.position.copy(pt_.head).add(V(0, 0.75, 0)); tag.renderOrder = 10; povG.add(tag);
+  }
   const st = { dim: 0, rings: 1, arcs: 1, rogue: 0, pair: 0, spot: 0, qr: 0 };
   const target = { ...st };
   let focusMode = 'none', rollIdx = -1;
@@ -193,16 +228,18 @@ export function hallSet(ctx) {
     { const o = new THREE.Object3D(); holders.forEach((h, i) => { if (!scanners.includes(h)) return; o.position.copy(h.phone); o.rotation.set(-Math.PI / 2 + 0.85, h.seat.yaw, 0, 'YXZ'); o.scale.setScalar(mode === 'qr' ? 0 : 1); o.updateMatrix(); pScr.setMatrixAt(i, o.matrix); }); pScr.instanceMatrix.needsUpdate = true; }
     const nearC = students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0];
     const nearSet = new Set(students.map(x => [x, x.seat.p.distanceTo(nearC.seat.p)]).sort((a, b) => a[1] - b[1]).slice(0, 6).map(x => x[0]));
-    students.forEach(s => { const f = (mode === 'pair' && (s.seat === pairA || s.seat === pairB)) || (mode === 'near' && nearSet.has(s)) ? 1 : 0; s.mesh.geometry.attributes.aFocus.setX(s.k, f); s.f = f; });
+    const farT = povTarget(); povG.visible = mode === 'far';
+    { const v = povViewer(); v.mesh.setMatrixAt(v.k, mode === 'far' ? zero : v.mat); v.mesh.instanceMatrix.needsUpdate = true; }
+    students.forEach(s => { const f = (mode === 'pair' && (s.seat === pairA || s.seat === pairB)) || (mode === 'near' && nearSet.has(s)) || (mode === 'far' && s === farT) ? 1 : 0; s.mesh.geometry.attributes.aFocus.setX(s.k, f); s.f = f; });
     rollIdx = -1;
     meshes.forEach(m => m.geometry.attributes.aFocus.needsUpdate = true);
     holders.forEach((h, i) => { for (let k = 0; k < RP; k++) ringFocus.setX(i * RP + k, h.f || 0); }); ringFocus.needsUpdate = true;
-    const sp = mode === 'rogue' ? rogueSeat.p : mode === 'pair' ? pairA.p.clone().add(pairB.p).multiplyScalar(0.5) : mode === 'near' ? nearC.seat.p : null;
+    const sp = mode === 'rogue' ? rogueSeat.p : mode === 'pair' ? pairA.p.clone().add(pairB.p).multiplyScalar(0.5) : mode === 'near' ? nearC.seat.p : mode === 'far' ? farT.seat.p : null;
     if (sp) { spot.position.copy(sp).add(V(0, 4.2, 0.4)); spot.target.position.copy(sp).add(V(0, 0.6, 0.3)); U.uSpot.value.copy(spot.position); }
   }
   return {
     group: g,
-    anchors: { near: (students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0]).seat.p.clone(), rogue: rogueSeat.p.clone(), rogueDesk: holders.at(-1).phone.clone(), pair: pa.clone().add(pb).multiplyScalar(0.5), pairHead: pairA.student.head.clone().add(pairB.student.head).multiplyScalar(0.5) },
+    anchors: { povCam: povCam.clone(), povTgt: povTgt.clone(), near: (students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0]).seat.p.clone(), rogue: rogueSeat.p.clone(), rogueDesk: holders.at(-1).phone.clone(), pair: pa.clone().add(pb).multiplyScalar(0.5), pairHead: pairA.student.head.clone().add(pairB.student.head).multiplyScalar(0.5) },
     enter(p = {}) { Object.assign(target, { dim: 0, rings: 1, arcs: 1, rogue: 0, pair: 0, spot: 0, qr: 0 }, p); setFocus(p.focus || 'none'); },
     update(t, dt) {
       const k = 1 - Math.exp(-dt * 2.2);
