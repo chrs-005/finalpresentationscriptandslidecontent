@@ -1,0 +1,101 @@
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { bakeSitting } from './people.js';
+import * as S from './sets.js';
+import { SLIDES } from './slides.js';
+import { initUI } from './ui.js';
+
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
+const canvas = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x03040a); scene.fog = new THREE.FogExp2(0x04050c, 0.03);
+const camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.03, 300);
+const env = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.65, 0.45, 0.28); composer.addPass(bloom); composer.addPass(new OutputPass());
+
+const U = { uTime: { value: 0 }, uDim: { value: 0 }, uSpot: { value: new THREE.Vector3(0, 10, 0) }, uSpotOn: { value: 0 } };
+const H = S.helpers(env);
+const loader = new GLTFLoader();
+const parsed = async () => Promise.all(CHARS.map(n => loader.parseAsync(b64(ASSETS[n]), '')));
+const variants = (await parsed()).map(g => bakeSitting(g, 'sit'));
+const raised = (await parsed()).slice(0, 4).map(g => bakeSitting(g, 'raise'));
+const prof = bakeSitting((await parsed())[13], 'point');
+const ctx = { H, U, env, variants, raised, prof };
+
+const builders = { hall: S.hallSet, tiles: S.tileSet, stack: S.stackSet, graph: S.graphSet, hero: S.heroSet, cube: S.cubeSet, podiums: S.podiumSet, seatmap: S.seatmapSet, timeline: S.timelineSet };
+const sets = {};
+for (const [k, f] of Object.entries(builders)) { const s = f(ctx); s.group.visible = false; scene.add(s.group); sets[k] = s; }
+const anchors = { ...sets.hall.anchors, ...(sets.tiles.anchors || {}) };
+const K = SLIDES.map(s => ({ set: s.set, p: s.p || {}, fog: s.fog ?? 0.03, drift: s.drift ?? 1, ...s.cam(anchors) }));
+
+// ---------------- camera + transitions ----------------
+const dipEl = document.getElementById('flash');
+const cur = { pos: new THREE.Vector3(), tgt: new THREE.Vector3(), fov: 40 };
+const tr = { from: null, to: null, t0: 0, dur: 2.2, dip: false, swapped: true, i: 0 };
+const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+let activeSet = null;
+function showSet(name, p) {
+  for (const k in sets) sets[k].group.visible = k === name;
+  activeSet = sets[name]; activeSet.enter?.(p);
+}
+function goTo(i, instant) {
+  const to = K[i], prev = K[tr.i];
+  tr.from = { pos: cur.pos.clone(), tgt: cur.tgt.clone(), fov: cur.fov, fog: scene.fog.density };
+  tr.to = to; tr.i = i; tr.t0 = performance.now() / 1000;
+  tr.dip = !instant && prev.set !== to.set;
+  tr.dur = instant ? 1e-4 : tr.dip ? 1.9 : 2.3;
+  tr.swapped = !tr.dip;
+  if (!tr.dip) { showSet(to.set, to.p); }
+  if (instant) { cur.pos.copy(to.pos); cur.tgt.copy(to.tgt); cur.fov = to.fov; scene.fog.density = to.fog; }
+}
+function camUpdate(now) {
+  const t = Math.min(1, (now - tr.t0) / tr.dur), fr = tr.from, to = tr.to; if (!to) return;
+  if (tr.dip) {
+    // push into darkness, swap set at black, glide in on the new set
+    dipEl.style.opacity = Math.pow(Math.max(0, 1 - Math.abs(t - 0.45) * 3.0), 1.2).toFixed(3);
+    if (t < 0.45) { const k = ease(t / 0.45); cur.pos.lerpVectors(fr.pos, fr.tgt, k * 0.55); cur.tgt.copy(fr.tgt); cur.fov = fr.fov - k * 6; }
+    else {
+      if (!tr.swapped) { tr.swapped = true; showSet(to.set, to.p); scene.fog.density = to.fog; }
+      const k = ease((t - 0.45) / 0.55); const back = to.pos.clone().sub(to.tgt).multiplyScalar(1.45).add(to.tgt);
+      cur.pos.lerpVectors(back, to.pos, k); cur.tgt.copy(to.tgt); cur.fov = to.fov + (1 - k) * 8;
+    }
+  } else {
+    dipEl.style.opacity = 0;
+    const k = ease(t);
+    cur.pos.lerpVectors(fr.pos, to.pos, k); cur.pos.y += Math.sin(k * Math.PI) * Math.min(3, fr.pos.distanceTo(to.pos) * 0.15);
+    cur.tgt.lerpVectors(fr.tgt, to.tgt, k); cur.fov = fr.fov + (to.fov - fr.fov) * k;
+    scene.fog.density = fr.fog + (to.fog - fr.fog) * k;
+  }
+}
+
+const ui = initUI({ slides: SLIDES, onGo: i => goTo(i) });
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); composer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+
+const start = Math.max(0, SLIDES.findIndex(s => s.id === location.hash.slice(1)));
+goTo(start, true);
+if (start === 0) { // opening swoop
+  cur.pos.set(0, 30, 40); cur.tgt.set(0, 0, -2); cur.fov = 50;
+  tr.from = { pos: cur.pos.clone(), tgt: cur.tgt.clone(), fov: 50, fog: 0.015 }; tr.t0 = performance.now() / 1000; tr.dur = 5.5; tr.dip = false;
+}
+const clock = new THREE.Clock();
+function frame() {
+  const dt = Math.min(0.05, clock.getDelta()), now = performance.now() / 1000;
+  U.uTime.value = now;
+  camUpdate(now);
+  activeSet?.update(now, dt, camera);
+  const d = K[tr.i].drift;
+  camera.position.copy(cur.pos).add(new THREE.Vector3(Math.sin(now * 0.21) * 0.18, Math.sin(now * 0.17) * 0.1, Math.cos(now * 0.19) * 0.18).multiplyScalar(d));
+  camera.fov = cur.fov; camera.updateProjectionMatrix(); camera.lookAt(cur.tgt);
+  composer.render();
+  requestAnimationFrame(frame);
+}
+ui.ready(); window.DONE = 1; frame();
