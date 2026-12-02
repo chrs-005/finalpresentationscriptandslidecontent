@@ -53,7 +53,7 @@ export const SLIDES = [
       <ul class="pts">${pt('y', '<b>Redundant:</b> every seat is checked by several neighbours')}${pt('n', 'Shows a seat is <b>occupied</b>, not <b>who</b> is in it')}</ul>`,
   },
   {
-    id: 'biometrics', layout: 'right', time: '0:40', set: 'hero', fog: 0.045, bloom: 0.34, p: { shield: false, scan: true, screen: 'face', rings: false },
+    id: 'biometrics', layout: 'right', time: '0:40', set: 'hero', fog: 0.045, bloom: 0.34, p: { shield: false, scan: true, screen: 'face', rings: false, pose: { x: -0.05, y: 0.18, z: -0.05 } },
     cam: a => ({ pos: V(2.3, 0.7, 5.6), tgt: V(2.0, 0.05, 0), fov: 40 }),
     html: `
       <h2 class="huge" data-e>Biometrics?</h2>
@@ -160,9 +160,10 @@ export const SLIDES = [
     html: `
       <div class="big" data-e>93%</div>
       <div class="tag" data-e>Witness quality</div>
-      <h2 class="sub" data-e>of the witnesses we pick are nearly as close as the best available</h2>
+      <h2 class="sub" data-e>of the 5 classmates we ask about you are among your nearest</h2>
+      <div class="rule"><b data-e>A pick counts</b><span data-e>if it sits at most <em>1 m farther from you</em> than your 5th-closest classmate (≈ two seats)</span></div>
       <div class="bars">${bar('Loudest signal', 80)}${bar('Weighted MDS + offsets', 87)}${bar('MLE + offsets', 93, 1)}</div>
-      <p class="note" data-e>5 witnesses per student; a witness is good if they sit within 1 m of the student’s true 5th-closest classmate.</p>`,
+      <p class="note" data-e>Strict, no tolerance: your 5 nearest found in our top 7: MLE <b>76%</b> vs 65% and 62%.</p>`,
   },
   {
     id: 'literature', layout: 'wide', time: '1:15', set: 'tiles', fog: 0.03,

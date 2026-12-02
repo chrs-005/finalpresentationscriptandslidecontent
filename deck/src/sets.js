@@ -185,6 +185,36 @@ export function hallSet(ctx) {
   parts.frustumCulled = false; g.add(parts);
   const hsLine = H.tube(hsCurve.getPoints(30), 0.004, H.flowMat(CYAN, 0.8, 0.3)); hsLine.material.uniforms.uA.value = 0; g.add(hsLine);
 
+  // QR slide extras: a passed-around sign-in sheet and an ID card reader at the door
+  {
+    const fc = V(-4.0, 4.1, 2.4), ft = V(-2.5, 1.45, -7.0);
+    const fwd = ft.clone().sub(fc).normalize(), right = fwd.clone().cross(V(0, 1, 0)).normalize(), up = right.clone().cross(fwd).normalize();
+    const at3 = (d, r, u) => fc.clone().addScaledVector(fwd, d).addScaledVector(right, r).addScaledVector(up, u);
+    const sheetTex = H.canvasTex(700, 900, (x) => {
+      x.fillStyle = '#e9e6dc'; x.fillRect(0, 0, 700, 900);
+      x.fillStyle = '#2b2b33'; x.font = '600 40px Inter, sans-serif'; x.fillText('EECE 331 · Sign-in sheet', 40, 70);
+      x.strokeStyle = '#9a978d'; x.lineWidth = 2; x.font = '26px Inter, sans-serif'; x.fillStyle = '#55545c'; x.fillText('Name', 40, 130); x.fillText('ID', 330, 130); x.fillText('Signature', 470, 130);
+      const names = ['Rami K.', 'Lea H.', 'Omar S.', 'Nour A.', 'Karim F.', 'Maya T.', 'Jad B.', 'Sara M.', 'Hadi R.', 'Yara N.'];
+      names.forEach((n, i) => { const y = 180 + i * 70; x.beginPath(); x.moveTo(30, y + 18); x.lineTo(670, y + 18); x.stroke();
+        x.fillStyle = '#1f3c88'; x.font = 'italic 30px "Segoe Script", "Brush Script MT", cursive'; x.fillText(n, 40, y); x.font = '24px Inter, sans-serif'; x.fillStyle = '#3a3a44'; x.fillText('2023' + (4100 + i * 37), 330, y);
+        x.strokeStyle = '#1f3c88'; x.lineWidth = 3; x.beginPath(); for (let k = 0; k < 9; k++) { const px = 480 + k * 18, py = y - 8 + Math.sin(k * 1.7 + i) * 10; k ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke(); x.strokeStyle = '#9a978d'; x.lineWidth = 2; });
+      x.strokeStyle = '#c0392b'; x.lineWidth = 5; x.beginPath(); x.ellipse(105, 455, 85, 28, 0, 0, 7); x.stroke(); x.fillStyle = '#c0392b'; x.font = '600 24px Inter, sans-serif'; x.fillText('signed by a friend?', 210, 462);
+    });
+    const sheet = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.8), new THREE.MeshBasicMaterial({ map: sheetTex, color: new THREE.Color(0.42, 0.42, 0.42), depthTest: false }));
+    sheet.position.copy(at3(3.0, 0.62, -0.78)); sheet.scale.setScalar(0.8); sheet.lookAt(fc); sheet.rotateZ(0.16); sheet.rotateX(-0.3); sheet.renderOrder = 21; qrGroup.add(sheet);
+    // ID reader on a post + a card tapping it
+    const rd = new THREE.Group(); rd.position.copy(at3(3.2, 1.55, -0.62)); rd.scale.setScalar(1.25); rd.lookAt(fc.clone().setY(rd.position.y)); qrGroup.add(rd);
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.0, 0.08), H.dark(0x1a1c28, 0.6)); post.position.y = -0.62; rd.add(post);
+    const box = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.24, 0.07), new THREE.MeshStandardMaterial({ color: 0x23263a, roughness: 0.4, metalness: 0.5, envMap: env, envMapIntensity: 0.4 })); rd.add(box);
+    const rdTex = H.canvasTex(256, 180, (x) => { x.fillStyle = '#04181b'; x.fillRect(0, 0, 256, 180); x.strokeStyle = '#2ff3e0'; x.lineWidth = 6; for (let r = 18; r <= 54; r += 18) { x.beginPath(); x.arc(128, 82, r, -1.0, 1.0); x.stroke(); }
+      x.fillStyle = '#2ff3e0'; x.font = '600 28px Inter, sans-serif'; x.textAlign = 'center'; x.fillText('TAP AUB ID', 128, 160); });
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.19), new THREE.MeshBasicMaterial({ map: rdTex, toneMapped: false, color: new THREE.Color(0.9, 0.9, 0.9) })); scr.position.z = 0.037; rd.add(scr);
+    const cardTex = H.canvasTex(340, 214, (x) => { x.fillStyle = '#7a1f2b'; x.fillRect(0, 0, 340, 214); x.fillStyle = '#f2e6d8'; x.font = '600 30px Inter, sans-serif'; x.fillText('AUB', 22, 44); x.font = '20px Inter, sans-serif'; x.fillText('STUDENT ID', 22, 72);
+      x.fillStyle = '#d8c3a5'; x.fillRect(22, 92, 90, 100); x.fillStyle = '#f2e6d8'; x.font = '22px Inter, sans-serif'; x.fillText('Karim F.', 130, 128); x.fillText('202341xx', 130, 160); });
+    const card = new THREE.Mesh(new THREE.PlaneGeometry(0.27, 0.17), new THREE.MeshBasicMaterial({ map: cardTex, side: THREE.DoubleSide, color: new THREE.Color(0.7, 0.7, 0.7) })); card.position.set(0.05, 0.02, 0.16); card.rotation.set(-0.15, -0.35, 0.18); rd.add(card);
+    const led = new THREE.Mesh(new THREE.CircleGeometry(0.018, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.4, 2.5, 0.8), toneMapped: false })); led.position.set(0.13, -0.09, 0.037); rd.add(led);
+    qrGroup.userData.card = card; qrGroup.userData.led = led;
+  }
   // FORM: the dull EECE 331 seat-occupancy form, floating in front of the camera
   const formG = new THREE.Group(); formG.visible = false; g.add(formG);
   {
@@ -317,6 +347,7 @@ export function hallSet(ctx) {
       glows.forEach(m => m.color.copy(m.userData.base).multiplyScalar(1 - st.dim * 0.75));
       ringU.uAll.value = st.rings * (1 - st.dim); ringU.uFoc.value = focusMode === 'near' ? 1.6 : st.pair; ringU.uRogue.value = st.rogue;
       if (povG.visible) { const o = karimTex.offset.x; if (Math.abs(o - scrTarget) > 1e-4) { if (scrT0 === 0) { scrT0 = t; scrFrom = o; } const u = Math.min(1, Math.max(0, (t - scrT0 - 0.35) / 0.75)), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; karimTex.offset.x = scrFrom + (scrTarget - scrFrom) * e; if (u >= 1) { karimTex.offset.x = scrTarget; scrT0 = 0; } } }
+      if (qrGroup.visible && qrGroup.userData.card) { const c = qrGroup.userData.card, ph = (t * 0.6) % 1, tap = Math.max(0, Math.sin(ph * Math.PI * 2)); c.position.z = 0.05 + 0.13 * (1 - tap); qrGroup.userData.led.material.color.setRGB(0.4, 0.6 + 2.0 * (tap > 0.85 ? 1 : 0), 0.8); }
       if (formG.visible) { formG.position.y = Math.sin(t * 0.9) * 0.012; }
       if (nearG.visible) { bt.rotation.y = Math.sin(t * 0.8) * 0.45; bt.position.y = nC.seat.p.y + 2.6 + Math.sin(t * 1.3) * 0.08; nearLinks.forEach(m => m.material.uniforms.uTime.value = t); }
       arcU.uA.value = st.arcs * (1 - st.dim * 0.92);
@@ -563,11 +594,11 @@ export function heroSet(ctx) {
   gridTex.wrapS = gridTex.wrapT = THREE.RepeatWrapping; gridTex.repeat.set(3, 6);
   const grid = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 2.0), new THREE.MeshBasicMaterial({ map: gridTex, color: new THREE.Color(1.2, 0.25, 0.35), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); grid.position.z = 0.35; scanG.add(grid);
   const sline = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.025), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 0.4, 0.6), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); sline.position.z = 0.36; scanG.add(sline);
-  let showShield = true, scanOn = 0, scanA = 0;
-  return { group: g, enter(p = {}) { showShield = p.shield !== false; scanOn = p.scan ? 1 : 0;
+  let showShield = true, scanOn = 0, scanA = 0; const pose = { x: 0.05, y: -0.28, z: 0.06 }, poseT = { ...pose };
+  return { group: g, enter(p = {}) { showShield = p.shield !== false; scanOn = p.scan ? 1 : 0; Object.assign(poseT, { x: 0.05, y: -0.28, z: 0.06 }, p.pose || {});
       const m = p.screen === 'face' ? faceTex : p.screen === 'quiz' ? quizTex : defMap; scrMesh.material.map = m; scrMesh.material.color.copy(m === defMap ? defCol : new THREE.Color(1, 1, 1)); scrMesh.material.needsUpdate = true;
       rg.visible = p.rings !== false; },
-    update(t) { phone.rotation.y = -0.28 + Math.sin(t * 0.5) * 0.12; phone.position.y = Math.sin(t * 0.9) * 0.04;
+    update(t) { for (const k in pose) pose[k] += (poseT[k] - pose[k]) * 0.05; phone.rotation.set(pose.x, pose.y + Math.sin(t * 0.5) * 0.08, pose.z); phone.position.y = Math.sin(t * 0.9) * 0.04;
       rg.children.forEach((r, i) => { const s = (t * 0.35 + i / 5) % 1; r.scale.setScalar(0.6 + s * 1.2); r.material.opacity = (1 - s) * 0.9; });
       const k = shield.scale.x + ((showShield ? 1 : 0.001) - shield.scale.x) * 0.08; shield.scale.setScalar(k); shield.visible = k > 0.01;
       scanA += (scanOn - scanA) * 0.06; grid.material.opacity = scanA * 0.35; sline.material.opacity = scanA; sline.position.y = Math.sin(t * 1.6) * 0.8; gridTex.offset.y = -t * 0.05; } };
