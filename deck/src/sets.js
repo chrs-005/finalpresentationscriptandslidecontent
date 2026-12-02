@@ -216,6 +216,20 @@ export function hallSet(ctx) {
     const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: tagTex, depthTest: false, transparent: true, toneMapped: false }));
     tag.scale.set(1.3, 0.65, 1); tag.position.copy(pt_.head).add(V(0, 0.75, 0)); tag.renderOrder = 10; povG.add(tag);
   }
+  // NEAR: floating 3D Bluetooth badge + links from the target to its nearest classmates
+  const nearG = new THREE.Group(); nearG.visible = false; g.add(nearG);
+  const nC = students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0];
+  const nN = students.filter(x => x !== nC).map(x => [x, x.seat.p.distanceTo(nC.seat.p)]).sort((a, b) => a[1] - b[1]).slice(0, 5).map(x => x[0]);
+  const bt = new THREE.Group();
+  { const P = [[-0.5, -0.5], [0.5, 0.5], [0, 1], [0, -1], [0.5, -0.5], [-0.5, 0.5]].map(([x, y]) => V(x * 0.55, y * 0.75, 0));
+    const path = new THREE.CurvePath(); for (let i = 0; i < P.length - 1; i++) path.add(new THREE.LineCurve3(P[i], P[i + 1]));
+    bt.add(new THREE.Mesh(new THREE.TubeGeometry(path, 160, 0.07, 10, false), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 1.15, 1.25), toneMapped: false })));
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.12, 64), new THREE.MeshPhysicalMaterial({ color: 0x1b4fd6, emissive: 0x0a2a9a, emissiveIntensity: 0.25, metalness: 0.2, roughness: 0.25, envMap: env, envMapIntensity: 0.6, transparent: true, opacity: 0.85 }));
+    disc.rotation.x = Math.PI / 2; disc.position.z = -0.1; bt.add(disc);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(1.17, 0.035, 12, 96), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.5, 1.1, 1.6), toneMapped: false })); rim.position.z = -0.1; bt.add(rim); }
+  bt.position.copy(nC.seat.p).add(V(0, 2.6, 0)); bt.scale.setScalar(0.8); nearG.add(bt);
+  const btLight = new THREE.PointLight(0x5aa0ff, 2.5, 6); btLight.position.copy(bt.position); nearG.add(btLight);
+  const nearLinks = nN.map(o => { const A = nC.phone, C = o.phone, B = A.clone().add(C).multiplyScalar(0.5).add(V(0, 0.45, 0)); const m = H.tube(new THREE.QuadraticBezierCurve3(A, B, C).getPoints(24), 0.012, H.flowMat(CYAN, 0.7, 0.35)); nearG.add(m); return m; });
   const st = { dim: 0, rings: 1, arcs: 1, rogue: 0, pair: 0, spot: 0, qr: 0 };
   const target = { ...st };
   let focusMode = 'none', rollIdx = -1;
@@ -228,7 +242,7 @@ export function hallSet(ctx) {
     { const o = new THREE.Object3D(); holders.forEach((h, i) => { if (!scanners.includes(h)) return; o.position.copy(h.phone); o.rotation.set(-Math.PI / 2 + 0.85, h.seat.yaw, 0, 'YXZ'); o.scale.setScalar(mode === 'qr' ? 0 : 1); o.updateMatrix(); pScr.setMatrixAt(i, o.matrix); }); pScr.instanceMatrix.needsUpdate = true; }
     const nearC = students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0];
     const nearSet = new Set(students.map(x => [x, x.seat.p.distanceTo(nearC.seat.p)]).sort((a, b) => a[1] - b[1]).slice(0, 6).map(x => x[0]));
-    const farT = povTarget(); povG.visible = mode === 'far';
+    const farT = povTarget(); povG.visible = mode === 'far'; nearG.visible = mode === 'near';
     { const v = povViewer(); v.mesh.setMatrixAt(v.k, mode === 'far' ? zero : v.mat); v.mesh.instanceMatrix.needsUpdate = true; }
     students.forEach(s => { const f = (mode === 'pair' && (s.seat === pairA || s.seat === pairB)) || (mode === 'near' && nearSet.has(s)) || (mode === 'far' && s === farT) ? 1 : 0; s.mesh.geometry.attributes.aFocus.setX(s.k, f); s.f = f; });
     rollIdx = -1;
@@ -257,7 +271,8 @@ export function hallSet(ctx) {
       spot.intensity = st.spot * 6;
       hemi.intensity = 1.1 * (1 - st.dim * 0.9); key.intensity = 1.3 * (1 - st.dim * 0.85);
       glows.forEach(m => m.color.copy(m.userData.base).multiplyScalar(1 - st.dim * 0.75));
-      ringU.uAll.value = st.rings * (1 - st.dim); ringU.uFoc.value = st.pair; ringU.uRogue.value = st.rogue;
+      ringU.uAll.value = st.rings * (1 - st.dim); ringU.uFoc.value = focusMode === 'near' ? 1.6 : st.pair; ringU.uRogue.value = st.rogue;
+      if (nearG.visible) { bt.rotation.y = Math.sin(t * 0.8) * 0.45; bt.position.y = nC.seat.p.y + 2.6 + Math.sin(t * 1.3) * 0.08; nearLinks.forEach(m => m.material.uniforms.uTime.value = t); }
       arcU.uA.value = st.arcs * (1 - st.dim * 0.92);
       holders.forEach((h, i) => { const f = h.rogue ? 0 : (h.f || 0); const lit = h.rogue ? (0.15 + st.rogue) : (1 - st.dim * (1 - f) * 0.97); const c = h.rogue ? RED : CYAN; pScr.instanceColor.setXYZ(i, c.r * 1.6 * lit + 0.2 * lit, c.g * 1.6 * lit + 0.2 * lit, c.b * 1.6 * lit + 0.2 * lit); });
       pScr.instanceColor.needsUpdate = true;
