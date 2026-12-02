@@ -30,6 +30,23 @@ export const SLIDES = [
       <p class="note adv" data-e>Advised by Prof. Louay Bazzi</p>`,
   },
   {
+    id: 'rollcall', layout: 'left', time: '0:40', set: 'hall', fog: 0.02, drift: 0.3, p: { focus: 'roll', dim: 0.6, spot: 1, rings: 0, arcs: 0 },
+    cam: a => ({ pos: V(2.6, 3.4, -5.4), tgt: V(-1.6, 0.7, 2.6), fov: 50 }),
+    html: `
+      <div class="kicker" data-e>HOW DO YOU TAKE ATTENDANCE?</div>
+      <h2 data-e>Roll call works in school, not here</h2>
+      <div class="stats"><div><b data-e>200</b><span data-e>students</span></div><div><b data-e>× 3 s</b><span data-e>per name</span></div><div><b data-e>10 min</b><span data-e>of lecture gone</span></div></div>
+      <div class="callout"><p data-e>It has to be <b>parallel</b>: the whole class at once.</p></div>`,
+  },
+  {
+    id: 'parallel', layout: 'left', time: '0:45', set: 'hall', bloom: 0.42, bloomTh: 0.4, fog: 0.02, drift: 0.4, p: { focus: 'qr', dim: 0.4, qr: 1, rings: 0, arcs: 0 },
+    cam: a => ({ pos: V(-4.0, 4.1, 2.4), tgt: V(-2.5, 1.45, -7.0), fov: 51 }),
+    html: `
+      <div class="kicker" data-e>THE PARALLEL OPTIONS</div>
+      <h2 data-e>Sign a sheet, or scan a QR code</h2>
+      <ul class="pts">${pt('y', '<b>Parallel:</b> the whole class at once')}${pt('n', '<b>Transferable:</b> a friend signs the sheet for you')}${pt('n', '<b>Transferable:</b> a photo of the QR gets forwarded')}</ul>`,
+  },
+  {
     id: 'origin', layout: 'left', time: '1:00', set: 'hall', fog: 0.02, drift: 0.25, p: { focus: 'pair', dim: 0.85, spot: 1, pair: 1, rings: 0, arcs: 0 },
     cam: a => ({ pos: at(a.pair, -1.1, 0.55, -2.6), tgt: at(a.pair, 0.75, 0.05, 0), fov: 40 }),
     html: `
@@ -39,39 +56,52 @@ export const SLIDES = [
       <ul class="pts">${pt('y', '<b>Redundant:</b> every seat is checked by several neighbours')}${pt('n', 'Shows a seat is <b>occupied</b>, not <b>who</b> is in it')}</ul>`,
   },
   {
-    id: 'problem', layout: 'left', time: '1:15', set: 'hall', bloom: 0.42, bloomTh: 0.4, fog: 0.02, drift: 0.4, p: { focus: 'qr', dim: 0.4, qr: 1, rings: 0, arcs: 0 },
-    cam: a => ({ pos: V(-4.0, 4.1, 2.4), tgt: V(-2.5, 1.45, -7.0), fov: 51 }),
+    id: 'biometrics', layout: 'right', time: '0:40', set: 'hero', fog: 0.045, bloom: 0.34, p: { shield: false, scan: true, screen: 'face', rings: false },
+    cam: a => ({ pos: V(2.3, 0.7, 5.6), tgt: V(2.0, 0.05, 0), fov: 40 }),
     html: `
-      <div class="kicker" data-e>THE REAL PROBLEM</div>
-      <h2 data-e>Who is actually in the room?</h2>
-      <ul class="pts">${pt('a', '<b>Person:</b> what we want to verify')}${pt('n', '<b>Account:</b> a friend can log in for you')}${pt('n', '<b>Phone:</b> a friend can carry it for you')}</ul>
-      <p class="note" data-e>QR codes, logins and Bluetooth are <b>transferable</b>: they prove the account or the phone, not the person.</p>
-      <div class="callout"><h3 data-e>Biometrics are non-transferable, but too invasive</h3><p data-e>Fingerprints · Face recognition · Cameras in class</p></div>`,
+      <div class="kicker" data-e>BIOMETRICS?</div>
+      <h2 data-e>Proves who you are, at a cost</h2>
+      <ul class="pts">${pt('y', '<b>Non-transferable:</b> only you have your face')}${pt('n', '<b>Invasive:</b> fingerprints, face recognition, cameras in class')}</ul>`,
   },
   {
-    id: 'journey', layout: 'left', time: '1:30', set: 'stack', fog: 0.03,
-    cam: a => ({ pos: V(-4.8, 3.3, 6.4), tgt: V(-1.6, 2.0, 0), fov: 42 }),
-    html: `
-      <div class="kicker" data-e>HOW WE GOT HERE</div>
-      <h2 data-e>From talking to tapping</h2>
-      <ol class="steps"><li><b>1</b><span data-e><em>People verify people.</em> Talk, ask, raise a hand, show a gesture<br><small>✗ Disrupts class · strangers don’t know each other’s names</small></span></li>
-      <li><b>2</b><span data-e><em>Add profile photos.</em> Each student’s own uploaded picture<br><small>✓ Recognize a face, no name needed · no face scans</small></span></li>
-      <li><b>3</b><span data-e><em>Add Bluetooth.</em> Only ask classmates sitting nearby<br><small>✓ Witnesses can actually see you</small></span></li></ol>`,
-  },
-  {
-    id: 'quiz', layout: 'left', time: '1:15', set: 'graph', fog: 0.025,
+    id: 'social', layout: 'left', time: '1:15', set: 'graph', fog: 0.025,
     cam: a => ({ pos: V(-0.4, 1.3, 14.2), tgt: V(-0.8, 0.4, 0), fov: 40 }),
     html: `
-      <div class="kicker" data-e>THE PHOTO QUIZ</div>
-      <h2 data-e>Verify others, not yourself</h2>
-      <ul class="pts">${pt('a', 'You see a few nearby classmates’ <b>profile pictures</b>')}${pt('a', 'Tap: <b>I see them / I don’t</b>')}${pt('y', 'Your attendance comes from what <b>others</b> report')}</ul>
+      <div class="kicker" data-e>OUR DIRECTION</div>
+      <h2 data-e>Social identity: classmates recognize classmates</h2>
+      <p class="lead" data-e>The protocol must be:</p>
+      <ul class="pts">${pt('y', '<b>Parallel:</b> the whole class at once')}${pt('y', '<b>Non-transferable:</b> proves the person, not a phone or login')}${pt('y', '<b>Non-invasive:</b> no biometrics')}${pt('y', '<b>Non-disruptive:</b> no standing, speaking or gestures')}${pt('y', '<b>Any seating:</b> no seat map')}</ul>`,
+  },
+  {
+    id: 'variations', layout: 'left', time: '1:15', set: 'stack', fog: 0.03,
+    cam: a => ({ pos: V(-4.8, 3.3, 6.4), tgt: V(-1.6, 2.0, 0), fov: 42 }),
+    html: `
+      <div class="kicker" data-e>VARIATIONS WE EXPLORED</div>
+      <h2 data-e>Each one broke a rule</h2>
+      <ul class="pts">${pt('n', '<b>Raise a hand</b>, a partner reads your number <small>disruptive</small>')}${pt('n', '<b>Live gestures or visual codes</b> <small>disruptive · can be relayed</small>')}${pt('n', '<b>Name who sits near you</b> <small>strangers don’t know names</small>')}${pt('n', '<b>Mutual verification</b>, A confirms B and B confirms A <small>friends cover for each other</small>')}</ul>`,
+  },
+  {
+    id: 'quiz', layout: 'left', time: '1:15', set: 'hero', fog: 0.045, bloom: 0.3, p: { shield: false, screen: 'quiz', rings: false },
+    cam: a => ({ pos: V(-1.45, 0.35, 3.5), tgt: V(-1.25, 0.05, 0), fov: 40 }),
+    html: `
+      <div class="kicker" data-e>THE PROTOCOL</div>
+      <h2 data-e>A photo quiz: verify others, not yourself</h2>
+      <ul class="pts">${pt('a', 'You see a few classmates’ <b>profile pictures</b>')}${pt('a', 'Tap the ones <b>you can see</b> in the room')}${pt('y', 'Your attendance comes from what <b>others</b> report')}</ul>
       <p class="note" data-e>A friend can carry your phone, but they can’t make others see your face.</p>`,
+  },
+  {
+    id: 'far', layout: 'left', time: '1:00', set: 'hall', fog: 0.02, drift: 0.3, p: { focus: 'near', dim: 0.85, spot: 1, rings: 1, arcs: 0 },
+    cam: a => ({ pos: at(a.near, 2.0, 6.8, 7.2), tgt: at(a.near, -2.2, 0.0, -0.6), fov: 46 }),
+    html: `
+      <div class="kicker" data-e>BUT WHAT IF THEY SIT FAR AWAY?</div>
+      <h2 data-e>Only ask classmates who can see you</h2>
+      <ul class="pts">${pt('n', 'A random classmate across the room can’t tell if you’re there')}${pt('y', '<b>Bluetooth:</b> phones hear nearby phones, so we ask your neighbours')}${pt('a', 'It only chooses <b>who gets asked</b>, it never proves presence')}</ul>`,
   },
   {
     id: 'pilot', layout: 'left', time: '1:15', set: 'hall', fog: 0.02, drift: 0.3, p: { focus: 'rogue', dim: 0.9, spot: 1, rogue: 1, rings: 1.2, arcs: 0 },
     cam: a => ({ pos: at(a.rogueDesk, 1.7, 1.4, 2.4), tgt: at(a.rogueDesk, -0.85, -0.2, -0.1), fov: 38 }),
     html: `
-      <div class="kicker" data-e>BLUETOOTH CHOOSES WHO TO ASK</div>
+      <div class="kicker" data-e>THE CATCH</div>
       <h2 data-e>But one signal is a bad ruler</h2>
       <p class="lead" data-e>Pilot: one phone, 19 seats</p>
       <ul class="pts">${pt('y', 'The side neighbour was by far the loudest')}${pt('n', 'The seat directly behind ranked <b>15th of 19</b>')}${pt('n', 'Seats across the aisle sounded as close as seats 1 m away')}</ul>

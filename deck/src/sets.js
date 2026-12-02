@@ -183,28 +183,40 @@ export function hallSet(ctx) {
 
   const st = { dim: 0, rings: 1, arcs: 1, rogue: 0, pair: 0, spot: 0, qr: 0 };
   const target = { ...st };
-  let focusMode = 'none';
+  let focusMode = 'none', rollIdx = -1;
+  const rollOrder = [...students].sort((a, b) => (a.seat.r - b.seat.r) || (a.seat.s - b.seat.s));
   function setFocus(mode) {
     focusMode = mode;
     const zero = new THREE.Matrix4().makeScale(0, 0, 0);
     scanners.forEach(sc => { sc.mesh.setMatrixAt(sc.k, mode === 'qr' ? zero : sc.mat); sc.mesh.instanceMatrix.needsUpdate = true; });
     qrGroup.visible = mode === 'qr';
     { const o = new THREE.Object3D(); holders.forEach((h, i) => { if (!scanners.includes(h)) return; o.position.copy(h.phone); o.rotation.set(-Math.PI / 2 + 0.85, h.seat.yaw, 0, 'YXZ'); o.scale.setScalar(mode === 'qr' ? 0 : 1); o.updateMatrix(); pScr.setMatrixAt(i, o.matrix); }); pScr.instanceMatrix.needsUpdate = true; }
-    students.forEach(s => { const f = (mode === 'pair' && (s.seat === pairA || s.seat === pairB)) ? 1 : 0; s.mesh.geometry.attributes.aFocus.setX(s.k, f); s.f = f; });
+    const nearC = students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0];
+    const nearSet = new Set(students.map(x => [x, x.seat.p.distanceTo(nearC.seat.p)]).sort((a, b) => a[1] - b[1]).slice(0, 6).map(x => x[0]));
+    students.forEach(s => { const f = (mode === 'pair' && (s.seat === pairA || s.seat === pairB)) || (mode === 'near' && nearSet.has(s)) ? 1 : 0; s.mesh.geometry.attributes.aFocus.setX(s.k, f); s.f = f; });
+    rollIdx = -1;
     meshes.forEach(m => m.geometry.attributes.aFocus.needsUpdate = true);
     holders.forEach((h, i) => { for (let k = 0; k < RP; k++) ringFocus.setX(i * RP + k, h.f || 0); }); ringFocus.needsUpdate = true;
-    const sp = mode === 'rogue' ? rogueSeat.p : mode === 'pair' ? pairA.p.clone().add(pairB.p).multiplyScalar(0.5) : null;
+    const sp = mode === 'rogue' ? rogueSeat.p : mode === 'pair' ? pairA.p.clone().add(pairB.p).multiplyScalar(0.5) : mode === 'near' ? nearC.seat.p : null;
     if (sp) { spot.position.copy(sp).add(V(0, 4.2, 0.4)); spot.target.position.copy(sp).add(V(0, 0.6, 0.3)); U.uSpot.value.copy(spot.position); }
   }
   return {
     group: g,
-    anchors: { rogue: rogueSeat.p.clone(), rogueDesk: holders.at(-1).phone.clone(), pair: pa.clone().add(pb).multiplyScalar(0.5), pairHead: pairA.student.head.clone().add(pairB.student.head).multiplyScalar(0.5) },
+    anchors: { near: (students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0]).seat.p.clone(), rogue: rogueSeat.p.clone(), rogueDesk: holders.at(-1).phone.clone(), pair: pa.clone().add(pb).multiplyScalar(0.5), pairHead: pairA.student.head.clone().add(pairB.student.head).multiplyScalar(0.5) },
     enter(p = {}) { Object.assign(target, { dim: 0, rings: 1, arcs: 1, rogue: 0, pair: 0, spot: 0, qr: 0 }, p); setFocus(p.focus || 'none'); },
     update(t, dt) {
       const k = 1 - Math.exp(-dt * 2.2);
       for (const key in st) st[key] += (target[key] - st[key]) * k;
       U.uDim.value = st.dim; U.uSpotOn.value = st.spot;
       qrMat.opacity = st.qr; qrLight.intensity = st.qr * 8; qrScan.material.opacity = st.qr * 0.8; qrScan.position.y = SCR.y + Math.sin(t * 1.4) * 2.0; beams.forEach(m => { m.uniforms.uTime.value = t; m.uniforms.uA.value = st.qr; });
+      if (focusMode === 'roll') {
+        const ri = Math.floor(t / 0.42) % rollOrder.length;
+        if (ri !== rollIdx) {
+          const prev = rollOrder[rollIdx]; if (prev) { prev.mesh.geometry.attributes.aFocus.setX(prev.k, 0); prev.f = 0; prev.mesh.geometry.attributes.aFocus.needsUpdate = true; }
+          rollIdx = ri; const cur = rollOrder[ri]; cur.mesh.geometry.attributes.aFocus.setX(cur.k, 1); cur.f = 1; cur.mesh.geometry.attributes.aFocus.needsUpdate = true;
+          spot.position.copy(cur.seat.p).add(V(0, 3.6, 0.3)); spot.target.position.copy(cur.seat.p).add(V(0, 0.6, 0)); U.uSpot.value.copy(spot.position);
+        }
+      }
       spot.intensity = st.spot * 6;
       hemi.intensity = 1.1 * (1 - st.dim * 0.9); key.intensity = 1.3 * (1 - st.dim * 0.85);
       glows.forEach(m => m.color.copy(m.userData.base).multiplyScalar(1 - st.dim * 0.75));
@@ -417,11 +429,50 @@ export function heroSet(ctx) {
   for (let i = 0; i < 5; i++) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.9 + i * 0.42, 0.012, 8, 160), new THREE.MeshBasicMaterial({ color: CYAN.clone().multiplyScalar(1.3), toneMapped: false, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); t.position.z = -0.6 - i * 0.05; rg.add(t); }
   for (const [x, y, z, s, c] of [[-2.6, -0.6, -1, 3.5, VIOLET], [2.8, -0.7, -1.2, 3.8, VIOLET], [0, -1.0, 0.3, 2.6, CYAN]]) { const h = H.haze(c, s, 0.22); h.position.set(x, y, z); g.add(h); }
   const L1 = new THREE.PointLight(CYAN, 10, 8); L1.position.set(-1.5, 0.5, 1.5); const L2 = new THREE.PointLight(VIOLET, 14, 8); L2.position.set(1.8, -0.5, 1.2); const L3 = new THREE.PointLight(0xffffff, 4, 6); L3.position.set(0, 2, 2); g.add(L1, L2, L3);
-  let showShield = true;
-  return { group: g, enter(p = {}) { showShield = p.shield !== false; },
+  // alternate screens: biometric face scan, photo quiz
+  const scrMesh = phone.userData.screen, defMap = scrMesh.material.map, defCol = scrMesh.material.color.clone();
+  const faceTex = H.canvasTex(600, 1240, (x) => {
+    x.fillStyle = '#12040a'; x.fillRect(0, 0, 600, 1240); x.fillStyle = '#000'; x.beginPath(); x.roundRect(220, 34, 160, 46, 23); x.fill();
+    x.strokeStyle = '#ff3355'; x.shadowColor = '#ff3355'; x.shadowBlur = 25; x.lineWidth = 6;
+    x.beginPath(); x.ellipse(300, 560, 170, 225, 0, 0, 7); x.stroke();
+    x.lineWidth = 3; x.globalAlpha = 0.75;
+    for (let i = 0; i < 9; i++) { x.beginPath(); x.ellipse(300, 560, 170 - i * 19, 225, 0, 0, 7); x.stroke(); }
+    for (let j = -4; j <= 4; j++) { x.beginPath(); x.moveTo(140, 560 + j * 50); x.lineTo(460, 560 + j * 50); x.stroke(); }
+    x.globalAlpha = 1; x.lineWidth = 7; const c = (cx, cy, a, b) => { x.beginPath(); x.moveTo(cx, cy + b); x.lineTo(cx, cy); x.lineTo(cx + a, cy); x.stroke(); };
+    c(80, 260, 70, 70); c(520, 260, -70, 70); c(80, 860, 70, -70); c(520, 860, -70, -70);
+    x.shadowBlur = 0; x.fillStyle = '#ff6680'; x.font = '600 44px Inter, sans-serif'; x.textAlign = 'center'; x.fillText('FACE SCAN', 300, 1000); x.font = '30px Inter, sans-serif'; x.fillStyle = '#ff99aa'; x.fillText('collecting biometric data', 300, 1050);
+  });
+  const quizTex = H.canvasTex(600, 1240, (x) => {
+    const gr = x.createLinearGradient(0, 0, 0, 1240); gr.addColorStop(0, '#0b0d26'); gr.addColorStop(1, '#130b33'); x.fillStyle = gr; x.fillRect(0, 0, 600, 1240);
+    x.fillStyle = '#000'; x.beginPath(); x.roundRect(220, 34, 160, 46, 23); x.fill();
+    x.textAlign = 'center'; x.fillStyle = '#e8ecff'; x.font = '600 46px Inter, sans-serif'; x.fillText('Who do you see?', 300, 190);
+    x.fillStyle = '#8f98c9'; x.font = '28px Inter, sans-serif'; x.fillText('Tap the classmates around you', 300, 236);
+    const cols = ['#c9a27e', '#8d5a3b', '#e0b896', '#6b4a35', '#d9b08c', '#a87452', '#f0c8a8', '#7b5640', '#b98a68'];
+    const hair = ['#1b1410', '#3a2618', '#121212', '#5a3a22', '#2a1c14', '#0e0b09', '#6b4a2b', '#1d1d1d', '#402a1a'];
+    const sel = [0, 4, 5, 7];
+    for (let k = 0; k < 9; k++) { const cx = 120 + (k % 3) * 180, cy = 380 + Math.floor(k / 3) * 210, r = 72;
+      x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.clip(); x.fillStyle = '#26285a'; x.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+      x.fillStyle = cols[k]; x.beginPath(); x.ellipse(cx, cy + 92, 64, 50, 0, 0, 7); x.fill(); x.beginPath(); x.arc(cx, cy - 6, 30, 0, 7); x.fill();
+      x.fillStyle = hair[k]; x.beginPath(); x.arc(cx, cy - 16, 31, Math.PI, 0); x.fill(); if (k % 3 === 1) { x.fillRect(cx - 31, cy - 18, 12, 40); x.fillRect(cx + 19, cy - 18, 12, 40); }
+      x.restore();
+      x.lineWidth = sel.includes(k) ? 7 : 3; x.strokeStyle = sel.includes(k) ? '#2ff3e0' : 'rgba(150,160,220,.35)'; x.shadowColor = '#2ff3e0'; x.shadowBlur = sel.includes(k) ? 18 : 0; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke(); x.shadowBlur = 0;
+      if (sel.includes(k)) { x.fillStyle = '#2ff3e0'; x.beginPath(); x.arc(cx + 52, cy + 52, 20, 0, 7); x.fill(); x.strokeStyle = '#06222a'; x.lineWidth = 6; x.beginPath(); x.moveTo(cx + 42, cy + 52); x.lineTo(cx + 50, cy + 60); x.lineTo(cx + 63, cy + 44); x.stroke(); }
+    }
+    x.fillStyle = '#2ff3e0'; x.beginPath(); x.roundRect(60, 1040, 480, 92, 46); x.fill(); x.fillStyle = '#04151a'; x.font = '600 38px Inter, sans-serif'; x.fillText('Submit', 300, 1100);
+  });
+  const scanG = new THREE.Group(); phone.add(scanG);
+  const gridTex = H.canvasTex(256, 256, (x) => { x.strokeStyle = 'rgba(255,60,90,1)'; x.lineWidth = 2; for (let i = 0; i <= 256; i += 32) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 256); x.stroke(); x.beginPath(); x.moveTo(0, i); x.lineTo(256, i); x.stroke(); } });
+  gridTex.wrapS = gridTex.wrapT = THREE.RepeatWrapping; gridTex.repeat.set(3, 6);
+  const grid = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 2.0), new THREE.MeshBasicMaterial({ map: gridTex, color: new THREE.Color(1.2, 0.25, 0.35), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); grid.position.z = 0.35; scanG.add(grid);
+  const sline = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.025), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 0.4, 0.6), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); sline.position.z = 0.36; scanG.add(sline);
+  let showShield = true, scanOn = 0, scanA = 0;
+  return { group: g, enter(p = {}) { showShield = p.shield !== false; scanOn = p.scan ? 1 : 0;
+      const m = p.screen === 'face' ? faceTex : p.screen === 'quiz' ? quizTex : defMap; scrMesh.material.map = m; scrMesh.material.color.copy(m === defMap ? defCol : new THREE.Color(1, 1, 1)); scrMesh.material.needsUpdate = true;
+      rg.visible = p.rings !== false; },
     update(t) { phone.rotation.y = -0.28 + Math.sin(t * 0.5) * 0.12; phone.position.y = Math.sin(t * 0.9) * 0.04;
       rg.children.forEach((r, i) => { const s = (t * 0.35 + i / 5) % 1; r.scale.setScalar(0.6 + s * 1.2); r.material.opacity = (1 - s) * 0.9; });
-      const k = shield.scale.x + ((showShield ? 1 : 0.001) - shield.scale.x) * 0.08; shield.scale.setScalar(k); shield.visible = k > 0.01; } };
+      const k = shield.scale.x + ((showShield ? 1 : 0.001) - shield.scale.x) * 0.08; shield.scale.setScalar(k); shield.visible = k > 0.01;
+      scanA += (scanOn - scanA) * 0.06; grid.material.opacity = scanA * 0.35; sline.material.opacity = scanA; sline.position.y = Math.sin(t * 1.6) * 0.8; gridTex.offset.y = -t * 0.05; } };
 }
 
 // =====================================================================================
