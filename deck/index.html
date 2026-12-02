@@ -4226,15 +4226,7 @@ void main() {
       <h2 data-e>Who is actually in the room?</h2>
       <ul class="pts">${Pt("a","<b>Person:</b> what we want to verify")}${Pt("n","<b>Account:</b> a friend can log in for you")}${Pt("n","<b>Phone:</b> a friend can carry it for you")}</ul>
       <p class="note" data-e>QR codes, logins and Bluetooth are <b>transferable</b>: they prove the account or the phone, not the person.</p>
-      <div class="callout"><h3 data-e>Biometrics are non-transferable, but too invasive</h3><p data-e>Fingerprints \xB7 Face recognition \xB7 Cameras in class</p></div>`},{id:"literature",layout:"wide",time:"1:15",set:"tiles",fog:.03,cam:s=>({pos:xt(0,5.6,7.6),tgt:xt(0,0,-.6),fov:42}),html:`
-      <div class="kicker" data-e>RELATED WORK</div>
-      <h2 data-e>What exists, and what is missing</h2>
-      <table class="lit"><tr><th data-e>Work</th><th data-e>Verifies the person</th><th data-e>Non-disruptive</th><th data-e>Anchor-free phone map</th><th data-e>Per-phone offsets</th></tr>
-      <tr><td data-e>Device location proofs: APPLAUS, LINK, ProLoc</td><td class="n">\u2717</td><td class="y">\u2713</td><td class="n">\u2717</td><td class="n">\u2717</td></tr>
-      <tr><td data-e>In-person meetups: Encointer, pseudonym parties</td><td class="y">\u2713</td><td class="n">\u2717</td><td class="n">\u2717</td><td class="n">\u2717</td></tr>
-      <tr><td data-e>Social authentication: trustees recognize you (Schechter)</td><td class="y">\u2713</td><td class="n">\u2717</td><td class="n">\u2717</td><td class="n">\u2717</td></tr>
-      <tr><td data-e>Phone network localization: Virtual Compass, Clark et al. 2020</td><td class="n">\u2717</td><td class="y">\u2713</td><td class="y">\u2713</td><td class="n">\u2717</td></tr>
-      <tr class="hl"><td data-e>This project</td><td class="y">\u2713</td><td class="y">\u2713</td><td class="y">\u2713</td><td class="y">\u2713</td></tr></table>`},{id:"journey",layout:"left",time:"1:30",set:"stack",fog:.03,cam:s=>({pos:xt(-4.8,3.3,6.4),tgt:xt(-1.6,2,0),fov:42}),html:`
+      <div class="callout"><h3 data-e>Biometrics are non-transferable, but too invasive</h3><p data-e>Fingerprints \xB7 Face recognition \xB7 Cameras in class</p></div>`},{id:"journey",layout:"left",time:"1:30",set:"stack",fog:.03,cam:s=>({pos:xt(-4.8,3.3,6.4),tgt:xt(-1.6,2,0),fov:42}),html:`
       <div class="kicker" data-e>HOW WE GOT HERE</div>
       <h2 data-e>From talking to tapping</h2>
       <ol class="steps"><li><b>1</b><span data-e><em>People verify people.</em> Talk, ask, raise a hand, show a gesture<br><small>\u2717 Disrupts class \xB7 strangers don\u2019t know each other\u2019s names</small></span></li>
@@ -4269,7 +4261,15 @@ void main() {
       <div class="big" data-e>93%</div>
       <h2 class="sub" data-e>of the witnesses we pick are nearly as close as the best available</h2>
       <div class="bars">${Nh("Loudest signal",80)}${Nh("Weighted MDS + offsets",87)}${Nh("MLE + offsets",93,1)}</div>
-      <p class="note" data-e>5 witnesses per student; a witness is good if they sit within 1 m of the student\u2019s true 5th-closest classmate.</p>`},{id:"next",layout:"left",time:"1:30",set:"cube",fog:.03,p:{},cam:s=>({pos:xt(2.6,3.2,6.8),tgt:xt(.4,1.2,0),fov:42}),html:`
+      <p class="note" data-e>5 witnesses per student; a witness is good if they sit within 1 m of the student\u2019s true 5th-closest classmate.</p>`},{id:"literature",layout:"wide",time:"1:15",set:"tiles",fog:.03,cam:s=>({pos:xt(0,5.6,7.6),tgt:xt(0,0,-.6),fov:42}),html:`
+      <div class="kicker" data-e>RELATED WORK</div>
+      <h2 data-e>What exists, and what we add</h2>
+      <table class="lit"><tr><th data-e>Work</th><th data-e>Verifies the person</th><th data-e>Non-disruptive</th><th data-e>Anchor-free phone map</th><th data-e>Per-phone offsets</th></tr>
+      <tr><td data-e>Device location proofs: APPLAUS, LINK, ProLoc</td><td class="n">\u2717</td><td class="y">\u2713</td><td class="n">\u2717</td><td class="n">\u2717</td></tr>
+      <tr><td data-e>In-person meetups: Encointer, pseudonym parties</td><td class="y">\u2713</td><td class="n">\u2717</td><td class="n">\u2717</td><td class="n">\u2717</td></tr>
+      <tr><td data-e>Social authentication: trustees recognize you (Schechter)</td><td class="y">\u2713</td><td class="n">\u2717</td><td class="n">\u2717</td><td class="n">\u2717</td></tr>
+      <tr><td data-e>Phone network localization: Virtual Compass, Clark et al. 2020</td><td class="n">\u2717</td><td class="y">\u2713</td><td class="y">\u2713</td><td class="n">\u2717</td></tr>
+      <tr class="hl"><td data-e>This project</td><td class="y">\u2713</td><td class="y">\u2713</td><td class="y">\u2713</td><td class="y">\u2713</td></tr></table>`},{id:"next",layout:"left",time:"1:30",set:"cube",fog:.03,p:{},cam:s=>({pos:xt(2.6,3.2,6.8),tgt:xt(.4,1.2,0),fov:42}),html:`
       <div class="kicker" data-e>WHAT LIMITS US NOW</div>
       <h2 data-e>The data, not the algorithm</h2>
       <ul class="pts">${Pt("n","Simulation at our noise level: no algorithm does much better. We are near the ceiling.")}${Pt("a","<b>Offsets don\u2019t change over time</b>: longer recordings average the noise away")}${Pt("a","<b>30 s calibration</b> per phone removes the offsets directly")}${Pt("a","Same data has <b>massive redundancy</b>: 1,165 readings for ~160 unknowns")}</ul>`},{id:"spring",layout:"left",time:"1:00",set:"timeline",fog:.035,cam:s=>({pos:xt(-3.6,4,7.6),tgt:xt(-1.6,.6,-1),fov:42}),html:`
