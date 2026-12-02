@@ -136,19 +136,20 @@ Open questions are marked **⚠ TODO**.
 
 ---
 
-## 9 · The protocol: a photo quiz (1:15)
+## 9 · Our solution: a photo quiz (1:15)
 
 **On screen**
-- A photo quiz: verify others, not yourself
-- → You see a few classmates' **profile pictures**
-- → Tap the ones **you can see** in the room
-- ✓ Your attendance comes from what **others** report
-- A friend can carry your phone, but they can't make others see your face.
+- Our solution: a photo quiz
+1. During class, each student gets a short quiz on their phone
+2. It shows a few classmates' **profile pictures**
+3. They tap the ones they **can see** in the room
+4. You are **verified** when enough classmates confirm you
+- Verify others, not yourself: a friend can carry your phone, but can't make others see your face.
 
 **Script**
-> "What survived is a photo quiz. Each student sees a few classmates' profile pictures, the ones they uploaded themselves, and taps the ones they can see. You never prove your own presence; it comes from what others report. No scans, no cameras, just a quick tap."
+> "Here's our solution. During class, each student gets a short quiz on their phone. It shows a few classmates' profile pictures, the ones they uploaded themselves. You tap the ones you can see in the room. You're verified when enough classmates confirm you. You never prove your own presence, and a friend can carry your phone but can't make others see your face."
 
-**Visual:** close-up of a phone in a student's hand showing a 3×3 grid of classmates, some ticked. On the next slide the camera pulls back and that same phone becomes the POV phone asking about Karim.
+**Visual:** close-up of a phone in a student's hand showing a 3×3 grid of classmates, some ticked. On the next slide the camera pulls back and the screen slides sideways, like switching apps, to "Do you see Karim?".
 
 ---
 
@@ -171,10 +172,10 @@ Open questions are marked **⚠ TODO**.
 **On screen**
 - **The fix → Bluetooth** (big)
 - Reconstruct who sits next to you, then only ask them.
-- Phones hear nearby phones. Bluetooth only picks **who gets asked**; it never proves presence.
+- Phones hear nearby phones. Bluetooth only picks **who gets asked**: it can't prove presence, and a missing signal can't prove absence.
 
 **Script**
-> "So we use Bluetooth. Phones can hear nearby phones, so we only send your photo to your neighbours. Bluetooth never proves you're there; it only chooses who gets asked."
+> "So we use Bluetooth. Phones can hear nearby phones, so we only send your photo to your neighbours. Bluetooth never proves you're there, and a missing signal doesn't prove you're absent; it only chooses who gets asked."
 
 **Visual:** the camera rises from the POV to an overhead view of one student's nearest neighbours lit, linked by light, with Bluetooth rings around them and a big 3D Bluetooth badge floating above.
 
