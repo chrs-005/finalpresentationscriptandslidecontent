@@ -127,6 +127,18 @@ body.editing [data-k]{cursor:pointer}
 body.editing .ed-sel{outline:2px solid var(--violet)!important;outline-offset:4px}
 body.editing #toast{bottom:70px}
 #edjson{position:fixed;z-index:60;left:50%;bottom:70px;transform:translateX(-50%);width:min(640px,90vw);height:200px;background:#070914;color:#cfe;border:1px solid var(--cyan);border-radius:10px;font:12px "JetBrains Mono",monospace;padding:10px}
+.meta p span[data-morph]{display:inline;font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;margin:0}
+.panel>.nofx{opacity:1!important;transform:none!important;filter:none!important}
+.team{display:flex;gap:clamp(28px,5vw,90px);justify-content:center;margin:10px 0 26px}
+.member{display:flex;flex-direction:column;align-items:center;gap:18px;width:clamp(180px,20vw,300px)}
+.portrait{width:clamp(150px,15vw,240px);aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle at 50% 35%,rgba(139,92,255,.35),rgba(10,12,28,.8) 70%);border:1px solid rgba(47,243,224,.45);box-shadow:0 0 40px rgba(47,243,224,.18),inset 0 0 30px rgba(139,92,255,.25);overflow:hidden;opacity:0;transform:translateY(24px) scale(.92);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.slide.on .portrait{opacity:1;transform:none}
+.slide.on .member:nth-child(1) .portrait{transition-delay:.55s}.slide.on .member:nth-child(2) .portrait{transition-delay:.7s}.slide.on .member:nth-child(3) .portrait{transition-delay:.85s}
+.portrait svg{position:absolute;inset:14% 14% 0;fill:rgba(185,195,255,.22)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mname{font-size:clamp(22px,1.9vw,32px);font-weight:600;color:#fff;letter-spacing:-.01em;white-space:nowrap}
+.s-team .adv{color:var(--dim);font-size:15px}
+.s-team .panel{max-width:min(1300px,94vw)!important}.slide.s-team::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 50% 52%,rgba(3,4,12,.78),rgba(3,4,12,.35) 70%,transparent)}.s-team .kicker{margin-bottom:26px}
 </style>
 </head>
 <body>
