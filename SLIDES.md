@@ -1,6 +1,6 @@
 # Final presentation: slide content and script
 
-EECE 501 · 18 min talk + 7 min Q&A · 20 slides
+EECE 501 · 18 min talk + 7 min Q&A · 21 slides
 Live deck: https://claude.ai/artifact/Jc3GpJ4akDYkTBBz36SZ3X
 
 Each slide has three parts:
@@ -150,22 +150,35 @@ Open questions are marked **⚠ TODO**.
 
 ---
 
-## 10 · But what if they sit far away? (1:00)
+## 10 · But what if they sit far away? (0:40)
 
 **On screen**
-- Only ask classmates who can see you
-- ✗ A random classmate across the room can't tell if you're there
-- ✓ **Bluetooth:** phones hear nearby phones, so we ask your neighbours
-- → It only chooses **who gets asked**, it never proves presence
+- You can't verify someone you can't see
+- ✗ The quiz may ask about someone **across the hall**
+- ✗ Your answer is then a **guess**, not evidence
 
 **Script**
-> "One follow-up question: what if the quiz shows you someone sitting at the other end of the hall? You can't tell if they're there. So we use Bluetooth: phones hear nearby phones, and we only ask your neighbours. Bluetooth never proves presence; it only chooses who gets asked."
+> "But a random quiz has a problem. Imagine you're in the back row and your phone asks: do you see Karim? Karim is a tiny figure at the other end of the hall. Whatever you answer is a guess, not evidence."
 
-**Visual:** the hall from above, with one student's nearest neighbours lit and Bluetooth rings around them.
+**Visual:** POV from the back row. The phone in your hand asks "Do you see Karim?" while Karim is a tiny figure near the stage, with a red tag above him.
 
 ---
 
-## 11 · The catch: one Bluetooth signal is a bad ruler (1:15)
+## 11 · The fix: Bluetooth (0:50)
+
+**On screen**
+- Only ask classmates who can see you
+- ✓ Phones hear nearby phones, so we ask **your neighbours**
+- → It only chooses **who gets asked**, it never proves presence
+
+**Script**
+> "So we use Bluetooth. Phones can hear nearby phones, so we only send your photo to your neighbours. Bluetooth never proves you're there; it only chooses who gets asked."
+
+**Visual:** the camera rises from the POV to an overhead view of one student's nearest neighbours lit, with Bluetooth rings around them.
+
+---
+
+## 12 · The catch: one Bluetooth signal is a bad ruler (1:15)
 
 **On screen**
 - Pilot: one phone, 19 seats
@@ -181,7 +194,7 @@ Open questions are marked **⚠ TODO**.
 
 ---
 
-## 12 · The class test (1:00)
+## 13 · The class test (1:00)
 
 **On screen**
 - Every phone broadcasts and listens
@@ -199,7 +212,7 @@ Open questions are marked **⚠ TODO**.
 
 ---
 
-## 13 · The model (1:30)
+## 14 · The model (1:30)
 
 **On screen**
 
@@ -217,7 +230,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 14 · The hidden factor: phone offsets (1:15)
+## 15 · The hidden factor: phone offsets (1:15)
 
 **On screen**
 - Every phone is a little loud or quiet
@@ -231,7 +244,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 15 · What we tried (1:00)
+## 16 · What we tried (1:00)
 
 **On screen:** every major family, on the same data:
 - Loudest-signal baseline
@@ -246,7 +259,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 16 · Result: witness quality (1:45)
+## 17 · Result: witness quality (1:45)
 
 **On screen**
 - **93%** of the witnesses we pick are nearly as close as the best available
@@ -265,7 +278,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 17 · Related work (1:15)
+## 18 · Related work (1:15)
 
 **⚠ TODO:** check whether the template or rubric requires a literature slide. If it doesn't, move this slide to Q&A backup.
 
@@ -289,7 +302,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 18 · What limits us now (1:30)
+## 19 · What limits us now (1:30)
 
 **On screen**
 - The data, not the algorithm
@@ -305,7 +318,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 19 · Spring plan (1:00)
+## 20 · Spring plan (1:00)
 
 **On screen:** a Gantt chart, Feb–May:
 - Second class test: longer recordings + calibration
@@ -329,7 +342,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 20 · Conclusion (0:45)
+## 21 · Conclusion (0:45)
 
 **On screen**
 - Attendance you can't hand to a friend
@@ -345,11 +358,11 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ## Open items
 
-- [ ] Slide 17: literature slide required by the template? If not, move to backup.
+- [ ] Slide 18: literature slide required by the template? If not, move to backup.
 - [ ] Slide 8: add missing variations (Joey, Tatiana).
-- [ ] Slide 12: exact test date and listener count.
-- [ ] Slide 16: measure real seat and row spacing, then rerun the metrics.
-- [ ] Slide 18: confirm the "~160 unknowns" framing.
-- [ ] Timing: slide budgets add up to ~21 min. Trim (e.g. move slide 17 to backup, shorten 13–14).
+- [ ] Slide 13: exact test date and listener count.
+- [ ] Slide 17: measure real seat and row spacing, then rerun the metrics.
+- [ ] Slide 19: confirm the "~160 unknowns" framing.
+- [ ] Timing: slide budgets add up to ~21 min. Trim (e.g. move slide 18 to backup, shorten 14–15).
 - [ ] Decide who presents which slides.
 - [ ] Unsure button: keep or drop (not shown for now).
