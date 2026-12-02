@@ -53,8 +53,8 @@ export const SLIDES = [
       <ul class="pts">${pt('y', '<b>Redundant:</b> every seat is checked by several neighbours')}${pt('n', 'Shows a seat is <b>occupied</b>, not <b>who</b> is in it')}</ul>`,
   },
   {
-    id: 'biometrics', layout: 'right', time: '0:40', set: 'hero', fog: 0.045, bloom: 0.34, p: { shield: false, scan: true, screen: 'face', rings: false, pose: { x: -0.05, y: 0.18, z: -0.05 } },
-    cam: a => ({ pos: V(2.3, 0.7, 5.6), tgt: V(2.0, 0.05, 0), fov: 40 }),
+    id: 'biometrics', layout: 'right', time: '0:40', set: 'hall', fog: 0.09, drift: 0.02, bloom: 0.4, bloomTh: 0.45, p: { focus: 'scan', dim: 0.96, rings: 0, arcs: 0 },
+    cam: a => ({ pos: a.scanCam, tgt: a.scanTgt, fov: 36 }),
     html: `
       <h2 class="huge" data-e>Biometrics?</h2>
       <p class="lead" data-e>Proves who you are, but at a price.</p>
@@ -131,7 +131,7 @@ export const SLIDES = [
       <div class="stats"><div><b data-e>39</b><span data-e>phones (seats)</span></div><div><b data-e>35</b><span data-e>phones that listened</span></div><div><b data-e>1,165</b><span data-e>directed readings</span></div><div><b data-e>0</b><span data-e>anchors or room layout</span></div></div>`,
   },
   {
-    id: 'offsets', layout: 'right', time: '1:15', set: 'cube', fog: 0.03,
+    id: 'offsets', layout: 'right', time: '1:15', set: 'cube', fog: 0.03, p: { mode: 'pulse' },
     cam: a => ({ pos: V(1.2, 2.3, 7.4), tgt: V(2.3, 1.3, 0), fov: 40 }),
     html: `
       <h2 data-e>Same distance, different phone, different signal</h2>
@@ -164,6 +164,14 @@ export const SLIDES = [
       <div class="rule"><b data-e>A pick counts</b><span data-e>if it sits at most <em>1 m farther from you</em> than your 5th-closest classmate (≈ two seats)</span></div>
       <div class="bars">${bar('Loudest signal', 80)}${bar('Weighted MDS + offsets', 87)}${bar('MLE + offsets', 93, 1)}</div>
       <p class="note" data-e>Strict, no tolerance: your 5 nearest found in our top 7: MLE <b>76%</b> vs 65% and 62%.</p>`,
+  },
+  {
+    id: 'quizdesign', layout: 'left', time: '1:15', set: 'graph', fog: 0.025,
+    cam: a => ({ pos: V(1.2, 1.6, 12.8), tgt: V(0.2, 0.4, 0), fov: 40 }),
+    html: `
+      <h2 data-e>Making the quiz hard to cheat</h2>
+      <div class="cards one">${card('Decoys, announced', 'Some photos are of students known to be absent. Everyone knows decoys exist, so saying “yes” to everyone gets you caught.')}${card('Clique detection', 'Learn who always sits together and vouches for each other, and ask independent classmates instead of friends.')}${card('Adaptive questions', 'Each round targets the students we are least sure about, and picks reviewers with a different view (Bayesian allocation).')}</div>
+      <p class="note" data-e><b>Status:</b> brainstormed this semester. Algorithm design and testing come next semester.</p>`,
   },
   {
     id: 'literature', layout: 'wide', time: '1:15', set: 'tiles', fog: 0.03,
