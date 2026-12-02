@@ -41,8 +41,8 @@ export const SLIDES = [
     id: 'parallel', layout: 'left', time: '0:45', set: 'hall', bloom: 0.42, bloomTh: 0.4, fog: 0.02, drift: 0.4, p: { focus: 'qr', dim: 0.4, qr: 1, rings: 0, arcs: 0 },
     cam: a => ({ pos: V(-4.0, 4.1, 2.4), tgt: V(-2.5, 1.45, -7.0), fov: 51 }),
     html: `
-      <h2 data-e>Sign a sheet, or scan a QR code</h2>
-      <ul class="pts">${pt('y', '<b>Parallel:</b> the whole class at once')}${pt('n', '<b>Transferable:</b> a friend signs the sheet for you')}${pt('n', '<b>Transferable:</b> a photo of the QR gets forwarded')}</ul>`,
+      <h2 data-e>Sign a sheet, tap your AUB ID, or scan a QR code</h2>
+      <ul class="pts">${pt('y', '<b>Parallel:</b> the whole class at once')}${pt('n', '<b>Transferable:</b> a friend signs the sheet for you')}${pt('n', '<b>Transferable:</b> you can hand your AUB ID to a friend')}${pt('n', '<b>Transferable:</b> a photo of the QR gets forwarded')}</ul>`,
   },
   {
     id: 'origin', layout: 'left', time: '1:00', set: 'hall', fog: 0.02, drift: 0.25, bloom: 0.25, bloomTh: 0.7, p: { focus: 'form', dim: 0.82, rings: 0, arcs: 0 },
@@ -57,8 +57,8 @@ export const SLIDES = [
     cam: a => ({ pos: V(2.3, 0.7, 5.6), tgt: V(2.0, 0.05, 0), fov: 40 }),
     html: `
       <h2 class="huge" data-e>Biometrics?</h2>
-      <p class="lead" data-e>Proves who you are, at a cost.</p>
-      <ul class="pts">${pt('y', '<b>Non-transferable:</b> only you have your face')}${pt('n', '<b>Invasive:</b> fingerprints, face recognition, cameras in class')}</ul>`,
+      <p class="lead" data-e>Proves who you are, but at a price.</p>
+      <ul class="pts">${pt('y', '<b>Non-transferable:</b> only you have your face')}${pt('n', '<b>Invasive:</b> fingerprints, face recognition, cameras in class')}${pt('n', '<b>Costly:</b> scanners or cameras in every room, plus secure storage of biometric data')}</ul>`,
   },
   {
     id: 'social', layout: 'left', time: '1:15', set: 'graph', fog: 0.025,
