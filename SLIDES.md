@@ -1,6 +1,6 @@
 # Final presentation: slide content and script
 
-EECE 501 · 18 min talk + 7 min Q&A · 22 slides
+EECE 501 · 18 min talk + 7 min Q&A · 23 slides
 Live deck: https://claude.ai/artifact/Jc3GpJ4akDYkTBBz36SZ3X
 
 Each slide has three parts:
@@ -96,7 +96,7 @@ Open questions are marked **⚠ TODO**.
 **Script**
 > "Biometrics would solve identity: nobody can lend you their face. But it means collecting fingerprints or faces and putting cameras on students, and it's costly: hardware in every room and secure storage for biometric data."
 
-**Visual:** a phone running a red face scan.
+**Visual:** the seat form slides out of view; the camera zooms onto one student's face while the class fades to dark, and a red face-scan overlay (brackets, scan line, "FACE SCAN · 87%") runs over it.
 
 ---
 
@@ -244,7 +244,7 @@ Open questions are marked **⚠ TODO**.
 **Script**
 > "When we looked at the data, the first surprise was the phones themselves. Average signal strength differs by about five decibels from phone to phone, even at the same distance. More than half of all the variation comes from the phones, not from distance. A loud phone looks close to everyone. So each phone has its own transmit and receive offset, and our model has to include them."
 
-**Visual:** the phone in its glass dome; the camera then moves closer to the same phone for the model slide.
+**Visual:** the phone in its glass cube sends out expanding signal shells. On the next slide those shells settle and grow into the large dome around the same phone.
 
 ---
 
@@ -302,7 +302,23 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 19 · Related work (1:15)
+## 19 · Making the quiz hard to cheat (1:15)
+
+**On screen**
+- Making the quiz hard to cheat
+- **Decoys, announced:** some photos are of students known to be absent. Everyone knows decoys exist, so saying "yes" to everyone gets you caught.
+- **Clique detection:** learn who always sits together and vouches for each other, and ask independent classmates instead of friends.
+- **Adaptive questions:** each round targets the students we are least sure about, and picks reviewers with a different view (Bayesian allocation).
+- **Status:** brainstormed this semester. Algorithm design and testing come next semester.
+
+**Script**
+> "Bluetooth tells us who to ask. The next question is how to stop people from gaming the quiz. We brainstormed three ideas. First, decoys: some photos are of students we know are absent, and we tell everyone decoys exist, so saying yes to everyone is a losing strategy. Second, clique detection: over time we learn who always sits together and vouches for each other, and we ask independent classmates instead. Third, adaptive questioning: each round focuses on the students we're least sure about and picks reviewers with a different vantage point, using Bayesian task allocation. These are designed, not yet built; the algorithms and testing are next semester's work."
+
+**Visual:** the classmate network, with one red outlier who isn't confirmed.
+
+---
+
+## 20 · Related work (1:15)
 
 **⚠ TODO:** check whether the template or rubric requires a literature slide. If it doesn't, move this slide to Q&A backup.
 
@@ -326,7 +342,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 20 · What limits us now (1:30)
+## 21 · What limits us now (1:30)
 
 **On screen**
 - The data, not the algorithm
@@ -342,7 +358,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 21 · Spring plan (1:00)
+## 22 · Spring plan (1:00)
 
 **On screen:** a Gantt chart, Feb–May:
 - Second class test: longer recordings + calibration
@@ -366,7 +382,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 22 · Conclusion (0:45)
+## 23 · Conclusion (0:45)
 
 **On screen**
 - Attendance you can't hand to a friend
@@ -382,11 +398,11 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ## Open items
 
-- [ ] Slide 19: literature slide required by the template? If not, move to backup.
+- [ ] Slide 20: literature slide required by the template? If not, move to backup.
 - [ ] Slide 8: add missing variations (Joey, Tatiana).
 - [ ] Slide 14: exact test date and listener count.
 - [ ] Slide 18: measure real seat and row spacing, then rerun the metrics.
-- [ ] Slide 20: confirm the "~160 unknowns" framing.
-- [ ] Timing: slide budgets add up to ~22 min. Trim (e.g. move slide 19 to backup, shorten 15–16).
+- [ ] Slide 21: confirm the "~160 unknowns" framing.
+- [ ] Timing: slide budgets add up to ~23 min. Trim (e.g. move slide 20 to backup, shorten 15–16).
 - [ ] Decide who presents which slides.
 - [ ] Unsure button: keep or drop (not shown for now).
