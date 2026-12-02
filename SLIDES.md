@@ -233,11 +233,26 @@ Open questions are marked **⚠ TODO**.
 
 ---
 
-## 15 · The model (1:30)
+## 15 · Same distance, different phone, different signal (1:15)
+
+**On screen**
+- Same distance, different phone, different signal
+- **±5 dB** spread in each phone's average signal · **59%** of all variation comes from the phones themselves
+- ✗ A loud phone looks **close to everyone**; a deaf one looks far from everyone
+- → Each phone has a fixed **transmit** and **receive offset**, so the model must include them
+
+**Script**
+> "When we looked at the data, the first surprise was the phones themselves. Average signal strength differs by about five decibels from phone to phone, even at the same distance. More than half of all the variation comes from the phones, not from distance. A loud phone looks close to everyone. So each phone has its own transmit and receive offset, and our model has to include them."
+
+**Visual:** the phone in its glass dome; the camera then moves closer to the same phone for the model slide.
+
+---
+
+## 16 · The model: offsets included (1:30)
 
 **On screen**
 
-M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>‖ + t<sub>j</sub> + r<sub>i</sub> + ε<sub>ij</sub>
+M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>‖ + **t<sub>j</sub> + r<sub>i</sub>** (highlighted) + ε<sub>ij</sub>
 
 - M<sub>ij</sub>: signal phone i hears from phone j
 - x<sub>i</sub>: unknown position of phone i
@@ -247,21 +262,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 - Goal: find every x<sub>i</sub> in a unit square, relative positions only.
 
 **Script**
-> "Each reading is a distance effect, plus how loud the sender is, plus how sensitive the listener is, plus noise. Only relative positions matter, so we normalize the map to a unit square."
-
----
-
-## 16 · The hidden factor: phone offsets (1:15)
-
-**On screen**
-- Every phone is a little loud or quiet
-- **59%** of signal variation comes from the phones themselves
-- **±5 dB** typical transmit offset
-- ✗ A loud phone looks **close to everyone**
-- ✓ Each phone is heard by many and hears many, so its offset can be **estimated together with the map**
-
-**Script**
-> "Most of the variation isn't distance at all; it's the phones. A loud phone looks close to everyone. But because every phone is heard by many others and hears many others, we can estimate each phone's offset at the same time as the map."
+> "So each reading is a distance effect, plus how loud the sender is, plus how sensitive the listener is, plus noise. Only relative positions matter, so we normalize the map to a unit square."
 
 ---
 
