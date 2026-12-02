@@ -201,7 +201,7 @@ export function hallSet(ctx) {
       x.strokeStyle = '#c0392b'; x.lineWidth = 5; x.beginPath(); x.ellipse(105, 455, 85, 28, 0, 0, 7); x.stroke(); x.fillStyle = '#c0392b'; x.font = '600 24px Inter, sans-serif'; x.fillText('signed by a friend?', 210, 462);
     });
     const sheet = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.8), new THREE.MeshBasicMaterial({ map: sheetTex, color: new THREE.Color(0.42, 0.42, 0.42), depthTest: false }));
-    sheet.position.copy(at3(3.0, 0.55, -0.5)); sheet.scale.setScalar(1.6); sheet.lookAt(fc); sheet.rotateZ(0.16); sheet.rotateX(-0.3); sheet.renderOrder = 21; qrGroup.add(sheet);
+    sheet.position.copy(at3(3.0, 0.44, -0.5)); sheet.scale.setScalar(1.5); sheet.lookAt(fc); sheet.rotateZ(0.16); sheet.rotateX(-0.3); sheet.renderOrder = 21; qrGroup.add(sheet);
     // ID reader on a post + a card tapping it
     const rd = new THREE.Group(); rd.position.copy(at3(3.3, 2.05, -0.3)); rd.scale.setScalar(1.5); rd.lookAt(fc.clone().setY(rd.position.y)); qrGroup.add(rd);
     const post = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.0, 0.08), H.dark(0x1a1c28, 0.6)); post.position.y = -0.62; rd.add(post);
@@ -656,12 +656,12 @@ export function cubeSet(ctx) {
   const rings = []; for (let i = 0; i < 3; i++) { const r = new THREE.Mesh(new THREE.RingGeometry(0.97, 1, 96), new THREE.MeshBasicMaterial({ color: CYAN.clone().multiplyScalar(1.2), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); r.rotation.x = -Math.PI / 2; r.position.y = 0.012; g.add(r); rings.push(r); }
   const h1 = H.haze(CYAN, 6, 0.15); h1.position.set(0, 1, -1); g.add(h1); const h2 = H.haze(VIOLET, 10, 0.12); h2.position.set(3, 1, -4); g.add(h2);
   // pulse mode: expanding signal shells leave the phone; dome mode: they settle into the dome
-  const shells = [0, 1, 2].map(() => { const m = mkDome(); const sh = new THREE.Mesh(dome.geometry, m); sh.position.copy(C); sh.position.y = 0; g.add(sh); return sh; });
+  const shells = [0, 1, 2, 3].map(() => { const sh = new THREE.Mesh(new THREE.TorusGeometry(1, 0.014, 8, 160), new THREE.MeshBasicMaterial({ color: CYAN.clone().multiplyScalar(1.3), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); ph.add(sh); return sh; });
   let domeT = 1, domeA = 1;
   return { group: g, enter(p = {}) { domeT = p.mode === 'pulse' ? 0 : 1; },
     update(t) { domeA += (domeT - domeA) * 0.035; const e = domeA * domeA * (3 - 2 * domeA);
       dome.scale.setScalar(0.12 + 0.88 * e); domeMat.uniforms.uA.value = e; rim.scale.setScalar(0.12 + 0.88 * e); rim.material.opacity = e;
-      shells.forEach((sh, i) => { const s = (t * 0.32 + i / 3) % 1; sh.scale.setScalar(0.08 + s * (0.55 + 0.45 * e)); sh.material.uniforms.uA.value = (1 - s) * 2.2 * (1 - e); sh.material.uniforms.uTime.value = t; sh.visible = e < 0.98; });
+      shells.forEach((sh, i) => { const s = (t * 0.35 + i / 4) % 1; sh.scale.setScalar(1.15 + s * 2.6); sh.material.opacity = (1 - s) * 0.95 * (1 - e); sh.visible = e < 0.98; });
       domeMat.uniforms.uTime.value = t; cube.rotation.y = 0.5 + Math.sin(t * 0.2) * 0.25; cube.position.y = C.y + Math.sin(t * 0.9) * 0.05; ph.rotation.y = -1.0 + Math.sin(t * 0.6) * 0.2;
       rings.forEach((r, i) => { const s = (t * 0.25 + i / 3) % 1; r.scale.setScalar(0.3 + s * 2.7); r.material.opacity = (1 - s) * 0.7; }); bat.material.opacity = 0.8 + 0.2 * Math.sin(t * 3); } };
 }
