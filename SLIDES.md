@@ -66,7 +66,7 @@ Open questions are marked **⚠ TODO**.
 **Script**
 > "So we pass a sheet, tap student IDs, or show a QR code. All parallel, all transferable: a friend signs for you, carries your AUB ID, or forwards a photo of the QR."
 
-**Visual:** the professor shows a QR code and students scan it.
+**Visual:** the professor shows a QR code and students scan it; a sign-in sheet with names, IDs and signatures (one circled: "signed by a friend?") floats in front, and an AUB ID card taps a reader on a post.
 
 ---
 
@@ -283,9 +283,11 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 ## 18 · Result: witness quality (1:45)
 
 **On screen**
-- **93%** of the witnesses we pick are nearly as close as the best available
+- **93%** · Witness quality
+- of the 5 classmates we ask about you are among your nearest
+- **A pick counts** if it sits at most **1 m farther from you** than your 5th-closest classmate (≈ two seats)
 - Loudest signal 80% · Weighted MDS + offsets 87% · **MLE + offsets 93%**
-- 5 witnesses per student; a witness is good if they sit within 1 m of the student's true 5th-closest classmate.
+- Strict, no tolerance: your 5 nearest found in our top 7: MLE **76%** vs 65% and 62%.
 
 **Script**
 > "We don't ask whether a witness is close in absolute terms. We ask whether they're nearly as close as the best witnesses that student could have had. If you sit alone, nobody is close, so we don't punish the algorithm for that. With offsets modelled, 93% of the witnesses we pick qualify."
