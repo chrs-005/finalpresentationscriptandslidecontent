@@ -11,8 +11,8 @@ export const SLIDES = [
     id: 'cover', layout: 'left', time: '0:20', set: 'hall', fog: 0.018, p: { dim: 0, rings: 1.6, arcs: 1.6 },
     cam: a => ({ pos: V(-6.2, 5.4, 6.8), tgt: V(2.2, 1.2, -3.2), fov: 50 }),
     html: `
-      <div class="eyebrow" data-e>EECE 501 · FINAL YEAR PROJECT · FALL 2026</div>
-      <h1 class="title" data-e>Privacy-Preserving Presence Verification</h1>
+      <div class="eyebrow brand-ph" aria-hidden="true">EECE 501 · Final Year Project · Fall 2026</div>
+      <h1 class="title" data-e>Privacy-Preserving<br>Presence Verification</h1>
       <p class="subtitle" data-e>Peer-verified attendance with Bluetooth-assisted witness selection</p>
       <div class="meta">
         <div><span data-e>TEAM</span><p data-e>Christophe El Chabab<br>Tatiana Nohra<br>Joey Saade</p></div>

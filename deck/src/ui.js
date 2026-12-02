@@ -13,8 +13,8 @@ export function initUI({ slides, onGo }) {
     const el = document.createElement('section');
     el.className = `slide ${s.layout}`; el.dataset.i = i;
     el.innerHTML = `<div class="panel">${s.html}</div>
-      <div class="pill" data-e>${s.time} · ${s.id === 'cover' ? 'title' : 'budget'}</div>
-      <div class="foot"><span data-e>EECE 501 · Privacy-Preserving Presence Verification</span><span class="n">${String(i + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}</span></div>`;
+`;
+    el.classList.add('s-' + s.id);
     let k = 0;
     el.querySelectorAll('[data-e]').forEach(e => {
       const id = `${s.id}:${k++}`; e.dataset.k = id;
@@ -26,6 +26,17 @@ export function initUI({ slides, onGo }) {
     layer.appendChild(el);
   });
   const imgs = {};
+  const brand = document.createElement('div'); brand.id = 'brand'; brand.textContent = 'EECE 501 · Final Year Project · Fall 2026';
+  const num = document.createElement('div'); num.id = 'num';
+  document.body.append(brand, num);
+  const placeBrand = (animate) => {
+    brand.classList.toggle('anim', !!animate);
+    const ph = slides[i].id === 'cover' && layer.querySelector('.s-cover .brand-ph');
+    const pad = Math.max(28, Math.min(88, innerWidth * 0.05)), top = Math.max(22, Math.min(40, innerHeight * 0.04));
+    if (ph) { const r = ph.getBoundingClientRect(); brand.style.left = r.left + 'px'; brand.style.top = r.top + 'px'; brand.classList.add('big'); }
+    else { brand.classList.remove('big'); brand.style.left = (innerWidth - pad - brand.offsetWidth) + 'px'; brand.style.top = top + 'px'; }
+  };
+  addEventListener('resize', () => placeBrand(false));
 
   let i = 0, editing = false, photoMode = false, hidden = false;
   const show = () => {
@@ -34,6 +45,8 @@ export function initUI({ slides, onGo }) {
     count.textContent = `${i + 1} / ${slides.length}`;
     Object.entries(imgs).forEach(([k, im]) => im.classList.toggle('on', photoMode && slides[i].photo === k));
     history.replaceState(null, '', '#' + slides[i].id);
+    num.textContent = `${String(i + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    requestAnimationFrame(() => placeBrand(show.ran)); show.ran = true;
   };
   const go = n => { n = Math.max(0, Math.min(slides.length - 1, n)); if (n === i) return; i = n; show(); onGo(i); };
   const say = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove('on'), 1800); };
