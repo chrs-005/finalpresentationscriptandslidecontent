@@ -1,6 +1,6 @@
 # Final presentation: slide content and script
 
-EECE 501 · 18 min talk + 7 min Q&A · 21 slides
+EECE 501 · 18 min talk + 7 min Q&A · 22 slides
 Live deck: https://claude.ai/artifact/Jc3GpJ4akDYkTBBz36SZ3X
 
 Each slide has three parts:
@@ -197,14 +197,32 @@ Open questions are marked **⚠ TODO**.
 
 ---
 
-## 13 · The class test (1:00)
+## 13 · So what's the fix? Use every link (1:00)
 
 **On screen**
-- Every phone broadcasts and listens
+- So what's the fix? Use every link.
+1. **Everyone transmits and listens** at the same time
+2. → a full **matrix of RSSI readings**: who hears whom, and how loud
+3. **Reconstruct the class layout** from it, accurately enough
+4. → **proximity sets**: ask the right classmates about you
+- We don't need exact seats, only who sits near whom.
+
+**Script**
+> "So what's the fix? If one link is unreliable, use all of them. Every phone transmits and listens at the same time, which gives a full matrix of signal strengths: who hears whom, and how loud. From that matrix we reconstruct the class layout, accurately enough to know who sits near whom, and that gives each student a proximity set of classmates to ask."
+
+**Visual:** the RSSI matrix floating above the floor plan, with a light line feeding it into the seat map.
+
+---
+
+## 14 · The class test (1:00)
+
+**On screen**
+- We tested it in a real class
+- → ALH lecture hall, Prof. Bazzi's class
 - → Phones advertise their seat code (`ATT_B3`)
 - → Each phone records everyone it hears for 10 s
 - → True seats used **only to grade**, never as input
-- **39** phones · **1,165** directed readings · **0** anchors or room layout
+- **39** phones (seats) · **35** phones that listened · **1,165** directed readings · **0** anchors or room layout
 
 **Script**
 > "In Prof. Bazzi's class, every student's phone advertised its seat code using LightBlue or nRF Connect and recorded everyone it heard with BLE Sniffer. That gave us 1,165 readings of who heard whom and how loudly. The true seats were used only to check our answers, never as input."
@@ -215,7 +233,7 @@ Open questions are marked **⚠ TODO**.
 
 ---
 
-## 14 · The model (1:30)
+## 15 · The model (1:30)
 
 **On screen**
 
@@ -233,7 +251,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 15 · The hidden factor: phone offsets (1:15)
+## 16 · The hidden factor: phone offsets (1:15)
 
 **On screen**
 - Every phone is a little loud or quiet
@@ -247,7 +265,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 16 · What we tried (1:00)
+## 17 · What we tried (1:00)
 
 **On screen:** every major family, on the same data:
 - Loudest-signal baseline
@@ -262,7 +280,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 17 · Result: witness quality (1:45)
+## 18 · Result: witness quality (1:45)
 
 **On screen**
 - **93%** of the witnesses we pick are nearly as close as the best available
@@ -281,7 +299,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 18 · Related work (1:15)
+## 19 · Related work (1:15)
 
 **⚠ TODO:** check whether the template or rubric requires a literature slide. If it doesn't, move this slide to Q&A backup.
 
@@ -305,7 +323,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 19 · What limits us now (1:30)
+## 20 · What limits us now (1:30)
 
 **On screen**
 - The data, not the algorithm
@@ -321,7 +339,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 20 · Spring plan (1:00)
+## 21 · Spring plan (1:00)
 
 **On screen:** a Gantt chart, Feb–May:
 - Second class test: longer recordings + calibration
@@ -345,7 +363,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 21 · Conclusion (0:45)
+## 22 · Conclusion (0:45)
 
 **On screen**
 - Attendance you can't hand to a friend
@@ -361,11 +379,11 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ## Open items
 
-- [ ] Slide 18: literature slide required by the template? If not, move to backup.
+- [ ] Slide 19: literature slide required by the template? If not, move to backup.
 - [ ] Slide 8: add missing variations (Joey, Tatiana).
-- [ ] Slide 13: exact test date and listener count.
-- [ ] Slide 17: measure real seat and row spacing, then rerun the metrics.
-- [ ] Slide 19: confirm the "~160 unknowns" framing.
-- [ ] Timing: slide budgets add up to ~21 min. Trim (e.g. move slide 18 to backup, shorten 14–15).
+- [ ] Slide 14: exact test date and listener count.
+- [ ] Slide 18: measure real seat and row spacing, then rerun the metrics.
+- [ ] Slide 20: confirm the "~160 unknowns" framing.
+- [ ] Timing: slide budgets add up to ~22 min. Trim (e.g. move slide 19 to backup, shorten 15–16).
 - [ ] Decide who presents which slides.
 - [ ] Unsure button: keep or drop (not shown for now).
