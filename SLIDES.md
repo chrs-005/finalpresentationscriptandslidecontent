@@ -57,13 +57,14 @@ Open questions are marked **⚠ TODO**.
 ## 4 · The parallel options (0:45)
 
 **On screen**
-- Sign a sheet, or scan a QR code
+- Sign a sheet, tap your AUB ID, or scan a QR code
 - ✓ **Parallel:** the whole class at once
 - ✗ **Transferable:** a friend signs the sheet for you
+- ✗ **Transferable:** you can hand your AUB ID to a friend
 - ✗ **Transferable:** a photo of the QR gets forwarded
 
 **Script**
-> "So we pass a sheet or show a QR code. Both are parallel, but both are transferable: a friend signs for you, or someone forwards a photo of the QR."
+> "So we pass a sheet, tap student IDs, or show a QR code. All parallel, all transferable: a friend signs for you, carries your AUB ID, or forwards a photo of the QR."
 
 **Visual:** the professor shows a QR code and students scan it.
 
@@ -87,12 +88,13 @@ Open questions are marked **⚠ TODO**.
 ## 6 · Biometrics? (0:40)
 
 **On screen**
-- Proves who you are, at a cost
+- Proves who you are, but at a price
 - ✓ **Non-transferable:** only you have your face
 - ✗ **Invasive:** fingerprints, face recognition, cameras in class
+- ✗ **Costly:** scanners or cameras in every room, plus secure storage of biometric data
 
 **Script**
-> "Biometrics would solve identity: nobody can lend you their face. But it means collecting fingerprints or faces and putting cameras on students. Too invasive."
+> "Biometrics would solve identity: nobody can lend you their face. But it means collecting fingerprints or faces and putting cameras on students, and it's costly: hardware in every room and secure storage for biometric data."
 
 **Visual:** a phone running a red face scan.
 
