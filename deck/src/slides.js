@@ -131,21 +131,21 @@ export const SLIDES = [
       <div class="stats"><div><b data-e>39</b><span data-e>phones (seats)</span></div><div><b data-e>35</b><span data-e>phones that listened</span></div><div><b data-e>1,165</b><span data-e>directed readings</span></div><div><b data-e>0</b><span data-e>anchors or room layout</span></div></div>`,
   },
   {
+    id: 'offsets', layout: 'right', time: '1:15', set: 'cube', fog: 0.03,
+    cam: a => ({ pos: V(1.2, 2.3, 7.4), tgt: V(2.3, 1.3, 0), fov: 40 }),
+    html: `
+      <h2 data-e>Same distance, different phone, different signal</h2>
+      <div class="stats"><div><b data-e>±5 dB</b><span data-e>spread in each phone’s average signal</span></div><div><b data-e>59%</b><span data-e>of all variation comes from the phones themselves</span></div></div>
+      <ul class="pts">${pt('n', 'A loud phone looks <b>close to everyone</b>; a deaf one looks far from everyone')}${pt('a', 'Each phone has a fixed <b>transmit</b> and <b>receive offset</b>, so the model must include them')}</ul>`,
+  },
+  {
     id: 'model', layout: 'left', time: '1:30', set: 'cube', fog: 0.03,
     cam: a => ({ pos: V(-3.9, 2.5, 6.4), tgt: V(-1.7, 1.25, 0), fov: 42 }),
     html: `
-      <h2 data-e>What a reading is made of</h2>
-      <div class="eq">M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>‖ + t<sub>j</sub> + r<sub>i</sub> + ε<sub>ij</sub></div>
+      <h2 data-e>So the model includes the offsets</h2>
+      <div class="eq">M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>‖ + <mark>t<sub>j</sub> + r<sub>i</sub></mark> + ε<sub>ij</sub></div>
       <div class="legend"><span data-e><b>M<sub>ij</sub></b> signal phone i hears from phone j</span><span data-e><b>x<sub>i</sub></b> unknown position of phone i</span><span data-e><b>t<sub>j</sub></b> how loud phone j transmits</span><span data-e><b>r<sub>i</sub></b> how well phone i listens</span><span data-e><b>ε<sub>ij</sub></b> noise: bodies, posture, reflections</span></div>
       <p class="note" data-e>Goal: find every x<sub>i</sub> in a unit square, relative positions only.</p>`,
-  },
-  {
-    id: 'offsets', layout: 'right', time: '1:15', set: 'hero', fog: 0.045, p: { shield: false },
-    cam: a => ({ pos: V(2.3, 0.7, 5.6), tgt: V(2.0, 0.05, 0), fov: 40 }),
-    html: `
-      <h2 data-e>Every phone is a little loud or quiet</h2>
-      <div class="stats"><div><b data-e>59%</b><span data-e>of signal variation comes from the phones themselves</span></div><div><b data-e>±5 dB</b><span data-e>typical transmit offset</span></div></div>
-      <ul class="pts">${pt('n', 'A loud phone looks <b>close to everyone</b>')}${pt('y', 'Each phone is heard by many and hears many, so its offset can be <b>estimated together with the map</b>')}</ul>`,
   },
   {
     id: 'algorithms', layout: 'wide', time: '1:00', set: 'podiums', fog: 0.035,
