@@ -79,9 +79,12 @@ export const SLIDES = [
     id: 'quiz', layout: 'left', time: '1:15', set: 'hall', fog: 0.14, drift: 0.01, bloom: 0.3, bloomTh: 0.55, p: { focus: 'quiz', dim: 0.92, rings: 0, arcs: 0 },
     cam: a => ({ pos: a.quizCam, tgt: a.quizTgt, fov: 40 }),
     html: `
-      <h2 data-e>A photo quiz: verify others, not yourself</h2>
-      <ul class="pts">${pt('a', 'You see a few classmates’ <b>profile pictures</b>')}${pt('a', 'Tap the ones <b>you can see</b> in the room')}${pt('y', 'Your attendance comes from what <b>others</b> report')}</ul>
-      <p class="note" data-e>A friend can carry your phone, but they can’t make others see your face.</p>`,
+      <h2 data-e>Our solution: a photo quiz</h2>
+      <ol class="steps"><li><b>1</b><span data-e>During class, each student gets a short quiz on their phone</span></li>
+      <li><b>2</b><span data-e>It shows a few classmates’ <em>profile pictures</em></span></li>
+      <li><b>3</b><span data-e>They tap the ones they <em>can see</em> in the room</span></li>
+      <li><b>4</b><span data-e>You are <em>verified</em> when enough classmates confirm you</span></li></ol>
+      <p class="note" data-e>Verify others, not yourself: a friend can carry your phone, but can’t make others see your face.</p>`,
   },
   {
     id: 'far', layout: 'left', time: '0:40', set: 'hall', bloom: 0.35, bloomTh: 0.5, fog: 0.012, drift: 0.04, p: { focus: 'far', dim: 0.55, spot: 1, rings: 0, arcs: 0 },
@@ -97,7 +100,7 @@ export const SLIDES = [
     html: `
       <div class="fix"><span data-e>The fix</span><i>→</i><b data-e>Bluetooth</b></div>
       <h2 class="sub" data-e>Reconstruct who sits next to you, then only ask them.</h2>
-      <p class="note" data-e>Phones hear nearby phones. Bluetooth only picks <b>who gets asked</b>; it never proves presence.</p>`,
+      <p class="note" data-e>Phones hear nearby phones. Bluetooth only picks <b>who gets asked</b>: it can’t prove presence, and a missing signal can’t prove absence.</p>`,
   },
   {
     id: 'pilot', layout: 'left', time: '1:15', set: 'hall', fog: 0.02, drift: 0.3, p: { focus: 'rogue', dim: 0.9, spot: 1, rogue: 1, rings: 1.2, arcs: 0 },

@@ -210,13 +210,13 @@ export function hallSet(ctx) {
     formG.add(shadow, card); formG.userData.card = card; formG.userData.base = card.position.clone();
   }
   const pv = povViewer(), pt_ = povTarget();
-  let povPhone, karimTex, gridTex2, farMarks, quizCam, quizTgt;
+  let povPhone, karimTex, gridTex2, farMarks, quizCam, quizTgt, scrTarget = 0.5, scrT0 = 0, scrFrom = 0.5;
   const povCam = pv.head.clone().add(V(0, 0.32, 0)).add(pt_.head.clone().sub(pv.head).setY(0).normalize().multiplyScalar(0.05));
   const povTgt = (() => { const t0 = pt_.head.clone().add(V(0, 0.15, 0)), d = t0.clone().sub(povCam); d.applyAxisAngle(V(0, 1, 0), 0.24); return povCam.clone().add(d); })();
   {
     const fwd = povTgt.clone().sub(povCam).normalize(), right = fwd.clone().cross(V(0, 1, 0)).normalize(), up = right.clone().cross(fwd).normalize();
     const ph = H.phone(0.095);
-    const tex = H.canvasTex(600, 1240, (x) => {
+    const drawKarim = (x) => {
       const gr = x.createLinearGradient(0, 0, 0, 1240); gr.addColorStop(0, '#0b0d26'); gr.addColorStop(1, '#140b34'); x.fillStyle = gr; x.fillRect(0, 0, 600, 1240);
       x.fillStyle = '#000'; x.beginPath(); x.roundRect(220, 34, 160, 46, 23); x.fill();
       x.textAlign = 'center'; x.fillStyle = '#8f98c9'; x.font = '30px Inter, sans-serif'; x.fillText('Question 3 of 5', 300, 170);
@@ -227,9 +227,9 @@ export function hallSet(ctx) {
       x.lineWidth = 6; x.strokeStyle = 'rgba(150,160,220,.5)'; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke();
       x.fillStyle = '#2ff3e0'; x.beginPath(); x.roundRect(60, 900, 480, 100, 50); x.fill(); x.fillStyle = '#04151a'; x.font = '600 40px Inter, sans-serif'; x.fillText('I see them', 300, 965);
       x.strokeStyle = 'rgba(200,210,255,.5)'; x.lineWidth = 4; x.beginPath(); x.roundRect(60, 1030, 480, 100, 50); x.stroke(); x.fillStyle = '#c9d0ff'; x.fillText('I don’t', 300, 1095);
-    });
-    ph.userData.screen.material.map = tex; ph.userData.screen.material.color.setScalar(0.55); povPhone = ph; karimTex = tex;
-    gridTex2 = H.canvasTex(600, 1240, (x) => {
+    };
+    povPhone = ph;
+    const drawGrid = (x) => {
       const gr = x.createLinearGradient(0, 0, 0, 1240); gr.addColorStop(0, '#0b0d26'); gr.addColorStop(1, '#130b33'); x.fillStyle = gr; x.fillRect(0, 0, 600, 1240);
       x.fillStyle = '#000'; x.beginPath(); x.roundRect(220, 34, 160, 46, 23); x.fill();
       x.textAlign = 'center'; x.fillStyle = '#e8ecff'; x.font = '600 46px Inter, sans-serif'; x.fillText('Who do you see?', 300, 190);
@@ -242,7 +242,9 @@ export function hallSet(ctx) {
         const on = sel.includes(k); x.lineWidth = on ? 7 : 3; x.strokeStyle = on ? '#2ff3e0' : 'rgba(150,160,220,.35)'; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke();
         if (on) { x.fillStyle = '#2ff3e0'; x.beginPath(); x.arc(cx + 52, cy + 52, 20, 0, 7); x.fill(); x.strokeStyle = '#06222a'; x.lineWidth = 6; x.beginPath(); x.moveTo(cx + 42, cy + 52); x.lineTo(cx + 50, cy + 60); x.lineTo(cx + 63, cy + 44); x.stroke(); } }
       x.fillStyle = '#2ff3e0'; x.beginPath(); x.roundRect(60, 1040, 480, 92, 46); x.fill(); x.fillStyle = '#04151a'; x.font = '600 38px Inter, sans-serif'; x.fillText('Submit', 300, 1100);
-    });
+    };
+    const dual = H.canvasTex(1200, 1240, (x) => { drawGrid(x); x.save(); x.translate(600, 0); drawKarim(x); x.restore(); }); dual.repeat.set(0.5, 1); dual.offset.set(0.5, 0);
+    karimTex = gridTex2 = dual; ph.userData.screen.material.map = dual; ph.userData.screen.material.color.setScalar(0.62);
     ph.position.copy(povCam).addScaledVector(fwd, 0.36).addScaledVector(up, -0.1).addScaledVector(right, 0.12);
     ph.lookAt(povCam.clone().addScaledVector(up, 0.12)); povG.add(ph);
     { const n = povCam.clone().addScaledVector(up, 0.12).sub(ph.position).normalize(); quizCam = ph.position.clone().addScaledVector(n, 0.3).addScaledVector(right, -0.07); quizTgt = ph.position.clone().addScaledVector(right, -0.085); }
@@ -284,7 +286,7 @@ export function hallSet(ctx) {
     const nearC = students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0];
     const nearSet = new Set(students.map(x => [x, x.seat.p.distanceTo(nearC.seat.p)]).sort((a, b) => a[1] - b[1]).slice(0, 6).map(x => x[0]));
     const farT = povTarget(); povG.visible = mode === 'far' || mode === 'quiz'; formG.visible = mode === 'form'; farMarks.visible = mode === 'far'; nearG.visible = mode === 'near';
-    povPhone.userData.screen.material.map = mode === 'quiz' ? gridTex2 : karimTex; povPhone.userData.screen.material.color.setScalar(mode === 'quiz' ? 0.75 : 0.55); povPhone.userData.screen.material.needsUpdate = true;
+    scrTarget = mode === 'quiz' ? 0 : 0.5; scrT0 = 0;
     { const v = povViewer(); v.mesh.setMatrixAt(v.k, (mode === 'far' || mode === 'quiz') ? zero : v.mat); v.mesh.instanceMatrix.needsUpdate = true; }
     students.forEach(s => { const f = (mode === 'pair' && (s.seat === pairA || s.seat === pairB)) || (mode === 'near' && nearSet.has(s)) || (mode === 'far' && s === farT) ? 1 : 0; s.mesh.geometry.attributes.aFocus.setX(s.k, f); s.f = f; });
     rollIdx = -1;
@@ -314,6 +316,7 @@ export function hallSet(ctx) {
       hemi.intensity = 1.1 * (1 - st.dim * 0.9); key.intensity = 1.3 * (1 - st.dim * 0.85);
       glows.forEach(m => m.color.copy(m.userData.base).multiplyScalar(1 - st.dim * 0.75));
       ringU.uAll.value = st.rings * (1 - st.dim); ringU.uFoc.value = focusMode === 'near' ? 1.6 : st.pair; ringU.uRogue.value = st.rogue;
+      if (povG.visible) { const o = karimTex.offset.x; if (Math.abs(o - scrTarget) > 1e-4) { if (scrT0 === 0) { scrT0 = t; scrFrom = o; } const u = Math.min(1, Math.max(0, (t - scrT0 - 0.35) / 0.75)), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; karimTex.offset.x = scrFrom + (scrTarget - scrFrom) * e; if (u >= 1) { karimTex.offset.x = scrTarget; scrT0 = 0; } } }
       if (formG.visible) { formG.position.y = Math.sin(t * 0.9) * 0.012; }
       if (nearG.visible) { bt.rotation.y = Math.sin(t * 0.8) * 0.45; bt.position.y = nC.seat.p.y + 2.6 + Math.sin(t * 1.3) * 0.08; nearLinks.forEach(m => m.material.uniforms.uTime.value = t); }
       arcU.uA.value = st.arcs * (1 - st.dim * 0.92);
