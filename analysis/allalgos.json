@@ -1,0 +1,122 @@
+[
+[
+"Baseline",
+"Loudest signal",
+81,
+29
+],
+[
+"Spectral",
+"Classical MDS",
+51,
+6
+],
+[
+"Spectral",
+"Classical MDS + offsets",
+48,
+11
+],
+[
+"Spectral",
+"Laplacian eigenmap",
+62,
+12
+],
+[
+"Spectral",
+"Diffusion map",
+64,
+9
+],
+[
+"Spectral",
+"Double-centred spectral",
+61,
+16
+],
+[
+"Stress & graph",
+"Weighted MDS",
+88,
+27
+],
+[
+"Stress & graph",
+"Weighted MDS + offsets",
+87,
+28
+],
+[
+"Stress & graph",
+"Non-metric MDS",
+87,
+22
+],
+[
+"Stress & graph",
+"Isomap",
+78,
+24
+],
+[
+"Stress & graph",
+"Spring layout",
+84,
+26
+],
+[
+"Stress & graph",
+"t-SNE",
+84,
+31
+],
+[
+"Metric embedding",
+"Bourgain",
+50,
+14
+],
+[
+"Metric embedding",
+"Min-distortion SDP",
+86,
+22
+],
+[
+"Convex SDP",
+"SDP (L1)",
+75,
+26
+],
+[
+"Convex SDP",
+"SDP + offsets",
+87,
+31
+],
+[
+"MLE",
+"MLE + offsets",
+93,
+33
+],
+[
+"MLE",
+"Student-t + offsets",
+93,
+33
+],
+[
+"MLE",
+"Robust (Huber) + offsets",
+93,
+33
+],
+[
+"MLE",
+"Blocked-link mixture",
+92,
+31
+]
+]
