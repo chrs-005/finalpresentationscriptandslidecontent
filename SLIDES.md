@@ -80,7 +80,7 @@ Open questions are marked **⚠ TODO**.
 **Script**
 > "Prof. Bazzi's form had a great property: redundancy. Every seat was reported by several neighbours, so the class checked itself. But it only showed that a seat was taken, not who was sitting there. That's the gap we set out to close."
 
-**Visual:** two neighbouring students in focus, with a link between them.
+**Visual:** a dull, grey paper-style EECE 331 form floats over the dimmed hall, with a 3×3 seat grid around "YOU" and checkboxes for Front, Left, Right and Behind.
 
 ---
 
@@ -146,7 +146,7 @@ Open questions are marked **⚠ TODO**.
 **Script**
 > "What survived is a photo quiz. Each student sees a few classmates' profile pictures, the ones they uploaded themselves, and taps the ones they can see. You never prove your own presence; it comes from what others report. No scans, no cameras, just a quick tap."
 
-**Visual:** a phone showing a 3×3 grid of classmates with some ticked, and a Submit button.
+**Visual:** close-up of a phone in a student's hand showing a 3×3 grid of classmates, some ticked. On the next slide the camera pulls back and that same phone becomes the POV phone asking about Karim.
 
 ---
 
