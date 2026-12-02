@@ -63,7 +63,24 @@ export function initUI({ slides, onGo }) {
     num.textContent = `${String(i + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
     requestAnimationFrame(() => placeBrand(show.ran)); show.ran = true;
   };
-  const go = n => { n = Math.max(0, Math.min(slides.length - 1, n)); if (n === i) return; i = n; show(); onGo(i); };
+  const morph = (a, b) => {
+    const A = layer.querySelector(`.slide[data-i="${a}"]`), B = layer.querySelector(`.slide[data-i="${b}"]`);
+    document.querySelectorAll('.morph-clone').forEach(c => c.remove());
+    B.querySelectorAll('[data-morph]').forEach(t => {
+      const s = A.querySelector(`[data-morph="${t.dataset.morph}"]`); if (!s) return;
+      const r0 = s.getBoundingClientRect(), r1 = t.getBoundingClientRect(), c0 = getComputedStyle(s), c1 = getComputedStyle(t);
+      const c = document.createElement('div'); c.className = 'morph-clone'; c.textContent = t.textContent;
+      Object.assign(c.style, { position: 'fixed', zIndex: 30, margin: 0, whiteSpace: 'nowrap', pointerEvents: 'none', fontFamily: c1.fontFamily, fontWeight: c1.fontWeight, letterSpacing: c1.letterSpacing, lineHeight: 1.2, transformOrigin: '0 0' });
+      document.body.appendChild(c);
+      t.style.visibility = 'hidden'; s.style.visibility = 'hidden';
+      const ease = 'cubic-bezier(.83,0,.17,1)', dur = 1250;
+      const anim = c.animate([
+        { left: r0.left + 'px', top: r0.top + 'px', fontSize: c0.fontSize, color: c0.color, fontWeight: c0.fontWeight },
+        { left: r1.left + 'px', top: r1.top + 'px', fontSize: c1.fontSize, color: c1.color, fontWeight: c1.fontWeight }], { duration: dur, easing: ease, fill: 'forwards' });
+      anim.onfinish = () => { t.style.visibility = ''; s.style.visibility = ''; c.remove(); };
+    });
+  };
+  const go = n => { n = Math.max(0, Math.min(slides.length - 1, n)); if (n === i) return; const prev = i; i = n; show(); morph(prev, i); onGo(i); };
   const say = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove('on'), 1800); };
 
   addEventListener('keydown', e => {

@@ -54,8 +54,10 @@ function goTo(i, instant) {
   tr.dur = instant ? 1e-4 : tr.dip ? 1.9 : 2.3;
   tr.swapped = !tr.dip;
   if (!tr.dip) { showSet(to.set, to.p); }
-  if (instant) { cur.pos.copy(to.pos); cur.tgt.copy(to.tgt); cur.fov = to.fov; scene.fog.density = to.fog; }
+  const sl = SLIDES[i]; bloomT.s = sl.bloom ?? (to.set === 'hall' ? 0.65 : 0.38); bloomT.th = sl.bloomTh ?? (to.set === 'hall' ? 0.28 : 0.42);
+  if (instant) { cur.pos.copy(to.pos); cur.tgt.copy(to.tgt); cur.fov = to.fov; scene.fog.density = to.fog; bloom.strength = bloomT.s; bloom.threshold = bloomT.th; }
 }
+const bloomT = { s: 0.65, th: 0.28 };
 function camUpdate(now) {
   const t = Math.min(1, (now - tr.t0) / tr.dur), fr = tr.from, to = tr.to; if (!to) return;
   if (tr.dip) {
@@ -95,6 +97,7 @@ function frame() {
   const d = K[tr.i].drift;
   camera.position.copy(cur.pos).add(new THREE.Vector3(Math.sin(now * 0.21) * 0.18, Math.sin(now * 0.17) * 0.1, Math.cos(now * 0.19) * 0.18).multiplyScalar(d));
   camera.fov = cur.fov; camera.updateProjectionMatrix(); camera.lookAt(cur.tgt);
+  bloom.strength += (bloomT.s - bloom.strength) * 0.05; bloom.threshold += (bloomT.th - bloom.threshold) * 0.05;
   composer.render();
   requestAnimationFrame(frame);
 }

@@ -15,9 +15,19 @@ export const SLIDES = [
       <h1 class="title" data-e>Privacy-Preserving<br>Presence Verification</h1>
       <p class="subtitle" data-e>Peer-verified attendance with Bluetooth-assisted witness selection</p>
       <div class="meta">
-        <div><span data-e>TEAM</span><p data-e>Christophe El Chabab<br>Tatiana Nohra<br>Joey Saade</p></div>
+        <div><span data-e>TEAM</span><p><span data-morph="m1">Christophe El Chabab</span><br><span data-morph="m2">Tatiana Nohra</span><br><span data-morph="m3">Joey Saade</span></p></div>
         <div><span data-e>ADVISOR</span><p data-e>Prof. Louay Bazzi</p><span data-e>AUB</span><p data-e>Electrical &amp; Computer Engineering</p></div>
       </div>`,
+  },
+  {
+    id: 'team', layout: 'center', time: '0:30', set: 'hall', fog: 0.03, p: { dim: 1, rings: 0, arcs: 0 },
+    cam: a => ({ pos: V(-2.5, 7.5, 9.5), tgt: V(1.0, 0.8, -4.0), fov: 46 }),
+    html: `
+      <div class="kicker" data-e>THE TEAM</div>
+      <div class="team nofx">${[['m1', 'Christophe El Chabab', 'p1'], ['m2', 'Tatiana Nohra', 'p2'], ['m3', 'Joey Saade', 'p3']].map(([m, n, ph]) => `
+        <div class="member"><div class="portrait" data-portrait="${ph}"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="17"/><path d="M18 92c4-20 18-30 32-30s28 10 32 30z"/></svg></div>
+        <div class="mname" data-morph="${m}">${n}</div></div>`).join('')}</div>
+      <p class="note adv" data-e>Advised by Prof. Louay Bazzi</p>`,
   },
   {
     id: 'origin', layout: 'left', time: '1:00', set: 'hall', fog: 0.02, drift: 0.25, p: { focus: 'pair', dim: 0.85, spot: 1, pair: 1, rings: 0, arcs: 0 },
@@ -29,7 +39,7 @@ export const SLIDES = [
       <ul class="pts">${pt('y', '<b>Redundant:</b> every seat is checked by several neighbours')}${pt('n', 'Shows a seat is <b>occupied</b>, not <b>who</b> is in it')}</ul>`,
   },
   {
-    id: 'problem', layout: 'left', time: '1:15', set: 'hall', fog: 0.02, drift: 0.4, p: { focus: 'qr', dim: 0.4, qr: 1, rings: 0, arcs: 0 },
+    id: 'problem', layout: 'left', time: '1:15', set: 'hall', bloom: 0.42, bloomTh: 0.4, fog: 0.02, drift: 0.4, p: { focus: 'qr', dim: 0.4, qr: 1, rings: 0, arcs: 0 },
     cam: a => ({ pos: V(-4.0, 4.1, 2.4), tgt: V(-2.5, 1.45, -7.0), fov: 51 }),
     html: `
       <div class="kicker" data-e>THE REAL PROBLEM</div>
@@ -101,7 +111,7 @@ export const SLIDES = [
   },
   {
     id: 'offsets', layout: 'right', time: '1:15', set: 'hero', fog: 0.045, p: { shield: false },
-    cam: a => ({ pos: V(3.0, 0.7, 3.2), tgt: V(-1.0, 0, 0), fov: 40 }),
+    cam: a => ({ pos: V(2.3, 0.7, 5.6), tgt: V(2.0, 0.05, 0), fov: 40 }),
     html: `
       <div class="kicker" data-e>THE HIDDEN FACTOR</div>
       <h2 data-e>Every phone is a little loud or quiet</h2>
