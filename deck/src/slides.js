@@ -49,19 +49,6 @@ export const SLIDES = [
       <div class="callout"><h3 data-e>Biometrics are non-transferable, but too invasive</h3><p data-e>Fingerprints · Face recognition · Cameras in class</p></div>`,
   },
   {
-    id: 'literature', layout: 'wide', time: '1:15', set: 'tiles', fog: 0.03,
-    cam: a => ({ pos: V(0.0, 5.6, 7.6), tgt: V(0.0, 0.0, -0.6), fov: 42 }),
-    html: `
-      <div class="kicker" data-e>RELATED WORK</div>
-      <h2 data-e>What exists, and what is missing</h2>
-      <table class="lit"><tr><th data-e>Work</th><th data-e>Verifies the person</th><th data-e>Non-disruptive</th><th data-e>Anchor-free phone map</th><th data-e>Per-phone offsets</th></tr>
-      <tr><td data-e>Device location proofs: APPLAUS, LINK, ProLoc</td><td class="n">✗</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td></tr>
-      <tr><td data-e>In-person meetups: Encointer, pseudonym parties</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td></tr>
-      <tr><td data-e>Social authentication: trustees recognize you (Schechter)</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td></tr>
-      <tr><td data-e>Phone network localization: Virtual Compass, Clark et al. 2020</td><td class="n">✗</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td></tr>
-      <tr class="hl"><td data-e>This project</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr></table>`,
-  },
-  {
     id: 'journey', layout: 'left', time: '1:30', set: 'stack', fog: 0.03,
     cam: a => ({ pos: V(-4.8, 3.3, 6.4), tgt: V(-1.6, 2.0, 0), fov: 42 }),
     html: `
@@ -135,6 +122,19 @@ export const SLIDES = [
       <h2 class="sub" data-e>of the witnesses we pick are nearly as close as the best available</h2>
       <div class="bars">${bar('Loudest signal', 80)}${bar('Weighted MDS + offsets', 87)}${bar('MLE + offsets', 93, 1)}</div>
       <p class="note" data-e>5 witnesses per student; a witness is good if they sit within 1 m of the student’s true 5th-closest classmate.</p>`,
+  },
+  {
+    id: 'literature', layout: 'wide', time: '1:15', set: 'tiles', fog: 0.03,
+    cam: a => ({ pos: V(0.0, 5.6, 7.6), tgt: V(0.0, 0.0, -0.6), fov: 42 }),
+    html: `
+      <div class="kicker" data-e>RELATED WORK</div>
+      <h2 data-e>What exists, and what we add</h2>
+      <table class="lit"><tr><th data-e>Work</th><th data-e>Verifies the person</th><th data-e>Non-disruptive</th><th data-e>Anchor-free phone map</th><th data-e>Per-phone offsets</th></tr>
+      <tr><td data-e>Device location proofs: APPLAUS, LINK, ProLoc</td><td class="n">✗</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td></tr>
+      <tr><td data-e>In-person meetups: Encointer, pseudonym parties</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td></tr>
+      <tr><td data-e>Social authentication: trustees recognize you (Schechter)</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td></tr>
+      <tr><td data-e>Phone network localization: Virtual Compass, Clark et al. 2020</td><td class="n">✗</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td></tr>
+      <tr class="hl"><td data-e>This project</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr></table>`,
   },
   {
     id: 'next', layout: 'left', time: '1:30', set: 'cube', fog: 0.03, p: {},
