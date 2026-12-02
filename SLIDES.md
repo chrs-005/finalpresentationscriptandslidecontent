@@ -1,6 +1,6 @@
 # Final presentation: slide content and script
 
-EECE 501 · 18 min talk + 7 min Q&A · 16 slides
+EECE 501 · 18 min talk + 7 min Q&A · 20 slides
 Live deck: https://claude.ai/artifact/Jc3GpJ4akDYkTBBz36SZ3X
 
 Each slide has three parts:
@@ -40,7 +40,36 @@ Open questions are marked **⚠ TODO**.
 
 ---
 
-## 3 · Where it started (1:00)
+## 3 · How do you take attendance? (0:40)
+
+**On screen**
+- Roll call works in school, not here
+- **200** students · **× 3 s** per name · **10 min** of lecture gone
+- It has to be **parallel**: the whole class at once.
+
+**Script**
+> "How do you take attendance at university? In school the teacher calls names. With 200 students at three seconds each, that's ten minutes of every lecture. It has to be parallel: the whole class at once."
+
+**Visual:** view from the stage, with a spotlight hopping from student to student like a roll call.
+
+---
+
+## 4 · The parallel options (0:45)
+
+**On screen**
+- Sign a sheet, or scan a QR code
+- ✓ **Parallel:** the whole class at once
+- ✗ **Transferable:** a friend signs the sheet for you
+- ✗ **Transferable:** a photo of the QR gets forwarded
+
+**Script**
+> "So we pass a sheet or show a QR code. Both are parallel, but both are transferable: a friend signs for you, or someone forwards a photo of the QR."
+
+**Visual:** the professor shows a QR code and students scan it.
+
+---
+
+## 5 · Where it started (1:00)
 
 **On screen**
 - "Are the seats around you occupied?"
@@ -55,61 +84,88 @@ Open questions are marked **⚠ TODO**.
 
 ---
 
-## 4 · The real problem (1:15)
+## 6 · Biometrics? (0:40)
 
 **On screen**
-- Who is actually in the room?
-- → **Person:** what we want to verify
-- ✗ **Account:** a friend can log in for you
-- ✗ **Phone:** a friend can carry it for you
-- QR codes, logins and Bluetooth are **transferable**: they prove the account or the phone, not the person.
-- **Biometrics are non-transferable, but too invasive:** fingerprints · face recognition · cameras in class
+- Proves who you are, at a cost
+- ✓ **Non-transferable:** only you have your face
+- ✗ **Invasive:** fingerprints, face recognition, cameras in class
 
 **Script**
-> "Everything used today is transferable: you can hand it to a friend. Biometrics are non-transferable, but they mean collecting fingerprints or faces and putting cameras on students. We want evidence that is non-transferable and non-invasive."
+> "Biometrics would solve identity: nobody can lend you their face. But it means collecting fingerprints or faces and putting cameras on students. Too invasive."
 
-**Visual:** the professor shows a QR code on screen, and students scan it with their phones.
+**Visual:** a phone running a red face scan.
 
 ---
 
-## 5 · How we got here (1:30)
-
-**⚠ TODO (everyone):** add any brainstormed ideas that are missing.
+## 7 · Our direction: social identity (1:15)
 
 **On screen**
-1. **People verify people.** Talk, ask, raise a hand, show a gesture
-   ✗ Disrupts class · strangers don't know each other's names
-2. **Add profile photos.** Each student's own uploaded picture
-   ✓ Recognize a face, no name needed · no face scans
-3. **Add Bluetooth.** Only ask classmates sitting nearby
-   ✓ Witnesses can actually see you
+- Social identity: classmates recognize classmates
+- The protocol must be:
+  - ✓ **Parallel:** the whole class at once
+  - ✓ **Non-transferable:** proves the person, not a phone or login
+  - ✓ **Non-invasive:** no biometrics
+  - ✓ **Non-disruptive:** no standing, speaking or gestures
+  - ✓ **Any seating:** no seat map
 
 **Script**
-> "Our first direction had no technology at all: students verifying each other by talking, asking, or showing a gesture. We looked hard for a reliable version and couldn't find one. It interrupts the lecture, and in a large class many people don't know each other's names. Photos fixed that, since you can recognize a face without knowing a name. It stays non-invasive: it's just the profile picture each student uploads, and the system never scans or analyzes faces. Then we needed to make sure the people asked could actually see you, which is where Bluetooth came in."
+> "So we rely on social identity: the people around you know who you are. We set ourselves five rules. The protocol must be parallel, non-transferable, non-invasive, non-disruptive, and work with any seating."
 
-**Visual:** three stacked layers: people, photos, Bluetooth.
+**Visual:** a network of classmates in bubbles, with one red outlier.
 
 ---
 
-## 6 · The photo quiz (1:15)
+## 8 · Variations we explored (1:15)
+
+**⚠ TODO (everyone):** add any variations that are missing.
 
 **On screen**
-- Verify others, not yourself
-- → You see a few nearby classmates' **profile pictures**
-- → Tap: **I see them / I don't**
+- Each one broke a rule
+- ✗ **Raise a hand**, a partner reads your number (disruptive)
+- ✗ **Live gestures or visual codes** (disruptive, can be relayed)
+- ✗ **Name who sits near you** (strangers don't know names)
+- ✗ **Mutual verification**, A confirms B and B confirms A (friends cover for each other)
+
+**Script**
+> "We went through many protocols. Raising hands or showing gestures disrupts the lecture. Asking people to name their neighbours fails because in a big class you don't know names. Letting two students confirm each other lets friends cover for each other."
+
+**Visual:** stacked layers: people, photos, Bluetooth.
+
+---
+
+## 9 · The protocol: a photo quiz (1:15)
+
+**On screen**
+- A photo quiz: verify others, not yourself
+- → You see a few classmates' **profile pictures**
+- → Tap the ones **you can see** in the room
 - ✓ Your attendance comes from what **others** report
 - A friend can carry your phone, but they can't make others see your face.
 
 **Script**
-> "One key decision: you never prove your own presence. You verify others, and your attendance comes from what they report. A friend can carry your phone, but they can't make others see your face. No scans, no cameras, just a quick tap during class, so it's non-disruptive."
+> "What survived is a photo quiz. Each student sees a few classmates' profile pictures, the ones they uploaded themselves, and taps the ones they can see. You never prove your own presence; it comes from what others report. No scans, no cameras, just a quick tap."
 
-**Visual:** a graph of students in bubbles, with one red outlier who isn't confirmed.
-
-> The "Unsure" button is still being discussed, so it's not on the slide.
+**Visual:** a phone showing a 3×3 grid of classmates with some ticked, and a Submit button.
 
 ---
 
-## 7 · Bluetooth chooses who to ask, but one signal is a bad ruler (1:15)
+## 10 · But what if they sit far away? (1:00)
+
+**On screen**
+- Only ask classmates who can see you
+- ✗ A random classmate across the room can't tell if you're there
+- ✓ **Bluetooth:** phones hear nearby phones, so we ask your neighbours
+- → It only chooses **who gets asked**, it never proves presence
+
+**Script**
+> "One follow-up question: what if the quiz shows you someone sitting at the other end of the hall? You can't tell if they're there. So we use Bluetooth: phones hear nearby phones, and we only ask your neighbours. Bluetooth never proves presence; it only chooses who gets asked."
+
+**Visual:** the hall from above, with one student's nearest neighbours lit and Bluetooth rings around them.
+
+---
+
+## 11 · The catch: one Bluetooth signal is a bad ruler (1:15)
 
 **On screen**
 - Pilot: one phone, 19 seats
@@ -125,7 +181,7 @@ Open questions are marked **⚠ TODO**.
 
 ---
 
-## 8 · The class test (1:00)
+## 12 · The class test (1:00)
 
 **On screen**
 - Every phone broadcasts and listens
@@ -143,7 +199,7 @@ Open questions are marked **⚠ TODO**.
 
 ---
 
-## 9 · The model (1:30)
+## 13 · The model (1:30)
 
 **On screen**
 
@@ -161,7 +217,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 10 · The hidden factor: phone offsets (1:15)
+## 14 · The hidden factor: phone offsets (1:15)
 
 **On screen**
 - Every phone is a little loud or quiet
@@ -175,7 +231,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 11 · What we tried (1:00)
+## 15 · What we tried (1:00)
 
 **On screen:** every major family, on the same data:
 - Loudest-signal baseline
@@ -190,7 +246,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 12 · Result: witness quality (1:45)
+## 16 · Result: witness quality (1:45)
 
 **On screen**
 - **93%** of the witnesses we pick are nearly as close as the best available
@@ -209,7 +265,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 13 · Related work (1:15)
+## 17 · Related work (1:15)
 
 **⚠ TODO:** check whether the template or rubric requires a literature slide. If it doesn't, move this slide to Q&A backup.
 
@@ -233,7 +289,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 14 · What limits us now (1:30)
+## 18 · What limits us now (1:30)
 
 **On screen**
 - The data, not the algorithm
@@ -249,7 +305,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 15 · Spring plan (1:00)
+## 19 · Spring plan (1:00)
 
 **On screen:** a Gantt chart, Feb–May:
 - Second class test: longer recordings + calibration
@@ -273,7 +329,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 16 · Conclusion (0:45)
+## 20 · Conclusion (0:45)
 
 **On screen**
 - Attendance you can't hand to a friend
@@ -289,10 +345,11 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ## Open items
 
-- [ ] Slide 13: literature slide required by the template? If not, move to backup.
-- [ ] Slide 5: add missing brainstorm ideas (Joey, Tatiana).
-- [ ] Slide 8: exact test date and listener count.
-- [ ] Slide 12: measure real seat and row spacing, then rerun the metrics.
-- [ ] Slide 14: confirm the "~160 unknowns" framing.
+- [ ] Slide 17: literature slide required by the template? If not, move to backup.
+- [ ] Slide 8: add missing variations (Joey, Tatiana).
+- [ ] Slide 12: exact test date and listener count.
+- [ ] Slide 16: measure real seat and row spacing, then rerun the metrics.
+- [ ] Slide 18: confirm the "~160 unknowns" framing.
+- [ ] Timing: slide budgets add up to ~21 min. Trim (e.g. move slide 17 to backup, shorten 13–14).
 - [ ] Decide who presents which slides.
 - [ ] Unsure button: keep or drop (not shown for now).
