@@ -7,7 +7,19 @@ export function initUI({ slides, onGo }) {
   const toast = document.getElementById('toast');
   const store = (() => { try { const k = '__probe'; localStorage.setItem(k, 1); localStorage.removeItem(k); return localStorage; } catch { return null; } })();
   const KEY = 'ppv-deck-edits-v1';
-  let edits = {}; try { edits = JSON.parse(store?.getItem(KEY) || '{}'); } catch { }
+  const KEY2 = 'ppv-deck-edits-v2';
+  let edits = {}; try { edits = Object.assign({}, window.DECK_EDITS || {}, JSON.parse(store?.getItem(KEY2) || '{}')); } catch { }
+  try { const old = JSON.parse(store?.getItem(KEY) || '{}'); for (const [k, v] of Object.entries(old)) if (typeof v === 'string' && !edits[k]) edits[k] = { html: v }; } catch { }
+  const ed = k => (edits[k] = edits[k] || {});
+  const save = () => { try { store?.setItem(KEY2, JSON.stringify(edits)); } catch { } };
+  const base = new WeakMap();
+  function applyEdit(e) {
+    const v = edits[e.dataset.k]; if (!v) { e.style.translate = ''; e.style.fontSize = ''; e.style.maxWidth = ''; e.style.width = ''; return; }
+    if (v.html != null && e.hasAttribute('data-e')) e.innerHTML = v.html;
+    e.style.translate = (v.dx || v.dy) ? `${v.dx || 0}px ${v.dy || 0}px` : '';
+    if (v.fs) { if (!base.has(e)) { e.style.fontSize = ''; base.set(e, parseFloat(getComputedStyle(e).fontSize) || 16); } e.style.fontSize = (base.get(e) * v.fs).toFixed(1) + 'px'; } else e.style.fontSize = '';
+    if (v.w) { e.style.maxWidth = 'none'; e.style.width = v.w + 'px'; } else { e.style.maxWidth = ''; e.style.width = ''; }
+  }
 
   slides.forEach((s, i) => {
     const el = document.createElement('section');
@@ -18,12 +30,15 @@ export function initUI({ slides, onGo }) {
     let k = 0;
     el.querySelectorAll('[data-e]').forEach(e => {
       const id = `${s.id}:${k++}`; e.dataset.k = id;
-      if (edits[id] != null) e.innerHTML = edits[id];
-      e.addEventListener('input', () => { edits[id] = e.innerHTML; try { store?.setItem(KEY, JSON.stringify(edits)); } catch { } });
+      e.addEventListener('input', () => { ed(id).html = e.innerHTML; save(); });
     });
+    const pn = el.querySelector('.panel'); pn.dataset.k = `${s.id}:panel`;
+    el.querySelectorAll('.panel *').forEach((c, j) => { if (!c.dataset.k && /^(DIV|UL|OL|LI|TABLE|H1|H2|H3|P|SECTION)$/.test(c.tagName)) c.dataset.k = `${s.id}:b${j}`; });
+
     // stagger children
     el.querySelectorAll('.panel > *').forEach((c, j) => c.style.setProperty('--d', `${0.35 + j * 0.09}s`));
     layer.appendChild(el);
+    el.querySelectorAll('[data-k]').forEach(applyEdit);
   });
   const imgs = {};
   const brand = document.createElement('div'); brand.id = 'brand'; brand.textContent = 'EECE 501 · Final Year Project · Fall 2026';
@@ -34,7 +49,7 @@ export function initUI({ slides, onGo }) {
     const ph = slides[i].id === 'cover' && layer.querySelector('.s-cover .brand-ph');
     const pad = Math.max(28, Math.min(88, innerWidth * 0.05)), top = Math.max(22, Math.min(40, innerHeight * 0.04));
     if (ph) { const r = ph.getBoundingClientRect(); brand.style.left = r.left + 'px'; brand.style.top = r.top + 'px'; brand.classList.add('big'); }
-    else { brand.classList.remove('big'); brand.style.left = (innerWidth - pad - brand.offsetWidth) + 'px'; brand.style.top = top + 'px'; }
+    else { brand.classList.remove('big'); brand.style.left = pad + 'px'; brand.style.top = top + 'px'; }
   };
   addEventListener('resize', () => placeBrand(false));
 
@@ -60,12 +75,60 @@ export function initUI({ slides, onGo }) {
     else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
     else if (k === 'h' || k === 'H') { hidden = !hidden; document.body.classList.toggle('clean', hidden); say(hidden ? 'Text hidden' : 'Text shown'); }
     else if (k === 'e' || k === 'E') {
-      editing = !editing; document.body.classList.toggle('editing', editing);
-      layer.querySelectorAll('[data-e]').forEach(x => x.contentEditable = editing ? 'true' : 'false');
-      say(editing ? 'Edit mode — click text to change it, E to finish' : 'Edits saved in this browser');
+      setEditing(!editing);
     }
     else if (k === '?') document.body.classList.toggle('help');
   });
+  // ---------- editor ----------
+  const bar = document.createElement('div'); bar.id = 'edbar';
+  bar.innerHTML = `<span class="sel">Click a text or box</span>
+    <button data-a="fs-">A−</button><button data-a="fs+">A+</button>
+    <button data-a="w-">Narrower</button><button data-a="w+">Wider</button>
+    <button data-a="up">↑</button><button data-a="down">↓</button><button data-a="left">←</button><button data-a="right">→</button>
+    <button data-a="parent">Select parent</button><button data-a="reset">Reset</button>
+    <i></i><button data-a="export">Export edits</button><button data-a="import">Import</button><button data-a="clear">Clear all</button><button data-a="done">Done</button>
+    <input type="file" accept=".json" hidden>`;
+  document.body.appendChild(bar);
+  let sel = null;
+  const label = bar.querySelector('.sel');
+  const select = e => { sel?.classList.remove('ed-sel'); sel = e; if (e) { e.classList.add('ed-sel'); label.textContent = (e.textContent || e.className || e.tagName).trim().slice(0, 28) || e.tagName; } };
+  function setEditing(on) {
+    editing = on; document.body.classList.toggle('editing', on);
+    layer.querySelectorAll('[data-e]').forEach(x => x.contentEditable = on ? 'true' : 'false');
+    if (!on) select(null);
+    say(on ? 'Edit mode: click to select · type to edit · Alt+drag to move' : 'Edits saved in this browser');
+  }
+  const bump = (fn) => { if (!sel) return say('Select something first'); const v = ed(sel.dataset.k); fn(v); applyEdit(sel); save(); requestAnimationFrame(() => placeBrand(false)); };
+  bar.addEventListener('mousedown', e => e.preventDefault());
+  bar.addEventListener('click', e => {
+    e.stopPropagation(); const a = e.target.dataset.a; if (!a) return;
+    const step = e.shiftKey ? 1 : 8;
+    if (a === 'fs-') bump(v => v.fs = Math.max(0.3, +((v.fs || 1) - 0.06).toFixed(2)));
+    if (a === 'fs+') bump(v => v.fs = +((v.fs || 1) + 0.06).toFixed(2));
+    if (a === 'w-' || a === 'w+') bump(v => v.w = Math.max(80, Math.round((v.w || sel.getBoundingClientRect().width) + (a === 'w+' ? 40 : -40))));
+    if (a === 'up') bump(v => v.dy = (v.dy || 0) - step); if (a === 'down') bump(v => v.dy = (v.dy || 0) + step);
+    if (a === 'left') bump(v => v.dx = (v.dx || 0) - step); if (a === 'right') bump(v => v.dx = (v.dx || 0) + step);
+    if (a === 'parent' && sel) { const p = sel.parentElement.closest('[data-k]'); if (p) select(p); }
+    if (a === 'reset' && sel) { const h = edits[sel.dataset.k]?.html; edits[sel.dataset.k] = h != null ? { html: h } : undefined; if (!edits[sel.dataset.k]) delete edits[sel.dataset.k]; applyEdit(sel); save(); }
+    if (a === 'clear' && confirmClear()) { edits = {}; save(); location.reload(); }
+    if (a === 'export') { const txt = JSON.stringify(edits, null, 1); navigator.clipboard?.writeText(txt).catch(() => { }); const u = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); const l = document.createElement('a'); l.href = u; l.download = 'edits.json'; l.click();
+      let box = document.getElementById('edjson'); if (!box) { box = document.createElement('textarea'); box.id = 'edjson'; box.addEventListener('blur', () => box.remove()); document.body.appendChild(box); }
+      box.value = txt; box.focus(); box.select(); say('Edits copied. If no file downloaded, copy the text shown and save it as edits.json'); }
+    if (a === 'import') bar.querySelector('input').click();
+    if (a === 'done') setEditing(false);
+  });
+  let clearArmed = 0; function confirmClear() { if (Date.now() - clearArmed < 3000) return true; clearArmed = Date.now(); say('Click "Clear all" again to remove all edits'); return false; }
+  bar.querySelector('input').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; try { edits = JSON.parse(await f.text()); save(); location.reload(); } catch { say('Not a valid edits file'); } });
+  let drag = null;
+  addEventListener('mousedown', e => {
+    if (!editing || e.target.closest('#edbar')) return;
+    const t = e.target.closest('[data-k]'); if (!t) return;
+    if (t !== sel) select(t);
+    if (e.altKey) { e.preventDefault(); const v = ed(t.dataset.k); drag = { t, x: e.clientX, y: e.clientY, dx: v.dx || 0, dy: v.dy || 0 }; }
+  }, true);
+  addEventListener('mousemove', e => { if (!drag) return; const v = ed(drag.t.dataset.k); v.dx = Math.round(drag.dx + e.clientX - drag.x); v.dy = Math.round(drag.dy + e.clientY - drag.y); applyEdit(drag.t); });
+  addEventListener('mouseup', () => { if (drag) { save(); drag = null; placeBrand(false); } });
+
   addEventListener('click', e => {
     if (editing || e.target.closest('[data-e],.hud,button')) return;
     go(e.clientX > innerWidth * 0.25 ? i + 1 : i - 1);
