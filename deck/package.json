@@ -1,0 +1,7 @@
+{
+  "name": "ppv-deck",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs src/main.js index.html index.tpl.html" },
+  "dependencies": { "esbuild": "^0.28.2", "three": "^0.170.0" }
+}
