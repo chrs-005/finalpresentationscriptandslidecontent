@@ -167,14 +167,14 @@ Open questions are marked **⚠ TODO**.
 ## 11 · The fix: Bluetooth (0:50)
 
 **On screen**
-- Only ask classmates who can see you
-- ✓ Phones hear nearby phones, so we ask **your neighbours**
-- → It only chooses **who gets asked**, it never proves presence
+- **The fix → Bluetooth** (big)
+- Reconstruct who sits next to you, then only ask them.
+- Phones hear nearby phones. Bluetooth only picks **who gets asked**; it never proves presence.
 
 **Script**
 > "So we use Bluetooth. Phones can hear nearby phones, so we only send your photo to your neighbours. Bluetooth never proves you're there; it only chooses who gets asked."
 
-**Visual:** the camera rises from the POV to an overhead view of one student's nearest neighbours lit, with Bluetooth rings around them.
+**Visual:** the camera rises from the POV to an overhead view of one student's nearest neighbours lit, linked by light, with Bluetooth rings around them and a big 3D Bluetooth badge floating above.
 
 ---
 
