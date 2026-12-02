@@ -1,6 +1,6 @@
 # Final presentation: slide content and script
 
-EECE 501 · 18 min talk + 7 min Q&A · 15 slides
+EECE 501 · 18 min talk + 7 min Q&A · 16 slides
 Live deck: https://claude.ai/artifact/Jc3GpJ4akDYkTBBz36SZ3X
 
 Each slide has three parts:
@@ -27,7 +27,20 @@ Open questions are marked **⚠ TODO**.
 
 ---
 
-## 2 · Where it started (1:00)
+## 2 · The team (0:30)
+
+**On screen**
+- Three portraits (stylized) with names: Christophe El Chabab · Tatiana Nohra · Joey Saade
+- Advised by Prof. Louay Bazzi
+
+**Script**
+> "We're Christophe, Tatiana and Joey, advised by Prof. Bazzi."
+
+**Visual:** the names glide from the title slide into place under each portrait. **⚠ TODO:** send portraits.
+
+---
+
+## 3 · Where it started (1:00)
 
 **On screen**
 - "Are the seats around you occupied?"
@@ -42,7 +55,7 @@ Open questions are marked **⚠ TODO**.
 
 ---
 
-## 3 · The real problem (1:15)
+## 4 · The real problem (1:15)
 
 **On screen**
 - Who is actually in the room?
@@ -56,30 +69,6 @@ Open questions are marked **⚠ TODO**.
 > "Everything used today is transferable: you can hand it to a friend. Biometrics are non-transferable, but they mean collecting fingerprints or faces and putting cameras on students. We want evidence that is non-transferable and non-invasive."
 
 **Visual:** the professor shows a QR code on screen, and students scan it with their phones.
-
----
-
-## 4 · Related work (1:15)
-
-**⚠ TODO:** check whether the template or rubric requires a literature slide. If it doesn't, move this slide to Q&A backup.
-
-**On screen:** a table.
-
-| Work | Verifies the person | Non-disruptive | Anchor-free phone map | Per-phone offsets |
-|---|---|---|---|---|
-| Device location proofs: APPLAUS, LINK, ProLoc | ✗ | ✓ | ✗ | ✗ |
-| In-person meetups: Encointer, pseudonym parties | ✓ | ✗ | ✗ | ✗ |
-| Social authentication: trustees recognize you (Schechter) | ✓ | ✗ | ✗ | ✗ |
-| Phone network localization: Virtual Compass, Clark et al. 2020 | ✗ | ✓ | ✓ | ✗ |
-| **This project** | ✓ | ✓ | ✓ | ✓ |
-
-**Script**
-> "Device proofs verify phones, not people. Meetup and social-authentication protocols verify people, but they need deliberate interaction. The closest localization work, Clark et al. 2020, maps phones from Bluetooth without anchors, but it averages the two directions of each link and doesn't model each phone's own offsets. We didn't find any work that combines all four."
-
-**Novelty notes for Q&A** (from our literature check):
-- Clark et al. 2020 (arXiv 2007.10162) is anchorless and gives 2D coordinates per phone. It uses SDP, MDS, Isomap, LLE and a spring model. It makes the readings symmetric by averaging, has no per-device offsets, and lists device differences as future work. Its real data is 11 devices in a parking lot; the rest is simulation.
-- WSN papers with "unknown transmit power" (e.g. Vaghefi et al. 2012) jointly estimate transmit power and position, but they need anchors, model no receive offset, and are simulation-only.
-- Wording to use: "we did not find" rather than "we are the first".
 
 ---
 
@@ -220,7 +209,31 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 13 · What limits us now (1:30)
+## 13 · Related work (1:15)
+
+**⚠ TODO:** check whether the template or rubric requires a literature slide. If it doesn't, move this slide to Q&A backup.
+
+**On screen:** a table.
+
+| Work | Verifies the person | Non-disruptive | Anchor-free phone map | Per-phone offsets |
+|---|---|---|---|---|
+| Device location proofs: APPLAUS, LINK, ProLoc | ✗ | ✓ | ✗ | ✗ |
+| In-person meetups: Encointer, pseudonym parties | ✓ | ✗ | ✗ | ✗ |
+| Social authentication: trustees recognize you (Schechter) | ✓ | ✗ | ✗ | ✗ |
+| Phone network localization: Virtual Compass, Clark et al. 2020 | ✗ | ✓ | ✓ | ✗ |
+| **This project** | ✓ | ✓ | ✓ | ✓ |
+
+**Script**
+> "Device proofs verify phones, not people. Meetup and social-authentication protocols verify people, but they need deliberate interaction. The closest localization work, Clark et al. 2020, maps phones from Bluetooth without anchors, but it averages the two directions of each link and doesn't model each phone's own offsets. We didn't find any work that combines all four."
+
+**Novelty notes for Q&A** (from our literature check):
+- Clark et al. 2020 (arXiv 2007.10162) is anchorless and gives 2D coordinates per phone. It uses SDP, MDS, Isomap, LLE and a spring model. It makes the readings symmetric by averaging, has no per-device offsets, and lists device differences as future work. Its real data is 11 devices in a parking lot; the rest is simulation.
+- WSN papers with "unknown transmit power" (e.g. Vaghefi et al. 2012) jointly estimate transmit power and position, but they need anchors, model no receive offset, and are simulation-only.
+- Wording to use: "we did not find" rather than "we are the first".
+
+---
+
+## 14 · What limits us now (1:30)
 
 **On screen**
 - The data, not the algorithm
@@ -236,7 +249,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 14 · Spring plan (1:00)
+## 15 · Spring plan (1:00)
 
 **On screen:** a Gantt chart, Feb–May:
 - Second class test: longer recordings + calibration
@@ -260,7 +273,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 15 · Conclusion (0:45)
+## 16 · Conclusion (0:45)
 
 **On screen**
 - Attendance you can't hand to a friend
@@ -276,10 +289,10 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ## Open items
 
-- [ ] Slide 4: literature slide required by the template? If not, move to backup.
+- [ ] Slide 13: literature slide required by the template? If not, move to backup.
 - [ ] Slide 5: add missing brainstorm ideas (Joey, Tatiana).
 - [ ] Slide 8: exact test date and listener count.
 - [ ] Slide 12: measure real seat and row spacing, then rerun the metrics.
-- [ ] Slide 13: confirm the "~160 unknowns" framing.
+- [ ] Slide 14: confirm the "~160 unknowns" framing.
 - [ ] Decide who presents which slides.
 - [ ] Unsure button: keep or drop (not shown for now).
