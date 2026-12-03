@@ -30,7 +30,7 @@ Open questions are marked **⚠ TODO**.
 ## 2 · The team (0:30)
 
 **On screen**
-- Under each name: Computer Science & Engineering (CSE, E4) · Concentration: Artificial Intelligence & Data Science; Christophe also + Mathematics (dual degree)
+- Under each name: Computer Science & Engineering (CSE, E4) · Concentration: Artificial Intelligence & Data Science; Christophe also Mathematics (dual degree). Real photos, backgrounds removed, same crop and grade.
 - Three portraits (stylized) with names: Christophe El Chabab · Tatiana Nohra · Joey Saade
 - Advised by Prof. Louay Bazzi
 
@@ -209,14 +209,13 @@ Open questions are marked **⚠ TODO**.
 2. → a full **matrix of RSSI readings**: who hears whom, and how loud
 3. **Reconstruct the class layout** from it, accurately enough
 4. → **proximity sets**: ask the right classmates about you
-- We don't need exact seats, only who sits near whom.
 
 **Script**
 > "So what's the fix? If one link is unreliable, use all of them. Every phone transmits and listens at the same time, which gives a full matrix of signal strengths: who hears whom, and how loud. From that matrix we reconstruct the class layout, accurately enough to know who sits near whom, and that gives each student a proximity set of classmates to ask."
 
 **Visual (4 clicks, one animation per click, then still):** starts in the 3D hall, then a panel on the right.
-1. In the 3D lecture hall (same room as slides 1–12), six classmates light up; links arc between every pair of phones and a dBm reading appears on each link, one by one.
-2. The readings fly out of the classroom into a LaTeX-style matrix **R** (rows = listener, columns = transmitter); phones become the row/column labels.
+1. In the 3D lecture hall (same room as slides 1–12), six classmates light up and links arc between every pair of phones (no numbers yet).
+2. On the click, a dBm reading pops up on each link, then the readings fly into a LaTeX-style matrix **R** (rows = listener, columns = transmitter); phones become the row/column labels.
 3. The matrix folds into the reconstructed class layout: estimated positions (dashed = true seat), edges to each phone's loudest neighbours.
 4. Proximity set: p₅ (violet) and its 3 closest classmates are highlighted: "ask p₂, p₃, p₆ about p₅". The step on the left lights up with each click.
 
