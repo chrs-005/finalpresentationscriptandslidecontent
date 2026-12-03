@@ -120,7 +120,7 @@ export function initLinkViz(slideId = 'matrix') {
     [bL, bR].forEach(b => { set(b, s2 ? 1 : 0, s2 && fwd ? 0.6 : 0); b.setAttribute('stroke-dashoffset', s2 ? 0 : 400); });
     put(eqR, 48, MY + N * CH / 2, s2 ? 1 : 0, 1, s2 && fwd ? 0.7 : 0);
     put(capM, W / 2, H - 46, s2 ? 1 : 0, 1, s2 && fwd ? 1.2 : 0);
-    ghost.forEach(c => set(c, g ? 1 : 0, g && fwd ? 1.4 : 0)); put(capG, W / 2, H - 46, step === 3 ? 1 : 0, 1, step === 3 && fwd ? 1.6 : 0);
+    ghost.forEach(c => set(c, 0)); put(capG, W / 2, H - 46, step === 3 ? 1 : 0, 1, step === 3 && fwd ? 1.6 : 0);
     asks.forEach((l, k) => set(l, p4 ? 1 : 0, p4 ? 0.3 + k * 0.15 : 0)); rings.forEach((l, k) => set(l, p4 ? 1 : 0, p4 ? 0.3 + k * 0.15 : 0));
     put(capP, W / 2, H - 46, p4 ? 1 : 0, 1, p4 ? 0.5 : 0);
   }
