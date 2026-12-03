@@ -128,8 +128,8 @@ export const SLIDES = [
       <div class="pgrid"><div class="pfront">FRONT</div>${pgrid()}</div>`,
   },
   {
-    id: 'matrix', layout: 'left', time: '1:00', set: 'seatmap', fog: 0.03, steps: 4,
-    cam: a => ({ pos: V(-0.6, 2.7, 3.6), tgt: V(1.2, 1.9, -2.4), fov: 42 }),
+    id: 'matrix', layout: 'left', time: '1:00', set: 'hall', fog: 0.02, drift: 0, steps: 4, bloom: 0.35, bloomTh: 0.6, p: { focus: 'links', dim: 0.82, spot: 0.8, rings: 0, arcs: 0 },
+    cam: a => ({ pos: at(a.lk, -0.4, 4.4, -5.6), tgt: at(a.lk, 1.5, 0.4, 0.6), fov: 42 }),
     html: `
       <h2 data-e>So what’s the fix? Use every link.</h2>
       <ol class="steps"><li><b>1</b><span data-e><em>Everyone transmits and listens</em> at the same time</span></li>
@@ -139,8 +139,8 @@ export const SLIDES = [
       <p class="note" data-e>We don’t need exact seats, only who sits near whom.</p>`,
   },
   {
-    id: 'classtest', layout: 'left', time: '1:00', set: 'seatmap', fog: 0.03,
-    cam: a => ({ pos: V(-3.8, 6.0, 6.4), tgt: V(-0.7, 1.1, -0.6), fov: 44 }),
+    id: 'classtest', layout: 'left', time: '1:00', set: 'hall', fog: 0.015, drift: 0.2, p: { dim: 0.15, rings: 0, arcs: 0 },
+    cam: a => ({ pos: V(5.5, 8.5, 9.5), tgt: V(-2.5, 0.2, -3.5), fov: 46 }),
     html: `
       <h2 data-e>We tested it in a real class</h2>
       <ul class="pts">${pt('a', 'ALH lecture hall, Prof. Bazzi’s class')}${pt('a', 'Phones advertise their seat code (<code>ATT_B3</code>)')}${pt('a', 'Each phone records everyone it hears for 10 s')}${pt('a', 'True seats used <b>only to grade</b>, never as input')}</ul>

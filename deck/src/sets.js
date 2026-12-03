@@ -351,6 +351,19 @@ export function hallSet(ctx) {
   const btLight = new THREE.PointLight(0x5aa0ff, 2.5, 6); btLight.position.copy(bt.position); nearG.add(btLight);
   const nearLinks = nN.map(o => { const A = nC.phone, C = o.phone, B = A.clone().add(C).multiplyScalar(0.5).add(V(0, 0.45, 0)); const m = H.tube(new THREE.QuadraticBezierCurve3(A, B, C).getPoints(24), 0.012, H.flowMat(CYAN, 0.7, 0.35)); nearG.add(m); return m; });
   let scanT0 = -1;
+  // LINKS (slide 13): six classmates; every phone hears every other phone
+  const lkStu = [nC, ...nN].sort((a, b) => (a.seat.r - b.seat.r) || (a.seat.p.x - b.seat.p.x));
+  const lkG = new THREE.Group(); lkG.visible = false; g.add(lkG);
+  const lkMats = [], lkMids = [];
+  for (let i = 0; i < lkStu.length; i++) for (let j = i + 1; j < lkStu.length; j++) {
+    const A = lkStu[i].phone, C = lkStu[j].phone, B = A.clone().add(C).multiplyScalar(0.5).add(V(0, 0.3 + 0.12 * A.distanceTo(C), 0));
+    const mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.25, 0.8, 0.78), toneMapped: false, transparent: true, opacity: 0, depthWrite: false, depthTest: false });
+    lkG.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(A, B, C), 28, 0.008, 6, false), mat)); lkMats.push(mat);
+    lkMids.push(A.clone().multiplyScalar(0.25).addScaledVector(B, 0.5).addScaledVector(C, 0.25));
+  }
+  window.__linkPts = { phones: lkStu.map(x => x.phone.clone()), heads: lkStu.map(x => x.head.clone()), seats: lkStu.map(x => x.seat.p.clone()), mids: lkMids };
+  let lkT = 0, lkF = 0, lkClock = 0;
+  let lk0 = 0; addEventListener('deckstep', e => { const on = e.detail.id === 'matrix' && e.detail.step === 1 ? 1 : 0; if (on && !lkT && lkF < 0.02) lk0 = performance.now(); lkT = on; });
   const st = { dim: 0, rings: 1, arcs: 1, rogue: 0, pair: 0, spot: 0, qr: 0 };
   const target = { ...st };
   let focusMode = 'none', rollIdx = -1;
@@ -366,21 +379,21 @@ export function hallSet(ctx) {
     { const o = new THREE.Object3D(); holders.forEach((h, i) => { if (!scanners.includes(h)) return; o.position.copy(h.phone); o.rotation.set(-Math.PI / 2 + 0.85, h.seat.yaw, 0, 'YXZ'); o.scale.setScalar(mode === 'qr' ? 0 : 1); o.updateMatrix(); pScr.setMatrixAt(i, o.matrix); }); pScr.instanceMatrix.needsUpdate = true; }
     const nearC = students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0];
     const nearSet = new Set(students.map(x => [x, x.seat.p.distanceTo(nearC.seat.p)]).sort((a, b) => a[1] - b[1]).slice(0, 6).map(x => x[0]));
-    const farT = povTarget(); povG.visible = mode === 'far' || mode === 'quiz'; formT = mode === 'form' ? 1 : 0; pilotG.visible = mode === 'pilot' || mode === 'pilotTop'; pilotOn = mode === 'pilotTop' ? 1 : 0; if (formT) formG.visible = true; scanG.visible = mode === 'scan'; farMarks.visible = mode === 'far'; nearG.visible = mode === 'near';
+    const farT = povTarget(); povG.visible = mode === 'far' || mode === 'quiz'; formT = mode === 'form' ? 1 : 0; pilotG.visible = mode === 'pilot' || mode === 'pilotTop'; pilotOn = mode === 'pilotTop' ? 1 : 0; if (formT) formG.visible = true; scanG.visible = mode === 'scan'; farMarks.visible = mode === 'far'; nearG.visible = mode === 'near'; lkG.visible = mode === 'links';
     scrTarget = mode === 'quiz' ? 0 : 0.5; scrT0 = 0;
     { const v = povViewer(); v.mesh.setMatrixAt(v.k, (mode === 'far' || mode === 'quiz') ? zero : v.mat); v.mesh.instanceMatrix.needsUpdate = true; }
-    students.forEach(s => { const f = (mode === 'pair' && (s.seat === pairA || s.seat === pairB)) || (mode === 'near' && nearSet.has(s)) || (mode === 'far' && s === farT) || (mode === 'scan' && s === pairA.student) || ((mode === 'pilot') && pilotSeats.has(s.seat)) ? 1 : 0; s.mesh.geometry.attributes.aFocus.setX(s.k, f); s.f = f; });
+    students.forEach(s => { const f = (mode === 'pair' && (s.seat === pairA || s.seat === pairB)) || (mode === 'near' && nearSet.has(s)) || (mode === 'links' && lkStu.includes(s)) || (mode === 'far' && s === farT) || (mode === 'scan' && s === pairA.student) || ((mode === 'pilot') && pilotSeats.has(s.seat)) ? 1 : 0; s.mesh.geometry.attributes.aFocus.setX(s.k, f); s.f = f; });
     rollIdx = -1;
     { const roll = mode === 'roll'; rollHand.visible = roll; rollStu.mesh.setMatrixAt(rollStu.k, roll ? zero : rollStu.mat); rollStu.mesh.instanceMatrix.needsUpdate = true;
       if (roll) { rollStu.mesh.geometry.attributes.aFocus.setX(rollStu.k, 1); rollStu.f = 1; } }
     meshes.forEach(m => m.geometry.attributes.aFocus.needsUpdate = true);
     holders.forEach((h, i) => { for (let k = 0; k < RP; k++) ringFocus.setX(i * RP + k, h.f || 0); }); ringFocus.needsUpdate = true;
-    const sp = mode === 'roll' ? rollStu.seat.p : mode === 'rogue' ? rogueSeat.p : mode === 'pair' ? pairA.p.clone().add(pairB.p).multiplyScalar(0.5) : mode === 'near' ? nearC.seat.p : mode === 'far' ? farT.seat.p : (mode === 'pilot' || mode === 'pilotTop') ? pilotG.userData.you : null;
+    const sp = mode === 'links' ? nC.seat.p : mode === 'roll' ? rollStu.seat.p : mode === 'rogue' ? rogueSeat.p : mode === 'pair' ? pairA.p.clone().add(pairB.p).multiplyScalar(0.5) : mode === 'near' ? nearC.seat.p : mode === 'far' ? farT.seat.p : (mode === 'pilot' || mode === 'pilotTop') ? pilotG.userData.you : null;
     if (sp) { spot.position.copy(sp).add(V(0, 4.2, 0.4)); spot.target.position.copy(sp).add(V(0, 0.6, 0.3)); U.uSpot.value.copy(spot.position); }
   }
   return {
     group: g,
-    anchors: { rollHead: rollStu.head.clone(), pilotYou: pilotG.userData.you.clone(), scanCam: scanCam.clone(), scanTgt: scanTgt.clone(), quizCam: quizCam.clone(), quizTgt: quizTgt.clone(), povCam: povCam.clone(), povTgt: povTgt.clone(), near: (students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0]).seat.p.clone(), rogue: rogueSeat.p.clone(), rogueDesk: holders.at(-1).phone.clone(), pair: pa.clone().add(pb).multiplyScalar(0.5), pairHead: pairA.student.head.clone().add(pairB.student.head).multiplyScalar(0.5) },
+    anchors: { lk: nC.seat.p.clone(), rollHead: rollStu.head.clone(), pilotYou: pilotG.userData.you.clone(), scanCam: scanCam.clone(), scanTgt: scanTgt.clone(), quizCam: quizCam.clone(), quizTgt: quizTgt.clone(), povCam: povCam.clone(), povTgt: povTgt.clone(), near: (students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0]).seat.p.clone(), rogue: rogueSeat.p.clone(), rogueDesk: holders.at(-1).phone.clone(), pair: pa.clone().add(pb).multiplyScalar(0.5), pairHead: pairA.student.head.clone().add(pairB.student.head).multiplyScalar(0.5) },
     enter(p = {}) { Object.assign(target, { dim: 0, rings: 0, arcs: 1, rogue: 0, pair: 0, spot: 0, qr: 0, pilot: 0 }, p); setFocus(p.focus || 'none'); },
     update(t, dt) {
       const k = 1 - Math.exp(-dt * 2.2);
@@ -399,6 +412,7 @@ export function hallSet(ctx) {
       if (pilotG.visible) { pilotA += (pilotOn - pilotA) * 0.04; pilotTowers.forEach((tw, i) => { const d = Math.min(1, Math.max(0, pilotA * 1.6 - i * 0.03)); const e = d * d * (3 - 2 * d); tw.visible = e > 0.01; tw.scale.setScalar(Math.max(0.001, e)); }); } else pilotA = 0;
       if (scanG.visible) { scanA += (1 - scanA) * 0.03; if (scanT0 < 0) scanT0 = t; const su = Math.min(1, Math.max(0, (t - scanT0 - 0.6) / 1.8)), se = su * su * (3 - 2 * su); scanG.userData.line.position.y = 0.11 - 0.22 * se; scanG.userData.mats.forEach(m => m.opacity = m.userData.o * Math.min(1, scanA * 1.6) * (m === scanG.userData.line.material ? Math.sin(Math.PI * su) : 1)); } else { scanA = 0; scanT0 = -1; }
       if (nearG.visible) { { const rt = performance.now() / 1000; bt.rotation.y = Math.sin(rt * 0.6) * 0.22; bt.rotation.z = Math.sin(rt * 0.45) * 0.04; bt.position.y = nC.seat.p.y + 2.6 + Math.sin(rt * 0.9) * 0.07; btLight.position.copy(bt.position); } nearLinks.forEach(m => m.material.uniforms.uTime.value = 0); }
+      if (lkG.visible) { lkF += (lkT - lkF) * Math.min(1, dt * 6); lkClock = (performance.now() - lk0) / 1000; lkMats.forEach((m, k) => m.opacity = Math.max(0, Math.min(1, (lkClock - 2.2 - k * 0.07) / 0.4)) * 0.6 * lkF); }
       arcU.uA.value = st.arcs * (1 - st.dim * 0.92);
       holders.forEach((h, i) => { const f = h.rogue ? 0 : (h.f || 0); const lit = h.rogue ? (0.15 + st.rogue) : (1 - st.dim * (1 - f) * 0.97); const c = h.rogue ? RED : CYAN; pScr.instanceColor.setXYZ(i, c.r * 1.6 * lit + 0.2 * lit, c.g * 1.6 * lit + 0.2 * lit, c.b * 1.6 * lit + 0.2 * lit); });
       pScr.instanceColor.needsUpdate = true;

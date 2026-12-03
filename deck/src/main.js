@@ -87,6 +87,7 @@ function takeSnap() {
 }
 
 const ui = initUI({ slides: SLIDES, onGo: i => goTo(i) });
+window.__proj = v => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * innerWidth, (1 - p.y) / 2 * innerHeight]; };
 initLinkViz('matrix');
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); composer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
