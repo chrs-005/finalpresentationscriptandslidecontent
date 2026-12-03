@@ -213,9 +213,9 @@ Open questions are marked **⚠ TODO**.
 **Script**
 > "So what's the fix? If one link is unreliable, use all of them. Every phone transmits and listens at the same time, which gives a full matrix of signal strengths: who hears whom, and how loud. From that matrix we reconstruct the class layout, accurately enough to know who sits near whom, and that gives each student a proximity set of classmates to ask."
 
-**Visual (4 clicks, one animation per click, then still):** a 2D panel on the right.
-1. Six phones in their seats; each sends one pulse and links appear between them (no values yet).
-2. Each link produces its reading (dBm appears on the link), then the readings fly into a LaTeX-style matrix **R** (rows = listener, columns = transmitter); phones become the row/column labels.
+**Visual (4 clicks, one animation per click, then still):** starts in the 3D hall, then a panel on the right.
+1. In the 3D lecture hall (same room as slides 1–12), six classmates light up; links arc between every pair of phones and a dBm reading appears on each link, one by one.
+2. The readings fly out of the classroom into a LaTeX-style matrix **R** (rows = listener, columns = transmitter); phones become the row/column labels.
 3. The matrix folds into the reconstructed class layout: estimated positions (dashed = true seat), edges to each phone's loudest neighbours.
 4. Proximity set: p₅ (violet) and its 3 closest classmates are highlighted: "ask p₂, p₃, p₆ about p₅". The step on the left lights up with each click.
 
@@ -234,7 +234,7 @@ Open questions are marked **⚠ TODO**.
 **Script**
 > "In Prof. Bazzi's class, every student's phone advertised its seat code using LightBlue or nRF Connect and recorded everyone it heard with BLE Sniffer. That gave us 1,165 readings of who heard whom and how loudly. The true seats were used only to check our answers, never as input."
 
-**Visual:** a floor plan with glowing phones and the RSSI matrix floating above it.
+**Visual:** the same 3D lecture hall, seen from the back toward the stage, all students lit.
 
 **⚠ TODO:** confirm the exact test date and the number of usable listener files (35?).
 
