@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { PORTRAITS } from './portraits.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const at = (a, x, y, z) => a.clone().add(V(x, y, z));
 
@@ -32,9 +33,9 @@ export const SLIDES = [
     cam: a => ({ pos: V(-2.5, 7.5, 9.5), tgt: V(1.0, 0.8, -4.0), fov: 46 }),
     html: `
       <div class="team nofx">${[['m1', 'Christophe El Chabab', 'p1', 1], ['m2', 'Tatiana Nohra', 'p2', 0], ['m3', 'Joey Saade', 'p3', 0]].map(([m, n, ph, dual]) => `
-        <div class="member"><div class="portrait" data-portrait="${ph}"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="17"/><path d="M18 92c4-20 18-30 32-30s28 10 32 30z"/></svg></div>
+        <div class="member"><div class="portrait" data-portrait="${ph}"><img alt="" src="${PORTRAITS[ph]}"></div>
         <div class="mname" data-morph="${m}">${n}</div>
-        <div class="mmaj"><span data-e>Computer Science &amp; Engineering</span><span data-e>(CSE, E4)</span>${dual ? '<span class="dual" data-e>+ Mathematics (dual degree)</span>' : ''}<em data-e>Concentration</em><span data-e>Artificial Intelligence &amp; Data Science</span></div></div>`).join('')}</div>
+        <div class="mmaj"><span data-e>Computer Science &amp; Engineering</span><span data-e>(CSE, E4)</span>${dual ? '<span data-e>Mathematics (dual degree)</span>' : ''}<em data-e>Concentration</em><span data-e>Artificial Intelligence &amp; Data Science</span></div></div>`).join('')}</div>
       <p class="note adv" data-e>Advised by Prof. Louay Bazzi</p>`,
   },
   {
