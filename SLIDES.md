@@ -214,8 +214,8 @@ Open questions are marked **⚠ TODO**.
 > "So what's the fix? If one link is unreliable, use all of them. Every phone transmits and listens at the same time, which gives a full matrix of signal strengths: who hears whom, and how loud. From that matrix we reconstruct the class layout, accurately enough to know who sits near whom, and that gives each student a proximity set of classmates to ask."
 
 **Visual (4 clicks, one animation per click, then still):** a 2D panel on the right.
-1. Six phones in their seats; each sends one pulse, links appear with their dBm readings.
-2. The readings fly into a LaTeX-style matrix **R** (rows = listener, columns = transmitter); phones become the row/column labels.
+1. Six phones in their seats; each sends one pulse and links appear between them (no values yet).
+2. Each link produces its reading (dBm appears on the link), then the readings fly into a LaTeX-style matrix **R** (rows = listener, columns = transmitter); phones become the row/column labels.
 3. The matrix folds into the reconstructed class layout: estimated positions (dashed = true seat), edges to each phone's loudest neighbours.
 4. Proximity set: p₅ (violet) and its 3 closest classmates are highlighted: "ask p₂, p₃, p₆ about p₅". The step on the left lights up with each click.
 
