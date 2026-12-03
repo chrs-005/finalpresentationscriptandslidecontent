@@ -5,7 +5,7 @@
 import fMain from './fonts/KaTeX_Main-Regular.woff2';
 import fMath from './fonts/KaTeX_Math-Italic.woff2';
 
-const W = 620, H = 540, CW = 62, CH = 46, MX = 150, MY = 140;
+const W = 620, H = 540, CW = 72, CH = 54, MX = 120, MY = 104;
 const cell = (i, j) => [MX + (j + 0.5) * CW, MY + (i + 0.5) * CH];
 const minus = v => String(v).replace('-', '−');
 const sub = ['₁', '₂', '₃', '₄', '₅', '₆', '₇', '₈'];
@@ -22,9 +22,9 @@ export function initLinkViz(slideId = 'matrix') {
   // top-down map of the true seats into the box (front at the top)
   const xs = LP.seats.map(p => p.x), zs = LP.seats.map(p => p.z);
   const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cz = (Math.min(...zs) + Math.max(...zs)) / 2;
-  const sc = Math.min(380 / Math.max(0.5, Math.max(...xs) - Math.min(...xs)), 250 / Math.max(0.5, Math.max(...zs) - Math.min(...zs)));
-  const T = LP.seats.map(p => [W / 2 + (p.x - cx) * sc, 270 + (p.z - cz) * sc]);
-  const jit = [[12, 9], [-10, -11], [-9, 12], [-12, -9], [11, 11], [10, -12], [-8, 8], [9, -8]];
+  const sc = Math.min(480 / Math.max(0.5, Math.max(...xs) - Math.min(...xs)), 330 / Math.max(0.5, Math.max(...zs) - Math.min(...zs)));
+  const T = LP.seats.map(p => [W / 2 + (p.x - cx) * sc, 245 + (p.z - cz) * sc]);
+  const jit = [[15, 11], [-13, -14], [-11, 15], [-15, -11], [14, 13], [12, -15], [-10, 10], [11, -10]];
   const Q = T.map((t, i) => [t[0] + jit[i][0], t[1] + jit[i][1]]);
   const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
   const EDGE = new Set(); for (let i = 0; i < N; i++) R[i].map((v, j) => [v ?? -999, j]).sort((a, b) => b[0] - a[0]).slice(0, 2).forEach(([, j]) => EDGE.add(i < j ? `${i}-${j}` : `${j}-${i}`));
@@ -39,12 +39,12 @@ export function initLinkViz(slideId = 'matrix') {
 .lv .bg{position:absolute;inset:0;border-radius:18px;background:rgba(8,10,26,.78);border:1px solid rgba(120,140,255,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:opacity .7s ease;transition-delay:var(--dl,0s)}
 .lv svg{position:absolute;inset:0;overflow:visible}
 .lv .e{position:absolute;left:0;top:0;transform:translate(var(--x),var(--y)) translate(-50%,-50%) scale(var(--s,1));transition:transform 1.15s cubic-bezier(.65,0,.35,1),opacity .55s ease,color .8s;transition-delay:var(--dl,0s);will-change:transform}
-.lv .num{font:17px KMain,serif;color:#cfd6ff;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.9);padding:0 5px;border-radius:6px;transition:transform 1.15s cubic-bezier(.65,0,.35,1),opacity .55s ease,color .8s,background .6s;transition-delay:var(--dl,0s)}.lv .num.chip{background:rgba(6,10,24,.82);box-shadow:0 0 0 1px rgba(47,243,224,.25)}
-.lv .lab{font:22px KMath,serif;color:#e8ecff;text-shadow:0 1px 6px rgba(0,0,0,.9)}.lv .lab sub{font:14px KMain,serif;vertical-align:-3px}
-.lv .ph{width:30px;height:30px;border-radius:50%;background:rgba(47,243,224,.16);border:1.5px solid rgba(47,243,224,.85);transition:transform 1.15s cubic-bezier(.65,0,.35,1),opacity .55s,background .6s,border-color .6s;transition-delay:var(--dl,0s)}
+.lv .num{font:19px KMain,serif;color:#cfd6ff;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.8);transition:transform 1.15s cubic-bezier(.65,0,.35,1),opacity .55s ease,color .8s,background .6s;transition-delay:var(--dl,0s)}
+.lv .lab{font:25px KMath,serif;color:#e8ecff;text-shadow:0 1px 6px rgba(0,0,0,.9)}.lv .lab sub{font:16px KMain,serif;vertical-align:-4px}.lv .glab{font-size:30px}.lv .glab sub{font-size:19px}
+.lv .ph{width:38px;height:38px;border-radius:50%;background:rgba(47,243,224,.16);border:1.5px solid rgba(47,243,224,.85);transition:transform 1.15s cubic-bezier(.65,0,.35,1),opacity .55s,background .6s,border-color .6s;transition-delay:var(--dl,0s)}
 .lv .ph.you{background:rgba(139,92,255,.35);border-color:#b9a2ff}.lv .ph.near{background:rgba(47,243,224,.42)}
 .lv .big{font:30px KMath,serif;color:#fff}.lv .big span{font:30px KMain,serif}
-.lv .cap{font:13px Inter,sans-serif;color:#8f98c9;letter-spacing:.02em;white-space:nowrap}
+.lv .cap{font:22px KMain,serif;color:#dfe6ff;white-space:nowrap}.lv .cap i{font-family:KMath,serif;font-style:normal}.lv .cap sub{font:15px KMain,serif;vertical-align:-4px}.lv .cap sup{font:15px KMain,serif;vertical-align:8px}
 .lv line,.lv path,.lv circle{transition:opacity .6s ease,stroke-dashoffset 1s ease;transition-delay:var(--dl,0s)}`;
   document.head.appendChild(st);
 
@@ -71,24 +71,25 @@ export function initLinkViz(slideId = 'matrix') {
   const bL = brk(`M${bx0 + 9},${by} H${bx0} V${by + bh} H${bx0 + 9}`), bR = brk(`M${bx1 - 9},${by} H${bx1} V${by + bh} H${bx1 - 9}`);
   const eqR = D('big', 'R<span> =</span>');
   const colL = Array.from({ length: N }, (_, j) => D('lab', `p<sub>${j + 1}</sub>`));
-  const capM = D('cap', 'row = who listens · column = who transmits · value in dBm');
+  const capM = D('cap', '<i>R</i><sub><i>ij</i></sub> = signal of <i>p</i><sub><i>j</i></sub> heard by <i>p</i><sub><i>i</i></sub> (dBm)');
   const edges = PAIRS.map(([i, j]) => { const L = dist(Q[i], Q[j]); return EDGE.has(`${i}-${j}`) ? S('line', { x1: Q[i][0], y1: Q[i][1], x2: Q[j][0], y2: Q[j][1], stroke: '#2ff3e0', 'stroke-width': 2, 'stroke-dasharray': L, 'stroke-dashoffset': L, opacity: 0 }) : null; });
-  const ghost = T.map(p => S('circle', { cx: p[0], cy: p[1], r: 15, fill: 'none', stroke: 'rgba(200,210,255,.35)', 'stroke-dasharray': '3 4', opacity: 0 }));
+  const ghost = T.map(p => S('circle', { cx: p[0], cy: p[1], r: 19, fill: 'none', stroke: 'rgba(200,210,255,.35)', 'stroke-dasharray': '3 4', opacity: 0 }));
   const asks = NEAR.map(j => S('line', { x1: Q[YOU][0], y1: Q[YOU][1], x2: Q[j][0], y2: Q[j][1], stroke: '#b9a2ff', 'stroke-width': 2, 'stroke-dasharray': '5 6', opacity: 0 }));
-  const rings = NEAR.map(j => S('circle', { cx: Q[j][0], cy: Q[j][1], r: 24, fill: 'none', stroke: 'rgba(47,243,224,.8)', 'stroke-width': 1.5, opacity: 0 }));
+  const rings = NEAR.map(j => S('circle', { cx: Q[j][0], cy: Q[j][1], r: 29, fill: 'none', stroke: 'rgba(47,243,224,.8)', 'stroke-width': 1.5, opacity: 0 }));
   const ph = Q.map(() => D('ph', ''));
   const rowL = Q.map((_, i) => D('lab', `p<sub>${i + 1}</sub>`));
-  const capG = D('cap', 'positions estimated from R alone · dashed = true seat');
-  const capP = D('cap', `the 3 closest: ask ${[...NEAR].sort().map(j => 'p' + sub[j]).join(', ')} about p${sub[YOU]}`);
+  const capG = D('cap', '(<i>x</i><sub><i>i</i></sub>, <i>y</i><sub><i>i</i></sub>) ∈ [0, 1]<sup>2</sup>');
+  const pl = j => `<i>p</i><sub>${j + 1}</sub>`; const capP = D('cap', `proximity set(${pl(YOU)}) = { ${[...NEAR].sort().map(pl).join(', ')} }`);
 
   const set = (el, o, dl = 0) => { el.style.setProperty('--dl', dl + 's'); el.setAttribute('opacity', o); };
-  let cur = 0, tmr = 0;
+  let cur = 0, tmr = 0, pop = false;
   function apply(step) {
     clearTimeout(tmr);
     // step 1 waits for the camera to land in the hall, then reads the 3D positions
     if (step === 1 && cur === 0) { cur = 1; draw(0, false); tmr = setTimeout(() => { project(); draw(1, true); }, 2500); return; }
     if (!proj || step === 1) project();
-    draw(step, step > cur);
+    if (step === 2 && cur === 1) { pop = true; draw(1, true); cur = 2; tmr = setTimeout(() => { pop = false; draw(2, true); }, 1500); return; }
+    pop = false; draw(step, step > cur);
   }
   function draw(step, fwd) {
     cur = step || cur;
@@ -100,15 +101,14 @@ export function initLinkViz(slideId = 'matrix') {
       put(ph[i], Q[i][0], Q[i][1], g ? (dimmed ? 0.35 : 1) : 0, 1, g && fwd ? 0.35 : 0);
       ph[i].classList.toggle('you', p4 && i === YOU); ph[i].classList.toggle('near', p4 && NEAR.includes(i));
       // the name tag floats over the real student (1), becomes the matrix row label (2), then a map label (3, 4)
-      const [lx, ly] = s2 ? [MX - 32, cell(i, 0)[1]] : g ? [Q[i][0], Q[i][1] + 30] : hd;
-      put(rowL[i], lx, ly, step === 0 ? 0 : dimmed ? 0.35 : 1, s2 ? 0.9 : 0.8, fwd ? (s1 ? 0.1 * i : s2 ? 0.05 * i : 0.35) : 0);
+      const [lx, ly] = s2 ? [MX - 34, cell(i, 0)[1]] : g ? [Q[i][0], Q[i][1] + 40] : hd;
+      put(rowL[i], lx, ly, step === 0 ? 0 : dimmed ? 0.35 : 1, s2 ? 0.9 : g ? 1.2 : 0.8, fwd ? (s1 ? 0.1 * i : s2 ? 0.05 * i : 0.35) : 0);
       put(colL[i], s2 ? cell(0, i)[0] : hd[0], s2 ? MY - 30 : hd[1], s2 ? 1 : 0, 0.9, s2 && fwd ? 0.05 * i : 0);
       put(diag[i], ...cell(i, i), s2 ? 0.5 : 0, 1, s2 ? 0.9 : 0);
     }
     PAIRS.forEach(([i, j], k) => {
       const m = proj ? proj.mids[k] : cell(i, j), isE = EDGE.has(`${i}-${j}`), qm = [(Q[i][0] + Q[j][0]) / 2, (Q[i][1] + Q[j][1]) / 2];
-      numA[k].classList.toggle('chip', step <= 1); numB[k].classList.toggle('chip', step <= 1);
-      if (step <= 1) { put(numA[k], m[0], m[1], s1 ? 1 : 0, 0.8, s1 && fwd ? 0.9 + k * 0.12 : 0); put(numB[k], m[0], m[1], 0, 0.8, 0); }
+            if (step <= 1 || pop) { put(numA[k], m[0], m[1], pop ? 1 : 0, pop ? 0.85 : 0.3, pop ? k * 0.05 : 0); put(numB[k], m[0], m[1], 0, 0.3, 0); }
       else if (s2) { put(numA[k], ...cell(i, j), 1, 1, fwd ? 0.1 + k * 0.035 : 0); put(numB[k], ...cell(j, i), 1, 1, fwd ? 0.2 + k * 0.035 : 0); }
       else { put(numA[k], ...(isE ? qm : cell(i, j)), 0, 0.5, fwd ? 0.04 * (k % 6) : 0); put(numB[k], ...(isE ? qm : cell(j, i)), 0, 0.5, fwd ? 0.04 * (k % 6) : 0); }
       const c = s => `rgb(${Math.round(150 + 50 * s)},${Math.round(160 + 90 * s)},${Math.round(220 + 20 * s)})`;
@@ -116,12 +116,12 @@ export function initLinkViz(slideId = 'matrix') {
       const E = edges[k]; if (E) { set(E, g ? (p4 && !(i === YOU || j === YOU) ? 0.25 : 1) : 0, g && fwd ? 1.0 + k * 0.03 : 0); E.setAttribute('stroke-dashoffset', g ? 0 : E.getAttribute('stroke-dasharray')); }
     });
     [bL, bR].forEach(b => { set(b, s2 ? 1 : 0, s2 && fwd ? 0.6 : 0); b.setAttribute('stroke-dashoffset', s2 ? 0 : 400); });
-    put(eqR, 70, MY + N * CH / 2, s2 ? 1 : 0, 1, s2 && fwd ? 0.7 : 0);
-    put(capM, W / 2, H - 34, s2 ? 1 : 0, 1, s2 && fwd ? 1.2 : 0);
-    ghost.forEach(c => set(c, g ? 1 : 0, g && fwd ? 1.4 : 0)); put(capG, W / 2, H - 34, step === 3 ? 1 : 0, 1, step === 3 && fwd ? 1.6 : 0);
+    put(eqR, 48, MY + N * CH / 2, s2 ? 1 : 0, 1, s2 && fwd ? 0.7 : 0);
+    put(capM, W / 2, H - 46, s2 ? 1 : 0, 1, s2 && fwd ? 1.2 : 0);
+    ghost.forEach(c => set(c, g ? 1 : 0, g && fwd ? 1.4 : 0)); put(capG, W / 2, H - 46, step === 3 ? 1 : 0, 1, step === 3 && fwd ? 1.6 : 0);
     asks.forEach((l, k) => set(l, p4 ? 1 : 0, p4 ? 0.3 + k * 0.15 : 0)); rings.forEach((l, k) => set(l, p4 ? 1 : 0, p4 ? 0.3 + k * 0.15 : 0));
-    put(capP, W / 2, H - 34, p4 ? 1 : 0, 1, p4 ? 0.5 : 0);
+    put(capP, W / 2, H - 46, p4 ? 1 : 0, 1, p4 ? 0.5 : 0);
   }
   draw(0, false); cur = 0;
-  addEventListener('deckstep', e => { const { id, step } = e.detail; if (id === slideId) apply(step); else if (cur) { clearTimeout(tmr); cur = 0; proj = null; draw(0, false); cur = 0; } });
+  addEventListener('deckstep', e => { const { id, step } = e.detail; if (id === slideId) apply(step); else if (cur) { clearTimeout(tmr); cur = 0; pop = false; proj = null; draw(0, false); cur = 0; } });
 }

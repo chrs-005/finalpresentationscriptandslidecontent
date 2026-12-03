@@ -138,7 +138,7 @@ export const SLIDES = [
       <li><b>2</b><span data-e>→ a full <em>matrix of RSSI readings</em>: who hears whom, and how loud</span></li>
       <li><b>3</b><span data-e><em>Reconstruct the class layout</em> from it, accurately enough</span></li>
       <li><b>4</b><span data-e>→ <em>proximity sets</em>: ask the right classmates about you</span></li></ol>
-      <p class="note" data-e>We don’t need exact seats, only who sits near whom.</p>`,
+      `,
   },
   {
     id: 'classtest', layout: 'left', time: '1:00', set: 'hall', fog: 0.015, drift: 0.2, p: { dim: 0.15, rings: 0, arcs: 0 },
@@ -170,7 +170,7 @@ export const SLIDES = [
     cam: a => ({ pos: V(0.2, 3.0, 8.4), tgt: V(1.1, 1.4, -1.4), fov: 52 }),
     html: `
       <h2 data-e>Every major family, on the same data</h2>
-      <p class="note" data-e>Each tower is one algorithm. Height = witness quality (share of the 5 classmates we ask who are among your nearest).</p>`,
+      `,
   },
   {
     id: 'results', layout: 'left', time: '1:45', set: 'skyline', fog: 0.02, bloom: 0.45, bloomTh: 0.4, p: { focus: 'win' },
