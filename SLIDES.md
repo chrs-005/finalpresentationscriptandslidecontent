@@ -30,6 +30,7 @@ Open questions are marked **⚠ TODO**.
 ## 2 · The team (0:30)
 
 **On screen**
+- Under each name: Computer Science & Engineering (CSE, E4) · Concentration: Artificial Intelligence & Data Science; Christophe also + Mathematics (dual degree)
 - Three portraits (stylized) with names: Christophe El Chabab · Tatiana Nohra · Joey Saade
 - Advised by Prof. Louay Bazzi
 
