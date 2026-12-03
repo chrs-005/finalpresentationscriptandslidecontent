@@ -128,7 +128,7 @@ export const SLIDES = [
       <div class="pgrid"><div class="pfront">FRONT</div>${pgrid()}</div>`,
   },
   {
-    id: 'matrix', layout: 'left', time: '1:00', set: 'seatmap', fog: 0.03,
+    id: 'matrix', layout: 'left', time: '1:00', set: 'seatmap', fog: 0.03, steps: 4,
     cam: a => ({ pos: V(-0.6, 2.7, 3.6), tgt: V(1.2, 1.9, -2.4), fov: 42 }),
     html: `
       <h2 data-e>So what’s the fix? Use every link.</h2>

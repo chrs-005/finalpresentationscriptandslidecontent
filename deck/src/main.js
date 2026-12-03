@@ -9,6 +9,7 @@ import { bakeSitting } from './people.js';
 import * as S from './sets.js';
 import { SLIDES } from './slides.js';
 import { initUI } from './ui.js';
+import { initLinkViz } from './linkviz.js';
 
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
 const canvas = document.getElementById('stage');
@@ -86,6 +87,7 @@ function takeSnap() {
 }
 
 const ui = initUI({ slides: SLIDES, onGo: i => goTo(i) });
+initLinkViz('matrix');
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); composer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 

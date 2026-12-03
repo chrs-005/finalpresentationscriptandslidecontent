@@ -80,14 +80,17 @@ export function initUI({ slides, onGo }) {
       anim.onfinish = () => { t.style.visibility = ''; s.style.visibility = ''; c.remove(); };
     });
   };
-  const go = n => { n = Math.max(0, Math.min(slides.length - 1, n)); if (n === i) return; const prev = i; i = n; show(); morph(prev, i); onGo(i); };
+  let step = 1;
+  const emitStep = () => { const el = layer.querySelector(`.slide[data-i="${i}"]`); if (el) el.dataset.step = step; dispatchEvent(new CustomEvent('deckstep', { detail: { id: slides[i].id, step } })); };
+  const go = n => { n = Math.max(0, Math.min(slides.length - 1, n)); if (n === i) return; const prev = i; i = n; step = n < prev ? (slides[n].steps || 1) : 1; show(); morph(prev, i); onGo(i); emitStep(); };
+  const adv = d => { const st = slides[i].steps; if (st) { const ns = step + d; if (ns >= 1 && ns <= st) { step = ns; emitStep(); return; } } go(i + d); };
   const say = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove('on'), 1800); };
 
   addEventListener('keydown', e => {
     if (editing && e.target.isContentEditable) { if (e.key === 'Escape') { e.target.blur(); } return; }
     const k = e.key;
-    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); go(i + 1); }
-    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); go(i - 1); }
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); adv(1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); adv(-1); }
     else if (k === 'Home') go(0); else if (k === 'End') go(slides.length - 1);
     else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
     else if (k === 'h' || k === 'H') { hidden = !hidden; document.body.classList.toggle('clean', hidden); say(hidden ? 'Text hidden' : 'Text shown'); }
@@ -148,16 +151,16 @@ export function initUI({ slides, onGo }) {
 
   addEventListener('click', e => {
     if (editing || e.target.closest('[data-e],.hud,button')) return;
-    go(e.clientX > innerWidth * 0.25 ? i + 1 : i - 1);
+    adv(e.clientX > innerWidth * 0.25 ? 1 : -1);
   });
   let tx = null;
   addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
-  addEventListener('touchend', e => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) go(d < 0 ? i + 1 : i - 1); tx = null; });
+  addEventListener('touchend', e => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) adv(d < 0 ? 1 : -1); tx = null; });
 
   const start = Math.max(0, slides.findIndex(s => s.id === location.hash.slice(1)));
   i = start;
   return {
-    ready() { show(); document.getElementById('load').classList.add('gone'); setTimeout(() => say('→ next · E edit text · H hide text · F fullscreen'), 1200); },
+    ready() { show(); setTimeout(emitStep, 50); document.getElementById('load').classList.add('gone'); setTimeout(() => say('→ next · E edit text · H hide text · F fullscreen'), 1200); },
     get index() { return i; },
   };
 }
