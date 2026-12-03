@@ -80,12 +80,17 @@ export function initLinkViz(slideId = 'matrix') {
 
   const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   const set = (el, o, dl = 0) => { el.style.setProperty('--dl', dl + 's'); el.setAttribute('opacity', o); };
-  let cur = 0;
+  let cur = 0, phaseA = false, tmr = 0;
   function apply(step) {
-    const fwd = step > cur; cur = step;
-    const show1 = step === 1, show2 = step === 2, g = step >= 3, p4 = step === 4;
+    clearTimeout(tmr);
+    if (step === 2 && cur === 1 && !phaseA) { phaseA = true; applyRaw(2, true); tmr = setTimeout(() => { phaseA = false; applyRaw(2, true); }, 1500); return; }
+    phaseA = false; applyRaw(step, step > cur);
+  }
+  function applyRaw(step, fwdIn) {
+    const fwd = fwdIn; cur = step;
+    const show1 = step === 1 || phaseA, show2 = step === 2 && !phaseA, g = step >= 3, p4 = step === 4;
     // background
-    set(seats, step === 2 || step === 0 ? 0 : step >= 3 ? 0.55 : 1); set(front, step === 2 || step === 0 ? 0 : 0.7); put(frontT, 310, 36, step === 2 || step === 0 ? 0 : 1);
+    set(seats, show2 || step === 0 ? 0 : step >= 3 ? 0.55 : 1); set(front, show2 || step === 0 ? 0 : 0.7); put(frontT, 310, 36, show2 || step === 0 ? 0 : 1);
     // phones
     P.forEach((p, i) => {
       const q = g ? Q[i] : p;
@@ -98,14 +103,14 @@ export function initLinkViz(slideId = 'matrix') {
       if (!show2) put(colL[i], show1 || g ? P[i][0] : cell(0, i)[0], show1 || g ? P[i][1] : MY - 30, 0, 0.9, 0);
       put(diag[i], ...cell(i, i), show2 ? 0.5 : 0, 1, show2 ? 0.9 : 0);
       const pu = pulses[i]; pu.setAttribute('cx', p[0]); pu.setAttribute('cy', p[1]); pu.classList.remove('go');
-      if (show1 && fwd) { void pu.getBBox(); pu.style.setProperty('--dl', (0.5 + i * 0.12) + 's'); pu.classList.add('go'); }
+      if (step === 1 && fwd && !phaseA) { void pu.getBBox(); pu.style.setProperty('--dl', (0.5 + i * 0.12) + 's'); pu.classList.add('go'); }
     });
     // links + readings
     PAIRS.forEach(([i, j], k) => {
       const L = links[k], tt = 0.5 + ((k % 3) - 1) * 0.13, m = [P[i][0] + (P[j][0] - P[i][0]) * tt, P[i][1] + (P[j][1] - P[i][1]) * tt];
-      set(L, show1 ? 1 : 0, show1 && fwd ? 1.1 + k * 0.04 : 0); L.setAttribute('stroke-dashoffset', show1 ? 0 : L.getAttribute('stroke-dasharray'));
+      const lk = show1 || phaseA; set(L, lk ? 1 : 0, show1 && fwd ? 1.1 + k * 0.04 : 0); L.setAttribute('stroke-dashoffset', lk ? 0 : L.getAttribute('stroke-dasharray'));
       const ek = `${i}-${j}`, isE = EDGE.has(ek), qm = mid(Q[i], Q[j]);
-      if (show1 || step === 0) { put(numA[k], m[0], m[1], show1 ? 1 : 0, 0.82, show1 && fwd ? 1.5 + k * 0.04 : 0); put(numB[k], m[0], m[1], 0, 0.82, 0); }
+      if (show1 || step === 0 || (show2 && phaseA)) { put(numA[k], m[0], m[1], phaseA ? 1 : 0, 0.82, phaseA ? k * 0.035 : 0); put(numB[k], m[0], m[1], 0, 0.82, 0); }
       else if (show2) { put(numA[k], ...cell(i, j), 1, 1, fwd ? 0.15 + k * 0.035 : 0); put(numB[k], ...cell(j, i), 1, 1, fwd ? 0.25 + k * 0.035 : 0); }
       else { // fold readings into the graph: strong links collapse onto their edge, the rest fade away
         put(numA[k], ...(isE ? qm : cell(i, j)), 0, isE ? 0.5 : 0.6, fwd ? 0.05 * (k % 6) : 0); put(numB[k], ...(isE ? qm : cell(j, i)), 0, isE ? 0.5 : 0.6, fwd ? 0.05 * (k % 6) : 0);
