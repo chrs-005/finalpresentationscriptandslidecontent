@@ -276,20 +276,19 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 ## 17 · What we tried (1:00)
 
 **On screen**
-- Every major family, on the same data
-- A 3D skyline on a curved stage: each tower is one algorithm, height = witness quality, grouped by family. MLE + offsets is the tallest (glowing).
-- Values (our re-implementations on the ALH data; witness quality, k = 5, 1 m). Families are ordered by their best score so the skyline rises toward the winner:
-  - **Baseline:** Loudest signal 81%
-  - **Spectral:** Classical MDS 51%, Classical MDS + offsets 48%, Laplacian eigenmap 62%, Diffusion map 64%, Double-centred spectral 61%
-  - **Stress & graph:** Weighted MDS 88%, Weighted MDS + offsets 87%, Non-metric MDS 87%, Isomap 78%, Spring layout 84%, t-SNE 84%
-  - **Metric embedding:** Bourgain 50%, Min-distortion SDP 86%
-  - **Convex SDP:** SDP (L1) 75%, SDP + offsets 87%
-  - **MLE:** MLE + offsets 93%
+- Best of each family, on the same data
+- Ranked list, one row per family (family · best algorithm · witness quality):
+  - **MLE · MLE + offsets · 93%** (highlighted)
+  - Stress & graph · Weighted MDS · 88%
+  - Convex SDP · SDP + offsets · 87%
+  - Metric embedding · Min-distortion SDP · 86%
+  - Baseline · Loudest signal · 81%
+  - Spectral · Diffusion map · 64%
 
 **Script**
-> "We tested every major family of algorithms on the same data. Each tower is one algorithm; the height is witness quality. Spectral methods struggle, stress-based methods and SDP with offsets reach the high 80s, and the maximum-likelihood fit with phone offsets is the tallest at 93%. Let's zoom into it."
+> "We re-implemented every major family of localization algorithm and scored them on the same class data. Here is the best of each. Spectral methods do poorly, the loudest-signal baseline already gets 81%, and maximum likelihood with per-phone offsets wins at 93%."
 
-**Visual:** the camera flies up to the top of the MLE + offsets tower while every other tower fades; that zoom becomes the results slide.
+**Visual:** ranked list on the left; behind it the 3D skyline with only the winning MLE tower lit (others dimmed, no labels). The next slide zooms into that tower.
 
 ---
 
@@ -299,7 +298,6 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 - **93%** · Witness quality
 - of the 5 classmates we ask about you are among your nearest
 - **A pick counts** if it sits at most **1 m farther from you** than your 5th-closest classmate (≈ two seats)
-- Loudest signal 81% · Weighted MDS + offsets 87% · **MLE + offsets 93%**
 - Strict, no tolerance: your 5 nearest found in our top 7: MLE **76%** vs 65% and 62%.
 
 **Script**
