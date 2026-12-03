@@ -229,7 +229,7 @@ Open questions are marked **⚠ TODO**.
 - → Phones advertise their seat code (`ATT_B3`)
 - → Each phone records everyone it hears for 10 s
 - → True seats used **only to grade**, never as input
-- **39** phones (seats) · **35** phones that listened · **1,165** directed readings · **0** anchors or room layout
+- **35** phones that listened · **1,165** directed readings · **0** anchors or room layout
 
 **Script**
 > "In Prof. Bazzi's class, every student's phone advertised its seat code using LightBlue or nRF Connect and recorded everyone it heard with BLE Sniffer. That gave us 1,165 readings of who heard whom and how loudly. The true seats were used only to check our answers, never as input."
