@@ -141,12 +141,12 @@ export const SLIDES = [
       `,
   },
   {
-    id: 'classtest', layout: 'right', time: '1:00', set: 'hall', fog: 0.015, drift: 0.2, p: { dim: 0.15, rings: 0, arcs: 0 },
-    cam: a => ({ pos: V(-5.5, 8.5, 9.5), tgt: V(2.5, 0.2, -3.5), fov: 46 }),
+    id: 'classtest', layout: 'left', time: '1:00', set: 'hall', fog: 0.015, drift: 0.2, p: { dim: 0.15, rings: 0, arcs: 0 },
+    cam: a => ({ pos: V(5.5, 8.5, 9.5), tgt: V(-2.5, 0.2, -3.5), fov: 46 }),
     html: `
       <h2 data-e>We tested it in a real class</h2>
       <ul class="pts">${pt('a', 'ALH lecture hall, Prof. Bazzi’s class')}${pt('a', 'Phones advertise their seat code (<code>ATT_B3</code>)')}${pt('a', 'Each phone records everyone it hears for 10 s')}${pt('a', 'True seats used <b>only to grade</b>, never as input')}</ul>
-      <div class="stats"><div><b data-e>39</b><span data-e>phones (seats)</span></div><div><b data-e>35</b><span data-e>phones that listened</span></div><div><b data-e>1,165</b><span data-e>directed readings</span></div><div><b data-e>0</b><span data-e>anchors or room layout</span></div></div>`,
+      <div class="stats"><div><b data-e>35</b><span data-e>phones that listened</span></div><div><b data-e>1,165</b><span data-e>directed readings</span></div><div><b data-e>0</b><span data-e>anchors or room layout</span></div></div>`,
   },
   {
     id: 'offsets', layout: 'right', time: '1:15', set: 'cube', fog: 0.03, p: { mode: 'pulse' },
