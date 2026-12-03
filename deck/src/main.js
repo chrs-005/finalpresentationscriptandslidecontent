@@ -54,10 +54,12 @@ function goTo(i, instant) {
   tr.dur = instant ? 1e-4 : tr.dip ? 1.8 : 2.3;
   tr.swapped = !tr.dip;
   if (!tr.dip) { showSet(to.set, to.p); }
-  const sl = SLIDES[i]; bloomT.s = sl.bloom ?? (to.set === 'hall' ? 0.65 : 0.38); bloomT.th = sl.bloomTh ?? (to.set === 'hall' ? 0.28 : 0.42);
+  settle0 = performance.now() / 1000; const sl = SLIDES[i]; bloomT.s = GLOW * (sl.bloom ?? (to.set === 'hall' ? 0.65 : 0.38)); bloomT.th = sl.bloomTh ?? (to.set === 'hall' ? 0.28 : 0.42);
   if (instant) { cur.pos.copy(to.pos); cur.tgt.copy(to.tgt); cur.fov = to.fov; scene.fog.density = to.fog; bloom.strength = bloomT.s; bloom.threshold = bloomT.th; }
 }
 const bloomT = { s: 0.65, th: 0.28 };
+const GLOW = 0.55; // global bloom damping (less glow on content slides)
+let animT = 0, settle0 = 0; // animation clock: runs during transitions, then eases to a stop
 const snap = document.getElementById('snap'), snapCtx = snap.getContext('2d');
 function camUpdate(now) {
   const t = Math.min(1, (now - tr.t0) / tr.dur), fr = tr.from, to = tr.to; if (!to) return;
@@ -80,7 +82,7 @@ function camUpdate(now) {
 function takeSnap() {
   const c = renderer.domElement; snap.width = c.width; snap.height = c.height; snapCtx.drawImage(c, 0, 0);
   snap.style.opacity = 1; snap.style.transform = 'scale(1)'; snap.style.filter = 'blur(0px)';
-  showSet(tr.to.set, tr.to.p); scene.fog.density = tr.to.fog; tr.swapped = true; tr.t0 = performance.now() / 1000;
+  showSet(tr.to.set, tr.to.p); scene.fog.density = tr.to.fog; tr.swapped = true; tr.t0 = performance.now() / 1000; settle0 = tr.t0;
 }
 
 const ui = initUI({ slides: SLIDES, onGo: i => goTo(i) });
@@ -96,11 +98,13 @@ if (start === 0) { // opening swoop
 const clock = new THREE.Clock();
 function frame() {
   const dt = Math.min(0.05, clock.getDelta()), now = performance.now() / 1000;
-  U.uTime.value = now;
+  const since = now - settle0, rate = Math.max(0, Math.min(1, 1 - (since - 2.6) / 1.4));
+  animT += dt * rate * rate * (3 - 2 * rate);
+  U.uTime.value = animT;
   camUpdate(now);
-  activeSet?.update(now, dt, camera);
+  activeSet?.update(animT, dt, camera);
   const d = K[tr.i].drift;
-  camera.position.copy(cur.pos).add(new THREE.Vector3(Math.sin(now * 0.21) * 0.18, Math.sin(now * 0.17) * 0.1, Math.cos(now * 0.19) * 0.18).multiplyScalar(d));
+  camera.position.copy(cur.pos).add(new THREE.Vector3(Math.sin(animT * 0.21) * 0.18, Math.sin(animT * 0.17) * 0.1, Math.cos(animT * 0.19) * 0.18).multiplyScalar(d));
   camera.fov = cur.fov; camera.updateProjectionMatrix(); camera.lookAt(cur.tgt);
   bloom.strength += (bloomT.s - bloom.strength) * 0.05; bloom.threshold += (bloomT.th - bloom.threshold) * 0.05;
   composer.render();

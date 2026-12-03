@@ -6,6 +6,14 @@ const card = (h, p) => `<div class="card"><h3 data-e>${h}</h3><p data-e>${p}</p>
 const pt = (ok, html) => `<li class="${ok}"><i>${ok === 'y' ? '✓' : ok === 'n' ? '✗' : '→'}</i><span data-e>${html}</span></li>`;
 const bar = (label, v, hl) => `<div class="bar${hl ? ' hl' : ''}"><span data-e>${label}</span><div><i style="width:${v}%"></i></div><b data-e>${v}%</b></div>`;
 
+const PV = { 2: { R1: -47, R2: -46, R3: -50 }, 3: { L1: -44, R1: -43, R2: -41, R3: -41 }, 4: { L3: -52, L2: -44, L1: -44, R1: -28, R2: 'YOU', R3: -41 }, 5: { L1: -44, R1: -44, R2: -49, R3: -46 }, 6: { R1: -47, R2: -51, R3: -49 } };
+const pgrid = () => { const NB = ['3R2', '4R1', '4R3', '5R2'], cols = ['L3', 'L2', 'L1', 'A', 'R1', 'R2', 'R3']; let h = '';
+  for (let r = 2; r <= 6; r++) for (const c of cols) { if (c === 'A') { h += `<div class="pa">${r === 4 ? 'aisle' : ''}</div>`; continue; }
+    const v = PV[r][c], id = r + c, nb = NB.includes(id) ? ' nb' : '';
+    if (v === undefined) h += `<div class="pc nm">${id}</div>`;
+    else if (v === 'YOU') h += `<div class="pc you${nb}">YOU<small>broadcaster</small></div>`;
+    else { const k = Math.max(0, Math.min(1, (v + 55) / 27)); h += `<div class="pc${nb}" style="background:rgba(47,243,224,${(0.06 + k * 0.6).toFixed(2)});box-shadow:0 0 ${Math.round(k * 30)}px rgba(47,243,224,${(k * 0.5).toFixed(2)})"><b>${v}</b>${id}</div>`; } }
+  return h; };
 export const SLIDES = [
   {
     id: 'cover', layout: 'left', time: '0:20', set: 'hall', fog: 0.018, p: { dim: 0, rings: 1.6, arcs: 1.6 },
@@ -29,8 +37,8 @@ export const SLIDES = [
       <p class="note adv" data-e>Advised by Prof. Louay Bazzi</p>`,
   },
   {
-    id: 'rollcall', layout: 'left', time: '0:40', set: 'hall', fog: 0.02, drift: 0.3, p: { focus: 'roll', dim: 0.6, spot: 1, rings: 0, arcs: 0 },
-    cam: a => ({ pos: V(2.6, 3.4, -5.4), tgt: V(-1.6, 0.7, 2.6), fov: 50 }),
+    id: 'rollcall', layout: 'left', time: '0:40', set: 'hall', fog: 0.02, drift: 0.3, p: { focus: 'roll', dim: 0.82, spot: 1, rings: 0, arcs: 0 },
+    cam: a => ({ pos: at(a.rollHead, 1.0, 1.1, -3.6), tgt: at(a.rollHead, 1.5, -0.3, 0), fov: 50 }),
     html: `
       <h2 data-e>How do you take attendance in a 200-seat hall?</h2>
       <p class="lead" data-e>Roll call works in school. Not here.</p>
@@ -69,11 +77,17 @@ export const SLIDES = [
       <ul class="pts">${pt('y', '<b>Parallel:</b> the whole class at once')}${pt('y', '<b>Non-transferable:</b> proves the person, not a phone or login')}${pt('y', '<b>Non-invasive:</b> no biometrics')}${pt('y', '<b>Non-disruptive:</b> no standing, speaking or gestures')}${pt('y', '<b>Any seating:</b> no seat map')}</ul>`,
   },
   {
-    id: 'variations', layout: 'left', time: '1:15', set: 'stack', fog: 0.03,
-    cam: a => ({ pos: V(-4.8, 3.3, 6.4), tgt: V(-1.6, 2.0, 0), fov: 42 }),
+    id: 'variations', layout: 'wide', time: '1:15', set: 'graph', fog: 0.025,
+    cam: a => ({ pos: V(0.2, 2.6, 17.5), tgt: V(0.2, -3.6, 0), fov: 42 }),
     html: `
-      <h2 data-e>Each one broke a rule</h2>
-      <ul class="pts">${pt('n', '<b>Raise a hand</b>, a partner reads your number <small>disruptive</small>')}${pt('n', '<b>Live gestures or visual codes</b> <small>disruptive · can be relayed</small>')}${pt('n', '<b>Name who sits near you</b> <small>strangers don’t know names</small>')}${pt('n', '<b>Mutual verification</b>, A confirms B and B confirms A <small>friends cover for each other</small>')}</ul>`,
+      <h2 data-e>Each idea we tried broke a rule</h2>
+      <table class="vt"><tr><th data-e>Idea</th><th data-e>Parallel</th><th data-e>Non-transferable</th><th data-e>Non-invasive</th><th data-e>Non-disruptive</th><th data-e>Any seating</th><th data-e>Why it fails</th></tr>
+      ${[['Raise a hand, a partner reads your number', 'yyyny', 'Interrupts the lecture'],
+         ['Live gestures or visual codes', 'ynyny', 'Disruptive, and a code can be relayed to a friend'],
+         ['Name who sits near you', 'yyyyn', 'In a big class you don’t know your neighbours’ names'],
+         ['Mutual check: A confirms B, B confirms A', 'ynyyy', 'Two friends cover for each other']]
+        .map(([t, r, w]) => `<tr><td data-e>${t}</td>${[...r].map(c => c === 'y' ? '<td class="y">✓</td>' : '<td class="n">✗</td>').join('')}<td class="why" data-e>${w}</td></tr>`).join('')}
+      <tr class="hl"><td data-e>Photo quiz + Bluetooth (ours)</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="why" data-e>Classmates vouch for you; Bluetooth picks who gets asked</td></tr></table>`,
   },
   {
     id: 'quiz', layout: 'left', time: '1:15', set: 'hall', fog: 0.14, drift: 0.01, bloom: 0.3, bloomTh: 0.55, p: { focus: 'quiz', dim: 0.92, rings: 0, arcs: 0 },
@@ -95,7 +109,7 @@ export const SLIDES = [
       <ul class="pts">${pt('n', 'The quiz may ask about someone <b>across the hall</b>')}${pt('n', 'Your answer is then a <b>guess</b>, not evidence')}</ul>`,
   },
   {
-    id: 'near', layout: 'left', time: '0:50', set: 'hall', bloom: 0.32, bloomTh: 0.6, fog: 0.02, drift: 0.3, p: { focus: 'near', dim: 0.85, spot: 1, rings: 1, arcs: 0 },
+    id: 'near', layout: 'left', time: '0:50', set: 'hall', bloom: 0.32, bloomTh: 0.6, fog: 0.02, drift: 0.3, p: { focus: 'near', dim: 0.85, spot: 1, rings: 0.35, arcs: 0 },
     cam: a => ({ pos: at(a.near, 2.0, 6.8, 7.2), tgt: at(a.near, -2.2, 0.0, -0.6), fov: 46 }),
     html: `
       <div class="fix"><span data-e>The fix</span><i>→</i><b data-e>Bluetooth</b></div>
@@ -103,13 +117,15 @@ export const SLIDES = [
       <p class="note" data-e>Phones hear nearby phones. Bluetooth only picks <b>who gets asked</b>: it can’t prove presence, and a missing signal can’t prove absence.</p>`,
   },
   {
-    id: 'pilot', layout: 'left', time: '1:15', set: 'hall', fog: 0.02, drift: 0.3, p: { focus: 'rogue', dim: 0.9, spot: 1, rogue: 1, rings: 1.2, arcs: 0 },
-    cam: a => ({ pos: at(a.rogueDesk, 1.7, 1.4, 2.4), tgt: at(a.rogueDesk, -0.85, -0.2, -0.1), fov: 38 }),
+    id: 'pilot', layout: 'left', time: '1:15', set: 'hall', fog: 0.02, drift: 0.05, bloom: 0.2, bloomTh: 0.7, p: { focus: 'none', dim: 0.97, spot: 0, rings: 0, arcs: 0 },
+    cam: a => ({ pos: at(a.pilotYou, -3.5, 8.8, 1.0), tgt: at(a.pilotYou, -3.5, 0, -0.35), fov: 46 }),
     html: `
       <h2 data-e>But one signal is a bad ruler</h2>
-      <p class="lead" data-e>Pilot: one phone, 19 seats</p>
-      <ul class="pts">${pt('y', 'The side neighbour was by far the loudest')}${pt('n', 'The seat directly behind ranked <b>15th of 19</b>')}${pt('n', 'Seats across the aisle sounded as close as seats 1 m away')}</ul>
-      <div class="callout"><p data-e>One link can’t tell you who is close. <b>All links together might.</b></p></div>`,
+      <p class="lead" data-e>Pilot: one phone broadcasts from 4R2, a laptop listens at 19 seats.</p>
+      <p class="note" data-e>Brighter = stronger · dashed = the 4 real neighbours</p>
+      <ul class="pts">${pt('y', 'The side neighbour was by far the loudest: <b>−28 dBm</b>')}${pt('n', 'The seat directly behind ranked <b>15th of 19</b>')}${pt('n', 'Seats across the aisle sounded as close as seats 1 m away')}</ul>
+      <div class="callout"><p data-e>One link can’t tell you who is close. <b>All links together might.</b></p></div>
+      <div class="pgrid"><div class="pfront">FRONT</div>${pgrid()}</div>`,
   },
   {
     id: 'matrix', layout: 'left', time: '1:00', set: 'seatmap', fog: 0.03,
@@ -135,7 +151,7 @@ export const SLIDES = [
     cam: a => ({ pos: V(1.2, 2.3, 7.4), tgt: V(2.3, 1.3, 0), fov: 40 }),
     html: `
       <h2 data-e>Same distance, different phone, different signal</h2>
-      <div class="stats"><div><b data-e>±5 dB</b><span data-e>spread in each phone’s average signal</span></div><div><b data-e>59%</b><span data-e>of all variation comes from the phones themselves</span></div></div>
+      <div class="stats"><div><b data-e>±5 dB</b><span data-e>how much phones differ in average loudness (not noise over time)</span></div><div><b data-e>≈ 2×</b><span data-e>distance error from a 5 dB offset alone</span></div><div><b data-e>59%</b><span data-e>of all variation comes from the phones themselves</span></div></div>
       <ul class="pts">${pt('n', 'A loud phone looks <b>close to everyone</b>; a deaf one looks far from everyone')}${pt('a', 'Each phone has a fixed <b>transmit</b> and <b>receive offset</b>, so the model must include them')}</ul>`,
   },
   {
@@ -149,14 +165,14 @@ export const SLIDES = [
   },
   {
     id: 'algorithms', layout: 'wide', time: '1:00', set: 'skyline', fog: 0.02, bloom: 0.45, bloomTh: 0.4,
-    cam: a => ({ pos: V(0.0, 3.5, 15.2), tgt: V(0.0, 1.45, 0), fov: 42 }),
+    cam: a => ({ pos: V(0.2, 3.0, 8.4), tgt: V(1.1, 1.4, -1.4), fov: 52 }),
     html: `
       <h2 data-e>Every major family, on the same data</h2>
       <p class="note" data-e>Each tower is one algorithm. Height = witness quality (share of the 5 classmates we ask who are among your nearest).</p>`,
   },
   {
     id: 'results', layout: 'left', time: '1:45', set: 'skyline', fog: 0.02, bloom: 0.45, bloomTh: 0.4, p: { focus: 'win' },
-    cam: a => ({ pos: at(a.winTop, -1.2, 1.2, 4.6), tgt: at(a.winTop, -1.7, -0.9, 0), fov: 40 }),
+    cam: a => ({ pos: at(a.winTop, -4.6, 0.2, 7.0), tgt: at(a.winTop, -3.3, -1.2, 0), fov: 42 }),
     html: `
       <div class="big" data-e>93%</div>
       <div class="tag" data-e>Witness quality</div>
@@ -164,14 +180,6 @@ export const SLIDES = [
       <div class="rule"><b data-e>A pick counts</b><span data-e>if it sits at most <em>1 m farther from you</em> than your 5th-closest classmate (≈ two seats)</span></div>
       <div class="bars">${bar('Loudest signal', 81)}${bar('Weighted MDS + offsets', 87)}${bar('MLE + offsets', 93, 1)}</div>
       <p class="note" data-e>Strict, no tolerance: your 5 nearest found in our top 7: MLE <b>76%</b> vs 65% and 62%.</p>`,
-  },
-  {
-    id: 'quizdesign', layout: 'left', time: '1:15', set: 'graph', fog: 0.025,
-    cam: a => ({ pos: V(1.2, 1.6, 12.8), tgt: V(0.2, 0.4, 0), fov: 40 }),
-    html: `
-      <h2 data-e>Making the quiz hard to cheat</h2>
-      <div class="cards one">${card('Decoys, announced', 'Some photos are of students known to be absent. Everyone knows decoys exist, so saying “yes” to everyone gets you caught.')}${card('Clique detection', 'Learn who always sits together and vouches for each other, and ask independent classmates instead of friends.')}${card('Adaptive questions', 'Each round targets the students we are least sure about, and picks reviewers with a different view (Bayesian allocation).')}</div>
-      <p class="note" data-e><b>Status:</b> brainstormed this semester. Algorithm design and testing come next semester.</p>`,
   },
   {
     id: 'literature', layout: 'wide', time: '1:15', set: 'tiles', fog: 0.03,
@@ -193,11 +201,19 @@ export const SLIDES = [
       <ul class="pts">${pt('n', 'Simulation at our noise level: no algorithm does much better. We are near the ceiling.')}${pt('a', '<b>Offsets don’t change over time</b>: longer recordings average the noise away')}${pt('a', '<b>30 s calibration</b> per phone removes the offsets directly')}${pt('a', 'Same data has <b>massive redundancy</b>: 1,165 readings for ~160 unknowns')}</ul>`,
   },
   {
-    id: 'spring', layout: 'left', time: '1:00', set: 'timeline', fog: 0.035,
-    cam: a => ({ pos: V(-3.6, 4.0, 7.6), tgt: V(-1.6, 0.6, -1), fov: 42 }),
+    id: 'quizdesign', layout: 'left', time: '1:15', set: 'graph', fog: 0.025,
+    cam: a => ({ pos: V(1.2, 1.6, 12.8), tgt: V(0.2, 0.4, 0), fov: 40 }),
+    html: `
+      <h2 data-e>Making the quiz hard to cheat</h2>
+      <div class="cards one">${card('Decoys, announced', 'Some photos are of students known to be absent. Everyone knows decoys exist, so saying “yes” to everyone gets you caught.')}${card('Clique detection', 'Learn who always sits together and vouches for each other, and ask independent classmates instead of friends.')}${card('Adaptive questions', 'Each round targets the students we are least sure about, and picks reviewers with a different view (Bayesian allocation).')}</div>
+      <p class="note" data-e><b>Status:</b> brainstormed this semester. Algorithm design and testing come next semester.</p>`,
+  },
+  {
+    id: 'spring', layout: 'wide', time: '1:00', set: 'timeline', fog: 0.035,
+    cam: a => ({ pos: V(0, 4.2, 8.6), tgt: V(0, -1.4, -1.2), fov: 44 }),
     html: `
       <h2 data-e>From reconstruction to attendance</h2>
-      <div class="gantt">${[['Second class test: longer recordings + calibration', 0, 28], ['Build the app: Bluetooth + photo quiz', 12, 40], ['Recognition &amp; collusion trials', 45, 30], ['Adaptive Bayesian questions', 55, 35], ['Final report', 82, 18]].map(([t, l, w]) => `<div class="g-row"><span data-e>${t}</span><div class="g-track"><i style="left:${l}%;width:${w}%"></i></div></div>`).join('')}
+      <div class="gantt gbig">${[['Second class test: longer recordings + calibration', 0, 28], ['Build the app: Bluetooth + photo quiz', 12, 40], ['Recognition &amp; collusion trials', 45, 30], ['Adaptive Bayesian questions', 55, 35], ['Final report', 82, 18]].map(([t, l, w]) => `<div class="g-row"><span data-e>${t}</span><div class="g-track"><i style="left:${l}%;width:${w}%"></i></div></div>`).join('')}
       <div class="g-row g-axis"><span></span><div class="g-track">${['Feb', 'Mar', 'Apr', 'May'].map(m => `<em data-e>${m}</em>`).join('')}</div></div></div>`,
   },
   {
