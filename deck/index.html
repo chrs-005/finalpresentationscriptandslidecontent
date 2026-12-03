@@ -174,7 +174,6 @@ table.vt th{text-align:center;color:var(--dim);font-weight:500}table.vt th:first
 .s-matrix[data-step="1"] .steps li:nth-child(1),.s-matrix[data-step="2"] .steps li:nth-child(2),.s-matrix[data-step="3"] .steps li:nth-child(3),.s-matrix[data-step="4"] .steps li:nth-child(4){opacity:1;border-color:rgba(47,243,224,.5)}
 .lv g{transition:opacity .6s ease;transition-delay:var(--dl,0s)}
 .mmaj{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:-8px;text-align:center;font-size:clamp(13px,1.05vw,16px);line-height:1.35;color:#c9d0ff}.mmaj span{white-space:nowrap}.mmaj em{font-style:normal;color:var(--dim);margin-top:6px;font-size:.85em;letter-spacing:.08em;text-transform:uppercase}
-.s-classtest .panel{text-align:right}.s-classtest .pts li{flex-direction:row-reverse}.s-classtest .stats{justify-content:flex-end}
 </style>
 </head>
 <body>
@@ -4297,10 +4296,10 @@ void main() {
       <li><b>2</b><span data-e>\u2192 a full <em>matrix of RSSI readings</em>: who hears whom, and how loud</span></li>
       <li><b>3</b><span data-e><em>Reconstruct the class layout</em> from it, accurately enough</span></li>
       <li><b>4</b><span data-e>\u2192 <em>proximity sets</em>: ask the right classmates about you</span></li></ol>
-      `},{id:"classtest",layout:"right",time:"1:00",set:"hall",fog:.015,drift:.2,p:{dim:.15,rings:0,arcs:0},cam:s=>({pos:Nt(-5.5,8.5,9.5),tgt:Nt(2.5,.2,-3.5),fov:46}),html:`
+      `},{id:"classtest",layout:"left",time:"1:00",set:"hall",fog:.015,drift:.2,p:{dim:.15,rings:0,arcs:0},cam:s=>({pos:Nt(5.5,8.5,9.5),tgt:Nt(-2.5,.2,-3.5),fov:46}),html:`
       <h2 data-e>We tested it in a real class</h2>
       <ul class="pts">${wt("a","ALH lecture hall, Prof. Bazzi\u2019s class")}${wt("a","Phones advertise their seat code (<code>ATT_B3</code>)")}${wt("a","Each phone records everyone it hears for 10 s")}${wt("a","True seats used <b>only to grade</b>, never as input")}</ul>
-      <div class="stats"><div><b data-e>39</b><span data-e>phones (seats)</span></div><div><b data-e>35</b><span data-e>phones that listened</span></div><div><b data-e>1,165</b><span data-e>directed readings</span></div><div><b data-e>0</b><span data-e>anchors or room layout</span></div></div>`},{id:"offsets",layout:"right",time:"1:15",set:"cube",fog:.03,p:{mode:"pulse"},cam:s=>({pos:Nt(1.2,2.3,7.4),tgt:Nt(2.3,1.3,0),fov:40}),html:`
+      <div class="stats"><div><b data-e>35</b><span data-e>phones that listened</span></div><div><b data-e>1,165</b><span data-e>directed readings</span></div><div><b data-e>0</b><span data-e>anchors or room layout</span></div></div>`},{id:"offsets",layout:"right",time:"1:15",set:"cube",fog:.03,p:{mode:"pulse"},cam:s=>({pos:Nt(1.2,2.3,7.4),tgt:Nt(2.3,1.3,0),fov:40}),html:`
       <h2 data-e>Same distance, different phone, different signal</h2>
       <div class="stats"><div><b data-e>\xB15 dB</b><span data-e>how much phones differ in average loudness (not noise over time)</span></div><div><b data-e>\u2248 2\xD7</b><span data-e>distance error from a 5 dB offset alone</span></div><div><b data-e>59%</b><span data-e>of all variation comes from the phones themselves</span></div></div>
       <ul class="pts">${wt("n","A loud phone looks <b>close to everyone</b>; a deaf one looks far from everyone")}${wt("a","Each phone has a fixed <b>transmit</b> and <b>receive offset</b>, so the model must include them")}</ul>`},{id:"model",layout:"left",time:"1:30",set:"cube",fog:.03,cam:s=>({pos:Nt(-3.9,2.5,6.4),tgt:Nt(-1.7,1.25,0),fov:42}),html:`
