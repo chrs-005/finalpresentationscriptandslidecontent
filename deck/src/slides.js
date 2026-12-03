@@ -166,11 +166,12 @@ export const SLIDES = [
       <p class="note" data-e>Goal: find every x<sub>i</sub> in a unit square, relative positions only.</p>`,
   },
   {
-    id: 'algorithms', layout: 'wide', time: '1:00', set: 'skyline', fog: 0.02, bloom: 0.45, bloomTh: 0.4,
-    cam: a => ({ pos: V(0.2, 3.0, 8.4), tgt: V(1.1, 1.4, -1.4), fov: 52 }),
+    id: 'algorithms', layout: 'left', time: '1:00', set: 'skyline', fog: 0.02, bloom: 0.4, bloomTh: 0.45, p: { focus: 'win' },
+    cam: a => ({ pos: at(a.winTop, -6.8, 0.8, 10.5), tgt: at(a.winTop, -4.9, -1.6, 0), fov: 44 }),
     html: `
-      <h2 data-e>Every major family, on the same data</h2>
-      `,
+      <h2 data-e>Best of each family, on the same data</h2>
+      <div class="rank">${[['MLE', 'MLE + offsets', 93], ['Stress &amp; graph', 'Weighted MDS', 88], ['Convex SDP', 'SDP + offsets', 87], ['Metric embedding', 'Min-distortion SDP', 86], ['Baseline', 'Loudest signal', 81], ['Spectral', 'Diffusion map', 64]]
+        .map(([f, n, v], i) => `<div class="${i ? '' : 'w'}"><span data-e>${f}</span><em data-e>${n}</em><b data-e>${v}%</b></div>`).join('')}</div>`,
   },
   {
     id: 'results', layout: 'left', time: '1:45', set: 'skyline', fog: 0.02, bloom: 0.45, bloomTh: 0.4, p: { focus: 'win' },
@@ -180,7 +181,6 @@ export const SLIDES = [
       <div class="tag" data-e>Witness quality</div>
       <h2 class="sub" data-e>of the 5 classmates we ask about you are among your nearest</h2>
       <div class="rule"><b data-e>A pick counts</b><span data-e>if it sits at most <em>1 m farther from you</em> than your 5th-closest classmate (≈ two seats)</span></div>
-      <div class="bars">${bar('Loudest signal', 81)}${bar('Weighted MDS + offsets', 87)}${bar('MLE + offsets', 93, 1)}</div>
       <p class="note" data-e>Strict, no tolerance: your 5 nearest found in our top 7: MLE <b>76%</b> vs 65% and 62%.</p>`,
   },
   {

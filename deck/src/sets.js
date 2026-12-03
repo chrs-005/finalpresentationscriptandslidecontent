@@ -363,7 +363,7 @@ export function hallSet(ctx) {
   }
   window.__linkPts = { phones: lkStu.map(x => x.phone.clone()), heads: lkStu.map(x => x.head.clone()), seats: lkStu.map(x => x.seat.p.clone()), mids: lkMids };
   let lkT = 0, lkF = 0, lkClock = 0;
-  let lk0 = 0; addEventListener('deckstep', e => { const on = e.detail.id === 'matrix' && e.detail.step === 1 ? 1 : 0; if (on && !lkT && lkF < 0.02) lk0 = performance.now(); lkT = on; });
+  let lk0 = 0, lkOff = 0; addEventListener('deckstep', e => { const d = e.detail, on = d.id === 'matrix' && d.step === 1 ? 1 : 0; lkOff = 0; if (on && !lkT && lkF < 0.02) lk0 = performance.now(); if (!on && lkT && d.id === 'matrix' && d.step === 2) { lkOff = performance.now() + 1500; return; } lkT = on; });
   const st = { dim: 0, rings: 1, arcs: 1, rogue: 0, pair: 0, spot: 0, qr: 0 };
   const target = { ...st };
   let focusMode = 'none', rollIdx = -1;
@@ -412,7 +412,7 @@ export function hallSet(ctx) {
       if (pilotG.visible) { pilotA += (pilotOn - pilotA) * 0.04; pilotTowers.forEach((tw, i) => { const d = Math.min(1, Math.max(0, pilotA * 1.6 - i * 0.03)); const e = d * d * (3 - 2 * d); tw.visible = e > 0.01; tw.scale.setScalar(Math.max(0.001, e)); }); } else pilotA = 0;
       if (scanG.visible) { scanA += (1 - scanA) * 0.03; if (scanT0 < 0) scanT0 = t; const su = Math.min(1, Math.max(0, (t - scanT0 - 0.6) / 1.8)), se = su * su * (3 - 2 * su); scanG.userData.line.position.y = 0.11 - 0.22 * se; scanG.userData.mats.forEach(m => m.opacity = m.userData.o * Math.min(1, scanA * 1.6) * (m === scanG.userData.line.material ? Math.sin(Math.PI * su) : 1)); } else { scanA = 0; scanT0 = -1; }
       if (nearG.visible) { { const rt = performance.now() / 1000; bt.rotation.y = Math.sin(rt * 0.6) * 0.22; bt.rotation.z = Math.sin(rt * 0.45) * 0.04; bt.position.y = nC.seat.p.y + 2.6 + Math.sin(rt * 0.9) * 0.07; btLight.position.copy(bt.position); } nearLinks.forEach(m => m.material.uniforms.uTime.value = 0); }
-      if (lkG.visible) { lkF += (lkT - lkF) * Math.min(1, dt * 6); lkClock = (performance.now() - lk0) / 1000; lkMats.forEach((m, k) => m.opacity = Math.max(0, Math.min(1, (lkClock - 2.2 - k * 0.07) / 0.4)) * 0.6 * lkF); }
+      if (lkG.visible) { lkF += (lkT - lkF) * Math.min(1, dt * 6); lkClock = (performance.now() - lk0) / 1000; if (lkOff && performance.now() > lkOff) { lkT = 0; lkOff = 0; } lkMats.forEach((m, k) => m.opacity = Math.max(0, Math.min(1, (lkClock - 2.2 - k * 0.07) / 0.4)) * 0.6 * lkF); }
       arcU.uA.value = st.arcs * (1 - st.dim * 0.92);
       holders.forEach((h, i) => { const f = h.rogue ? 0 : (h.f || 0); const lit = h.rogue ? (0.15 + st.rogue) : (1 - st.dim * (1 - f) * 0.97); const c = h.rogue ? RED : CYAN; pScr.instanceColor.setXYZ(i, c.r * 1.6 * lit + 0.2 * lit, c.g * 1.6 * lit + 0.2 * lit, c.b * 1.6 * lit + 0.2 * lit); });
       pScr.instanceColor.needsUpdate = true;
@@ -825,8 +825,8 @@ export function skylineSet(ctx) {
   const wl = new THREE.PointLight(0x2ff3e0, 5, 5); wl.position.set(win.x, win.h + 0.6, win.z + 0.8); g.add(wl);
   let focT = 0, focA = 0;
   return { group: g, anchors: { winTop: V(win.x, win.h, win.z) }, enter(p = {}) { focT = p.focus === 'win' ? 1 : 0; },
-    update(t) { focA += (focT - focA) * 0.05; const k = 1 - focA * 0.92;
-      towers.forEach(tw => { if (tw.isWin) return; tw.mesh.material.opacity = tw.op * k; tw.lab.material.opacity = k; tw.edge.material.opacity = k; tw.cap.material.opacity = k; tw.refl.material.opacity = 0.05 * k; });
-      famLabs.forEach(l => l.material.opacity = k);
+    update(t, dt = 0.016) { focA += (focT - focA) * Math.min(1, dt * 3); const k = 1 - focA * 0.85, kl = 1 - focA;
+      towers.forEach(tw => { if (tw.isWin) return; tw.mesh.material.opacity = tw.op * k; tw.lab.material.opacity = kl; tw.edge.material.opacity = k; tw.cap.material.opacity = k; tw.refl.material.opacity = 0.05 * k; });
+      famLabs.forEach(l => l.material.opacity = kl);
       ring.scale.setScalar(1 + ((t * 0.6) % 1) * 1.2); ring.material.opacity = 1 - ((t * 0.6) % 1); } };
 }
