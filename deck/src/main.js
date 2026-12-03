@@ -101,7 +101,7 @@ if (start === 0) { // opening swoop
 const clock = new THREE.Clock();
 function frame() {
   const dt = Math.min(0.05, clock.getDelta()), now = performance.now() / 1000;
-  const since = now - settle0, rate = Math.max(0, Math.min(1, 1 - (since - 2.6) / 1.4));
+  const since = now - settle0, rate = SLIDES[tr.i].live ? 1 : Math.max(0, Math.min(1, 1 - (since - 2.6) / 1.4));
   animT += dt * rate * rate * (3 - 2 * rate);
   U.uTime.value = animT;
   camUpdate(now);

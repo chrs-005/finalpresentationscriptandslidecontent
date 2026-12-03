@@ -16,7 +16,7 @@ const pgrid = () => { const NB = ['3R2', '4R1', '4R3', '5R2'], cols = ['L3', 'L2
   return h; };
 export const SLIDES = [
   {
-    id: 'cover', layout: 'left', time: '0:20', set: 'hall', fog: 0.018, p: { dim: 0, rings: 0.5, arcs: 1.6 },
+    id: 'cover', layout: 'left', time: '0:20', set: 'hall', live: true, fog: 0.018, p: { dim: 0, rings: 0.5, arcs: 1.6 },
     cam: a => ({ pos: V(-6.2, 5.4, 6.8), tgt: V(2.2, 1.2, -3.2), fov: 50 }),
     html: `
       <div class="eyebrow brand-ph" aria-hidden="true">EECE 501 · Final Year Project · Fall 2026</div>
@@ -31,9 +31,10 @@ export const SLIDES = [
     id: 'team', layout: 'center', time: '0:30', set: 'hall', fog: 0.03, p: { dim: 1, rings: 0, arcs: 0 },
     cam: a => ({ pos: V(-2.5, 7.5, 9.5), tgt: V(1.0, 0.8, -4.0), fov: 46 }),
     html: `
-      <div class="team nofx">${[['m1', 'Christophe El Chabab', 'p1'], ['m2', 'Tatiana Nohra', 'p2'], ['m3', 'Joey Saade', 'p3']].map(([m, n, ph]) => `
+      <div class="team nofx">${[['m1', 'Christophe El Chabab', 'p1', 1], ['m2', 'Tatiana Nohra', 'p2', 0], ['m3', 'Joey Saade', 'p3', 0]].map(([m, n, ph, dual]) => `
         <div class="member"><div class="portrait" data-portrait="${ph}"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="17"/><path d="M18 92c4-20 18-30 32-30s28 10 32 30z"/></svg></div>
-        <div class="mname" data-morph="${m}">${n}</div></div>`).join('')}</div>
+        <div class="mname" data-morph="${m}">${n}</div>
+        <div class="mmaj"><span data-e>Computer Science &amp; Engineering</span><span data-e>(CSE, E4)</span>${dual ? '<span class="dual" data-e>+ Mathematics (dual degree)</span>' : ''}<em data-e>Concentration</em><span data-e>Artificial Intelligence &amp; Data Science</span></div></div>`).join('')}</div>
       <p class="note adv" data-e>Advised by Prof. Louay Bazzi</p>`,
   },
   {
