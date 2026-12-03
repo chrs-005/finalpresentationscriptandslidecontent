@@ -16,7 +16,7 @@ const pgrid = () => { const NB = ['3R2', '4R1', '4R3', '5R2'], cols = ['L3', 'L2
   return h; };
 export const SLIDES = [
   {
-    id: 'cover', layout: 'left', time: '0:20', set: 'hall', fog: 0.018, p: { dim: 0, rings: 1.6, arcs: 1.6 },
+    id: 'cover', layout: 'left', time: '0:20', set: 'hall', fog: 0.018, p: { dim: 0, rings: 0.5, arcs: 1.6 },
     cam: a => ({ pos: V(-6.2, 5.4, 6.8), tgt: V(2.2, 1.2, -3.2), fov: 50 }),
     html: `
       <div class="eyebrow brand-ph" aria-hidden="true">EECE 501 · Final Year Project · Fall 2026</div>
@@ -109,7 +109,7 @@ export const SLIDES = [
       <ul class="pts">${pt('n', 'The quiz may ask about someone <b>across the hall</b>')}${pt('n', 'Your answer is then a <b>guess</b>, not evidence')}</ul>`,
   },
   {
-    id: 'near', layout: 'left', time: '0:50', set: 'hall', bloom: 0.32, bloomTh: 0.6, fog: 0.02, drift: 0.3, p: { focus: 'near', dim: 0.85, spot: 1, rings: 0.35, arcs: 0 },
+    id: 'near', layout: 'left', time: '0:50', set: 'hall', bloom: 0.32, bloomTh: 0.6, fog: 0.02, drift: 0.3, p: { focus: 'near', dim: 0.85, spot: 1, rings: 0, arcs: 0 },
     cam: a => ({ pos: at(a.near, 2.0, 6.8, 7.2), tgt: at(a.near, -2.2, 0.0, -0.6), fov: 46 }),
     html: `
       <div class="fix"><span data-e>The fix</span><i>→</i><b data-e>Bluetooth</b></div>
@@ -217,7 +217,7 @@ export const SLIDES = [
       <div class="g-row g-axis"><span></span><div class="g-track">${['Feb', 'Mar', 'Apr', 'May'].map(m => `<em data-e>${m}</em>`).join('')}</div></div></div>`,
   },
   {
-    id: 'conclusion', layout: 'left', time: '0:45', set: 'hall', fog: 0.016, drift: 1.2, p: { dim: 0, rings: 1.6, arcs: 1.6 },
+    id: 'conclusion', layout: 'left', time: '0:45', set: 'hall', fog: 0.016, drift: 1.2, p: { dim: 0, rings: 0.5, arcs: 1.6 },
     cam: a => ({ pos: V(-3.5, 9.5, 12.5), tgt: V(-5.6, 1.0, -2.5), fov: 48 }),
     html: `
       <h1 class="title" data-e>Attendance you can’t hand to a friend</h1>

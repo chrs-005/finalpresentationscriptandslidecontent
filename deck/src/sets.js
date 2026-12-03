@@ -381,7 +381,7 @@ export function hallSet(ctx) {
   return {
     group: g,
     anchors: { rollHead: rollStu.head.clone(), pilotYou: pilotG.userData.you.clone(), scanCam: scanCam.clone(), scanTgt: scanTgt.clone(), quizCam: quizCam.clone(), quizTgt: quizTgt.clone(), povCam: povCam.clone(), povTgt: povTgt.clone(), near: (students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0]).seat.p.clone(), rogue: rogueSeat.p.clone(), rogueDesk: holders.at(-1).phone.clone(), pair: pa.clone().add(pb).multiplyScalar(0.5), pairHead: pairA.student.head.clone().add(pairB.student.head).multiplyScalar(0.5) },
-    enter(p = {}) { Object.assign(target, { dim: 0, rings: 1, arcs: 1, rogue: 0, pair: 0, spot: 0, qr: 0, pilot: 0 }, p); setFocus(p.focus || 'none'); },
+    enter(p = {}) { Object.assign(target, { dim: 0, rings: 0, arcs: 1, rogue: 0, pair: 0, spot: 0, qr: 0, pilot: 0 }, p); setFocus(p.focus || 'none'); },
     update(t, dt) {
       const k = 1 - Math.exp(-dt * 2.2);
       for (const key in st) st[key] += (target[key] - st[key]) * k;
@@ -390,7 +390,7 @@ export function hallSet(ctx) {
       spot.intensity = st.spot * 6;
       hemi.intensity = 1.1 * (1 - st.dim * 0.9); key.intensity = 1.3 * (1 - st.dim * 0.85);
       glows.forEach(m => m.color.copy(m.userData.base).multiplyScalar(1 - st.dim * 0.75));
-      ringU.uAll.value = st.rings * (1 - st.dim); ringU.uFoc.value = focusMode === 'near' ? 0.7 : st.pair; ringU.uRogue.value = st.rogue;
+      ringU.uAll.value = st.rings * (1 - st.dim); ringU.uFoc.value = st.pair; ringU.uRogue.value = st.rogue;
       if (povG.visible) { const o = karimTex.offset.x; if (Math.abs(o - scrTarget) > 1e-4) { if (scrT0 === 0) { scrT0 = t; scrFrom = o; } const u = Math.min(1, Math.max(0, (t - scrT0 - 0.35) / 0.75)), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; karimTex.offset.x = scrFrom + (scrTarget - scrFrom) * e; if (u >= 1) { karimTex.offset.x = scrTarget; scrT0 = 0; } } }
       if (qrGroup.visible && qrGroup.userData.card) { const c = qrGroup.userData.card, tap = 1; c.position.x = -0.3 + 0.3 * tap; c.position.y = 0.06 - 0.04 * tap; c.position.z = 0.09 + 0.16 * (1 - tap); qrGroup.userData.led.material.color.setRGB(0.4, 0.6 + 2.0 * 1, 0.8); }
       if (formG.visible) { formA += (formT - formA) * (formT ? 0.08 : 0.045); const e = formA * formA * (3 - 2 * formA);
@@ -398,7 +398,7 @@ export function hallSet(ctx) {
         formG.userData.card.material.opacity = e; formG.userData.shadow.material.opacity = 0.45 * e; if (formT === 0 && formA < 0.01) formG.visible = false; }
       if (pilotG.visible) { pilotA += (pilotOn - pilotA) * 0.04; pilotTowers.forEach((tw, i) => { const d = Math.min(1, Math.max(0, pilotA * 1.6 - i * 0.03)); const e = d * d * (3 - 2 * d); tw.visible = e > 0.01; tw.scale.setScalar(Math.max(0.001, e)); }); } else pilotA = 0;
       if (scanG.visible) { scanA += (1 - scanA) * 0.03; if (scanT0 < 0) scanT0 = t; const su = Math.min(1, Math.max(0, (t - scanT0 - 0.6) / 1.8)), se = su * su * (3 - 2 * su); scanG.userData.line.position.y = 0.11 - 0.22 * se; scanG.userData.mats.forEach(m => m.opacity = m.userData.o * Math.min(1, scanA * 1.6) * (m === scanG.userData.line.material ? Math.sin(Math.PI * su) : 1)); } else { scanA = 0; scanT0 = -1; }
-      if (nearG.visible) { bt.rotation.y = 0; bt.position.y = nC.seat.p.y + 2.6 + Math.sin(t * 0.7) * 0.03; nearLinks.forEach(m => m.material.uniforms.uTime.value = 0); }
+      if (nearG.visible) { { const rt = performance.now() / 1000; bt.rotation.y = Math.sin(rt * 0.6) * 0.22; bt.rotation.z = Math.sin(rt * 0.45) * 0.04; bt.position.y = nC.seat.p.y + 2.6 + Math.sin(rt * 0.9) * 0.07; btLight.position.copy(bt.position); } nearLinks.forEach(m => m.material.uniforms.uTime.value = 0); }
       arcU.uA.value = st.arcs * (1 - st.dim * 0.92);
       holders.forEach((h, i) => { const f = h.rogue ? 0 : (h.f || 0); const lit = h.rogue ? (0.15 + st.rogue) : (1 - st.dim * (1 - f) * 0.97); const c = h.rogue ? RED : CYAN; pScr.instanceColor.setXYZ(i, c.r * 1.6 * lit + 0.2 * lit, c.g * 1.6 * lit + 0.2 * lit, c.b * 1.6 * lit + 0.2 * lit); });
       pScr.instanceColor.needsUpdate = true;
