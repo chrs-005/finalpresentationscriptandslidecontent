@@ -123,16 +123,18 @@ Open questions are marked **⚠ TODO**.
 **⚠ TODO (everyone):** add any variations that are missing.
 
 **On screen**
-- Each one broke a rule
-- ✗ **Raise a hand**, a partner reads your number (disruptive)
-- ✗ **Live gestures or visual codes** (disruptive, can be relayed)
-- ✗ **Name who sits near you** (strangers don't know names)
-- ✗ **Mutual verification**, A confirms B and B confirms A (friends cover for each other)
+- Each idea we tried broke a rule
+- A table: each idea × the 5 rules from slide 7 (Parallel, Non-transferable, Non-invasive, Non-disruptive, Any seating), ✗ where it breaks
+  - Raise a hand, a partner reads your number → ✗ Non-disruptive (interrupts the lecture)
+  - Live gestures or visual codes → ✗ Non-transferable, ✗ Non-disruptive (a code can be relayed)
+  - Name who sits near you → ✗ Any seating (you don't know neighbours' names in a big class)
+  - Mutual check: A confirms B, B confirms A → ✗ Non-transferable (friends cover for each other)
+  - Photo quiz + Bluetooth (ours) → all ✓ (classmates vouch for you; Bluetooth picks who gets asked)
 
 **Script**
-> "We went through many protocols. Raising hands or showing gestures disrupts the lecture. Asking people to name their neighbours fails because in a big class you don't know names. Letting two students confirm each other lets friends cover for each other."
+> "We went through many protocols, and each broke one of our rules. Raising hands or gestures disrupts the lecture, and a code can be passed to a friend. Naming your neighbours fails because in a big class you don't know names. Letting two students confirm each other lets friends cover for each other. Only one design passes all five."
 
-**Visual:** stacked layers: people, photos, Bluetooth.
+**Visual:** the social-identity constellation from slide 7 rises; the rule table fills the lower half (same rules as columns).
 
 ---
 
@@ -184,7 +186,8 @@ Open questions are marked **⚠ TODO**.
 ## 12 · The catch: one Bluetooth signal is a bad ruler (1:15)
 
 **On screen**
-- Pilot: one phone, 19 seats
+- Pilot: one phone broadcasts from 4R2, a laptop listens at 19 seats
+- Brighter = stronger · dashed = the 4 real neighbours
 - ✓ The side neighbour was by far the loudest
 - ✗ The seat directly behind ranked **15th of 19**
 - ✗ Seats across the aisle sounded as close as seats 1 m away
@@ -193,7 +196,7 @@ Open questions are marked **⚠ TODO**.
 **Script**
 > "Bluetooth only picks who gets asked; it's never the proof. But is it even good at that? In our pilot, one phone broadcast while we measured from 19 seats. The side neighbour stood out, but the person right behind ranked 15th, and the signal jumped around even when nothing moved. One link on its own is unreliable. Every phone hears every other phone, though, so maybe all the links together can rebuild the map."
 
-**Visual:** one phone in focus, with signal rings on the desk.
+**Visual:** 2D seat grid on the right (restyled pilot heatmap): each measured seat is a tile with its dBm value, brighter = stronger; the 4 real neighbours dashed; YOU in violet. Dimmed hall behind.
 
 ---
 
@@ -237,14 +240,14 @@ Open questions are marked **⚠ TODO**.
 
 **On screen**
 - Same distance, different phone, different signal
-- **±5 dB** spread in each phone's average signal · **59%** of all variation comes from the phones themselves
+- **±5 dB:** how much phones differ in average loudness (not noise over time) · **≈ 2×** distance error from a 5 dB offset alone · **59%** of all variation comes from the phones themselves
 - ✗ A loud phone looks **close to everyone**; a deaf one looks far from everyone
 - → Each phone has a fixed **transmit** and **receive offset**, so the model must include them
 
 **Script**
-> "When we looked at the data, the first surprise was the phones themselves. Average signal strength differs by about five decibels from phone to phone, even at the same distance. More than half of all the variation comes from the phones, not from distance. A loud phone looks close to everyone. So each phone has its own transmit and receive offset, and our model has to include them."
+> "When we looked at the data, the first surprise was the phones themselves. Average loudness differs by about five decibels from phone to phone, even at the same distance. That's big: at our path-loss rate, five decibels alone makes a phone look about twice as close or twice as far. More than half of all the variation comes from the phones, not from distance. A loud phone looks close to everyone. So each phone has its own transmit and receive offset, and our model has to include them."
 
-**Visual:** the phone in its glass cube sends out expanding signal shells. On the next slide those shells settle and grow into the large dome around the same phone.
+**Visual:** the phone in its glass cube sends out expanding signal rings in its own plane. On the next slide the rings fade as the large dome grows around the same phone.
 
 ---
 
@@ -252,7 +255,7 @@ Open questions are marked **⚠ TODO**.
 
 **On screen**
 
-M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>‖ + **t<sub>j</sub> + r<sub>i</sub>** (highlighted) + ε<sub>ij</sub>
+M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>‖ + t<sub>j</sub> + r<sub>i</sub> + ε<sub>ij</sub>
 
 - M<sub>ij</sub>: signal phone i hears from phone j
 - x<sub>i</sub>: unknown position of phone i
@@ -268,16 +271,21 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ## 17 · What we tried (1:00)
 
-**On screen:** every major family, on the same data:
-- Loudest-signal baseline
-- Spectral methods
-- Stress and graph embedding (MDS)
-- Metric embedding
-- Convex SDP relaxation
-- **Maximum likelihood + offsets**
+**On screen**
+- Every major family, on the same data
+- A 3D skyline on a curved stage: each tower is one algorithm, height = witness quality, grouped by family. MLE + offsets is the tallest (glowing).
+- Values (our re-implementations on the ALH data; witness quality, k = 5, 1 m). Families are ordered by their best score so the skyline rises toward the winner:
+  - **Baseline:** Loudest signal 81%
+  - **Spectral:** Classical MDS 51%, Classical MDS + offsets 48%, Laplacian eigenmap 62%, Diffusion map 64%, Double-centred spectral 61%
+  - **Stress & graph:** Weighted MDS 88%, Weighted MDS + offsets 87%, Non-metric MDS 87%, Isomap 78%, Spring layout 84%, t-SNE 84%
+  - **Metric embedding:** Bourgain 50%, Min-distortion SDP 86%
+  - **Convex SDP:** SDP (L1) 75%, SDP + offsets 87%
+  - **MLE:** MLE + offsets 93%
 
 **Script**
-> "We tested every major family of algorithms on the same data. What separates the families isn't the geometry they use. It's whether they model the phone offsets."
+> "We tested every major family of algorithms on the same data. Each tower is one algorithm; the height is witness quality. Spectral methods struggle, stress-based methods and SDP with offsets reach the high 80s, and the maximum-likelihood fit with phone offsets is the tallest at 93%. Let's zoom into it."
+
+**Visual:** the camera flies up to the top of the MLE + offsets tower while every other tower fades; that zoom becomes the results slide.
 
 ---
 
@@ -287,7 +295,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 - **93%** · Witness quality
 - of the 5 classmates we ask about you are among your nearest
 - **A pick counts** if it sits at most **1 m farther from you** than your 5th-closest classmate (≈ two seats)
-- Loudest signal 80% · Weighted MDS + offsets 87% · **MLE + offsets 93%**
+- Loudest signal 81% · Weighted MDS + offsets 87% · **MLE + offsets 93%**
 - Strict, no tolerance: your 5 nearest found in our top 7: MLE **76%** vs 65% and 62%.
 
 **Script**
@@ -302,23 +310,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 19 · Making the quiz hard to cheat (1:15)
-
-**On screen**
-- Making the quiz hard to cheat
-- **Decoys, announced:** some photos are of students known to be absent. Everyone knows decoys exist, so saying "yes" to everyone gets you caught.
-- **Clique detection:** learn who always sits together and vouches for each other, and ask independent classmates instead of friends.
-- **Adaptive questions:** each round targets the students we are least sure about, and picks reviewers with a different view (Bayesian allocation).
-- **Status:** brainstormed this semester. Algorithm design and testing come next semester.
-
-**Script**
-> "Bluetooth tells us who to ask. The next question is how to stop people from gaming the quiz. We brainstormed three ideas. First, decoys: some photos are of students we know are absent, and we tell everyone decoys exist, so saying yes to everyone is a losing strategy. Second, clique detection: over time we learn who always sits together and vouches for each other, and we ask independent classmates instead. Third, adaptive questioning: each round focuses on the students we're least sure about and picks reviewers with a different vantage point, using Bayesian task allocation. These are designed, not yet built; the algorithms and testing are next semester's work."
-
-**Visual:** the classmate network, with one red outlier who isn't confirmed.
-
----
-
-## 20 · Related work (1:15)
+## 19 · Related work (1:15)
 
 **⚠ TODO:** check whether the template or rubric requires a literature slide. If it doesn't, move this slide to Q&A backup.
 
@@ -342,7 +334,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 21 · What limits us now (1:30)
+## 20 · What limits us now (1:30)
 
 **On screen**
 - The data, not the algorithm
@@ -355,6 +347,22 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 > "Our diagnostics say the data limits us now, not the algorithm. The good news: the offsets are fixed properties of each phone, so recording longer or repeating the session averages the noise while the offsets stay put. A short calibration per phone could remove them entirely. And we have far more readings than unknowns."
 
 > The ~160 unknowns are 78 coordinates + 78 offsets + A and n. **⚠ TODO:** check this framing.
+
+---
+
+## 21 · Making the quiz hard to cheat (1:15)
+
+**On screen**
+- Making the quiz hard to cheat
+- **Decoys, announced:** some photos are of students known to be absent. Everyone knows decoys exist, so saying "yes" to everyone gets you caught.
+- **Clique detection:** learn who always sits together and vouches for each other, and ask independent classmates instead of friends.
+- **Adaptive questions:** each round targets the students we are least sure about, and picks reviewers with a different view (Bayesian allocation).
+- **Status:** brainstormed this semester. Algorithm design and testing come next semester.
+
+**Script**
+> "Bluetooth tells us who to ask. The next question is how to stop people from gaming the quiz. We brainstormed three ideas. First, decoys: some photos are of students we know are absent, and we tell everyone decoys exist, so saying yes to everyone is a losing strategy. Second, clique detection: over time we learn who always sits together and vouches for each other, and we ask independent classmates instead. Third, adaptive questioning: each round focuses on the students we're least sure about and picks reviewers with a different vantage point, using Bayesian task allocation. These are designed, not yet built; the algorithms and testing are next semester's work."
+
+**Visual:** the classmate network, with one red outlier who isn't confirmed.
 
 ---
 
@@ -380,6 +388,8 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 - The system chooses the reviewer as well as the face.
 - Related literature: Opt-KG, "Statistical Decision Making for Optimal Budget Allocation in Crowd Labeling".
 
+**Visual:** a large Gantt chart fills the lower half of the slide (Feb–May); the 3D road with milestones runs above it.
+
 ---
 
 ## 23 · Conclusion (0:45)
@@ -398,11 +408,11 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ## Open items
 
-- [ ] Slide 20: literature slide required by the template? If not, move to backup.
+- [ ] Slide 19: literature slide required by the template? If not, move to backup.
 - [ ] Slide 8: add missing variations (Joey, Tatiana).
 - [ ] Slide 14: exact test date and listener count.
 - [ ] Slide 18: measure real seat and row spacing, then rerun the metrics.
-- [ ] Slide 21: confirm the "~160 unknowns" framing.
-- [ ] Timing: slide budgets add up to ~23 min. Trim (e.g. move slide 20 to backup, shorten 15–16).
+- [ ] Slide 20: confirm the "~160 unknowns" framing.
+- [ ] Timing: slide budgets add up to ~23 min. Trim (e.g. move slide 21 to backup, shorten 16–17).
 - [ ] Decide who presents which slides.
 - [ ] Unsure button: keep or drop (not shown for now).
