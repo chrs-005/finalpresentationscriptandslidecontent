@@ -1,6 +1,6 @@
 import * as esbuild from 'esbuild'; import fs from 'fs';
 const entry=process.argv[2], out=process.argv[3], html=process.argv[4];
-await esbuild.build({entryPoints:[entry],bundle:true,minify:true,format:'esm',outfile:'/tmp/bundle.js',target:'es2022'});
+await esbuild.build({entryPoints:[entry],bundle:true,minify:true,format:'esm',outfile:'/tmp/bundle.js',target:'es2022',loader:{'.woff2':'dataurl'}});
 const A={};
 const CH=(process.env.CHARS||'multidao_01,multidao_02,multidao_04,multidao_05,multidao_06,multidao_08,multidao_09,multidao_11,multidao_13,multidao_15,multidao_17,multidao_20,lu,cody').split(',').filter(Boolean);for(const n of CH)A[n]=fs.readFileSync(`assets/c2/${n}.glb`).toString('base64');
 
