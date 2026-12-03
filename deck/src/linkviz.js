@@ -40,7 +40,7 @@ export function initLinkViz(slideId = 'matrix') {
 .lv svg{position:absolute;inset:0;overflow:visible}
 .lv .e{position:absolute;left:0;top:0;transform:translate(var(--x),var(--y)) translate(-50%,-50%) scale(var(--s,1));transition:transform 1.15s cubic-bezier(.65,0,.35,1),opacity .55s ease,color .8s;transition-delay:var(--dl,0s);will-change:transform}
 .lv .num{font:19px KMain,serif;color:#cfd6ff;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.8);transition:transform 1.15s cubic-bezier(.65,0,.35,1),opacity .55s ease,color .8s,background .6s;transition-delay:var(--dl,0s)}
-.lv .lab{font:25px KMath,serif;color:#e8ecff;text-shadow:0 1px 6px rgba(0,0,0,.9)}.lv .lab sub{font:16px KMain,serif;vertical-align:-4px}.lv .glab{font-size:30px}.lv .glab sub{font-size:19px}
+.lv .lab{font:25px KMath,serif;color:#fff;text-shadow:0 0 3px #000,0 0 8px #000,0 0 14px rgba(0,0,0,.9)}.lv .xy{font:22px KMain,serif;color:#dfe6ff;white-space:nowrap;text-shadow:0 0 6px #000}.lv .xy i{font-family:KMath,serif;font-style:normal}.lv .xy sub{font:15px KMain,serif;vertical-align:-3px}.lv .lab sub{font:16px KMain,serif;vertical-align:-4px}.lv .glab{font-size:30px}.lv .glab sub{font-size:19px}
 .lv .ph{width:38px;height:38px;border-radius:50%;background:rgba(47,243,224,.16);border:1.5px solid rgba(47,243,224,.85);transition:transform 1.15s cubic-bezier(.65,0,.35,1),opacity .55s,background .6s,border-color .6s;transition-delay:var(--dl,0s)}
 .lv .ph.you{background:rgba(139,92,255,.35);border-color:#b9a2ff}.lv .ph.near{background:rgba(47,243,224,.42)}
 .lv .big{font:30px KMath,serif;color:#fff}.lv .big span{font:30px KMain,serif}
@@ -78,6 +78,7 @@ export function initLinkViz(slideId = 'matrix') {
   const rings = NEAR.map(j => S('circle', { cx: Q[j][0], cy: Q[j][1], r: 29, fill: 'none', stroke: 'rgba(47,243,224,.8)', 'stroke-width': 1.5, opacity: 0 }));
   const ph = Q.map(() => D('ph', ''));
   const rowL = Q.map((_, i) => D('lab', `p<sub>${i + 1}</sub>`));
+  const xyL = Q.map((_, i) => D('xy', `(<i>x</i><sub>${i + 1}</sub>, <i>y</i><sub>${i + 1}</sub>)`));
   const capG = D('cap', '(<i>x</i><sub><i>i</i></sub>, <i>y</i><sub><i>i</i></sub>) ∈ [0, 1]<sup>2</sup>');
   const pl = j => `<i>p</i><sub>${j + 1}</sub>`; const capP = D('cap', `proximity set(${pl(YOU)}) = { ${[...NEAR].sort().map(pl).join(', ')} }`);
 
@@ -102,9 +103,10 @@ export function initLinkViz(slideId = 'matrix') {
       ph[i].classList.toggle('you', p4 && i === YOU); ph[i].classList.toggle('near', p4 && NEAR.includes(i));
       // the name tag floats over the real student (1), becomes the matrix row label (2), then a map label (3, 4)
       const [lx, ly] = s2 ? [MX - 34, cell(i, 0)[1]] : g ? [Q[i][0], Q[i][1] + 40] : hd;
-      put(rowL[i], lx, ly, step === 0 ? 0 : dimmed ? 0.35 : 1, s2 ? 0.9 : g ? 1.2 : 0.8, fwd ? (s1 ? 0.1 * i : s2 ? 0.05 * i : 0.35) : 0);
+      put(rowL[i], lx, ly, step === 0 ? 0 : dimmed ? 0.35 : 1, s2 ? 0.9 : g ? 1.2 : 1.25, fwd ? (s1 ? 0.1 * i : s2 ? 0.05 * i : 0.35) : 0);
       put(colL[i], s2 ? cell(0, i)[0] : hd[0], s2 ? MY - 30 : hd[1], s2 ? 1 : 0, 0.9, s2 && fwd ? 0.05 * i : 0);
       put(diag[i], ...cell(i, i), s2 ? 0.5 : 0, 1, s2 ? 0.9 : 0);
+      put(xyL[i], Q[i][0], Q[i][1] - 38, step === 3 ? 1 : 0, 1, step === 3 && fwd ? 1.3 + 0.08 * i : 0);
     }
     PAIRS.forEach(([i, j], k) => {
       const m = proj ? proj.mids[k] : cell(i, j), isE = EDGE.has(`${i}-${j}`), qm = [(Q[i][0] + Q[j][0]) / 2, (Q[i][1] + Q[j][1]) / 2];
