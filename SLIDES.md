@@ -115,7 +115,7 @@ Open questions are marked **⚠ TODO**.
 **Script**
 > "So we rely on social identity: the people around you know who you are. We set ourselves five rules. The protocol must be parallel, non-transferable, non-invasive, non-disruptive, and work with any seating."
 
-**Visual:** a network of classmates in bubbles, with one red outlier.
+**Visual:** continues from slide 6's lecture hall: the hall fades to black, the 17 students nearest the scanned student lift out of their seats and glide up into bubbles that form a network; then a red outsider appears with a red link.
 
 ---
 
@@ -135,7 +135,7 @@ Open questions are marked **⚠ TODO**.
 **Script**
 > "We went through many protocols, and each broke one of our rules. Raising hands or gestures disrupts the lecture, and a code can be passed to a friend. Naming your neighbours fails because in a big class you don't know names. Letting two students confirm each other lets friends cover for each other. Only one design passes all five."
 
-**Visual:** the social-identity constellation from slide 7 rises; the rule table fills the lower half (same rules as columns).
+**Visual:** the table only, centered and enlarged; no 3D graphics.
 
 ---
 
