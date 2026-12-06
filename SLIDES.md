@@ -75,10 +75,10 @@ Open questions are marked **⚠ TODO**.
 
 **On screen** (click reveals the last line)
 - "Are the seats around you occupied?" · Prof. Bazzi's EECE 331 attendance form
-1. Each student marks which seats **around them** are occupied
-2. Every seat is reported by **several neighbours**
-3. **Redundancy is the key:** one false answer is outvoted by the others
-4. The answers combine into a map of which seats are filled
+1. Each student marks the seats **around them** that are occupied
+2. Every seat is checked by **several neighbours**: redundancy is key
+3. The answers combine into a map of filled seats
+- ✓ **Non-transferable:** cheating would need a high degree of collaboration
 - *(click)* ✗ It shows a seat has **someone** in it, not **who** that someone is
 
 **Script**
