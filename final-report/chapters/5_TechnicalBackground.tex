@@ -18,7 +18,10 @@ assumptions in our protocol.
 LINK lets nearby phones vouch for a user's claimed location over Bluetooth and
 down-weights users who often vouch for each other \cite{link2012}, which is
 close to our concern about friends covering for an absent student in recurrent
-sessions.
+sessions. Grade, Eisa and Pardal certify a visitor's location with nearby
+phones acting as Bluetooth witnesses: each witness runs a timing challenge with
+the prover, and repeat endorsements from the same witness count for less, a
+``witness decay'' against prover--witness collusion \cite{grade2022}.
 
 ProLoc is the closest work found \cite{proloc2024}. It estimates where a phone
 must have been from Bluetooth encounters with other phones, and its
@@ -137,7 +140,9 @@ a 49\,m$^2$ room but only 49.6\% in a 184\,m$^2$ lecture room
 who checked in, not who is present, and test four beacons mounted above workstations in a
 40-workstation room; the best classifier identified the exact workstation only
 40.7\% of the time, rising to 73\% for four zones of ten workstations
-\cite{bala2026}. Cornide-Reyes et al.\ use beacons at workstations to track
+\cite{bala2026}. Akram and Rustagi add a trust score per student to a Bluetooth attendance app
+to detect proxies \cite{akram2015}. Cornide-Reyes et al.\ use beacons at
+workstations to track
 group work, and stress informed consent and anonymization of location data
 \cite{cornide2025}.
 
@@ -154,6 +159,12 @@ Virtual Compass builds a neighbourhood graph from Bluetooth and Wi-Fi
 observations and embeds phones and laptops in a relative 2D layout without
 fixed anchors \cite{virtualcompass}; it uses several radios on older
 platforms, so its results do not transfer directly to BLE-only phones.
+Sonoloc positions phones in a 180-seat lecture hall without anchors, using
+audio chirps from a few phones, with a median error of about 6\,cm
+\cite{sonoloc2018}. It shows that an anchor-free seating map of a lecture hall
+is achievable, but with sound: it needs audible or near-ultrasonic chirps and
+microphone access during the lecture, which our silent, radio-only design
+avoids.
 
 \textbf{Bluetooth signal strength is a poor ruler.} On a commuter bus, changing
 only who held the phones moved readings by about 10\,dB, and signal barely
@@ -236,8 +247,11 @@ Bluetooth. We did not find a paper that combines (i)~an anchor-free map from
 directed phone-to-phone RSSI, (ii)~per-phone transmit and receive offsets
 estimated jointly with the positions, and (iii)~an evaluation on a real
 classroom of this size with seat-level ground truth, nor one that uses such a
-map to choose human witnesses. Each element has precedents; the contribution
-is their combination and the application. This was a targeted search rather
+map to choose human witnesses. Each element has precedents: per-device calibration
+\cite{whitehouse2002}, anchor-free phone maps from Bluetooth \cite{clark2020}
+or from sound \cite{sonoloc2018}, and Bluetooth peer witnesses
+\cite{grade2022}. The contribution is their combination, the classroom
+measurement study, and the use of the map to choose human witnesses. This was a targeted search rather
 than a systematic review, so we state that we did not find such work, not that
 none exists.
 
@@ -289,6 +303,8 @@ Dawid--Skene, Wang et al. & Observer-specific error estimation; spot checks & Gr
 BLE security work & Relay, replay, and tracking risks & Bluetooth cannot prove the owner is present\\
 MDS family, cooperative localization & Layout from pairwise links; many listeners reduce noise & Seat-scale accuracy with phone signal strength\\
 Clark et al.\ 2020 & Anchorless phone-to-phone map with SDP, MDS, Isomap & Symmetrized links; no per-device offsets; 11 devices\\
+Sonoloc & Anchor-free acoustic map of a lecture hall & Needs audio chirps and microphones; verifies devices, not people\\
+Grade et al. & Bluetooth peer witnesses with witness decay & Device witnesses, not human recognition\\
 Vaghefi et al. & Unknown transmit power estimated with position & Anchors required; no receive offset; simulation\\
 Whitehouse \& Culler; per-model tables & Separate transmitter and receiver calibration terms & Sensor motes or fixed per-model values; no phone-to-phone map\\
 \bottomrule
@@ -306,10 +322,11 @@ project needs at the same time.
 \toprule
 Work & Verifies the person & Non-disruptive & Anchor-free phone map & Per-phone offsets\\\midrule
 Device location proofs: APPLAUS, LINK, ProLoc \cite{applaus,link2012,proloc2024} & No & Yes & No & No\\
-Classroom BLE attendance with beacons \cite{simas2024,puckdeevongs2020,bala2026} & No & Yes & No & No\\
+Classroom BLE attendance \cite{simas2024,puckdeevongs2020,bala2026,akram2015} & No & Yes & No & No\\
 In-person meetups: Encointer, pseudonym parties \cite{encointer2019,ford2020} & Yes & No & No & No\\
 Social authentication: trustees recognize you \cite{schechter2009} & Yes & No & No & No\\
 Phone network localization: Virtual Compass, Clark et al.\ \cite{virtualcompass,clark2020} & No & Yes & Yes & No\\
+Acoustic lecture-hall positioning: Sonoloc \cite{sonoloc2018} & No & Partly (chirps) & Yes (audio) & No\\
 RSS localization with unknown transmit power \cite{vaghefi2013} & No & Yes & No & Transmit only\\
 Sensor self-calibration \cite{whitehouse2002} & No & Yes & No & Yes (motes)\\
 \textbf{This project} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes}\\
