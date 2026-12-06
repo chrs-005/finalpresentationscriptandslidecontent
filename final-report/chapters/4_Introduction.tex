@@ -2,6 +2,14 @@
 \label{ch:introduction}
 \section{Motivation}
 \label{sec:motivation}
+Most attendance methods establish that a \emph{credential} or a
+\emph{device} was present, not that the registered \emph{person} was. A login,
+an ID card, a QR code or a phone can be handed to a friend, and a radio
+identifier can be relayed into the room. The objective of this project is to
+verify the physical presence of each registered individual in recurrent
+in-person meetings such as lectures, checking the whole group at once, without
+biometrics, and without interrupting the meeting.
+
 Attendance in a large university lecture cannot be taken one student at a
 time. Calling 200 names at roughly 3\,s per name consumes about 10 minutes of
 every lecture, so any practical method must be \emph{parallel}: the whole class
@@ -17,7 +25,20 @@ spoofed or relayed \cite{nccrelay2022,ellis2022}. Biometric methods
 they are invasive, require dedicated hardware in every room, and create a
 store of sensitive biometric data \cite{rane2013,dodis2008}.
 
-The project was inspired by Prof.~Louay Bazzi's attempt to take attendance in
+The distinction between person, account and device is therefore central. An
+authenticated submission associates a request with an account, but it may be
+sent remotely or by a proxy. A radio observation associates a device with a
+nearby receiver, but its owner may have lent it to someone else. The problem
+addressed by this project is to verify the physical presence of the registered
+\emph{individual}, rather than count credentials, devices or occupied seats.
+
+A second difficulty exists even without dishonesty. A participant may
+correctly report an occupied seat but be unable to identify its occupant, or
+may recognize someone seen earlier without seeing them during the current
+check. Occupancy, identity and observation time are separate properties, and
+a protocol must make clear which property each question measures.
+
+The project originated in Prof.~Louay Bazzi's attempt to take attendance in
 EECE 331 during the previous fall semester. He used a form that asked each
 participant whether the seats beside, in front of, and behind them were
 occupied. Its valuable property was \emph{redundancy}: an occupied seat was
@@ -25,20 +46,7 @@ reported by several nearby participants, so overlapping answers could support
 or contradict each other and the class effectively checked itself. Its gap was
 that it established that a seat was \emph{occupied}, not \emph{who} occupied it,
 and each answer was tied to an account that could be used by a proxy.
-
-The distinction between person, account and device is therefore central. An
-authenticated submission associates a request with an account, but it may be
-sent remotely or by a proxy. A radio observation associates a device with a
-nearby receiver, but its owner may have lent it to someone else. The problem
-addressed by this project is to verify the physical presence of the registered
-\emph{individual}, rather than count credentials, devices or occupied seats,
-while keeping the redundancy that made the EECE 331 form attractive.
-
-A second difficulty exists even without dishonesty. A participant may
-correctly report an occupied seat but be unable to identify its occupant, or
-may recognize someone seen earlier without seeing them during the current
-check. Occupancy, identity and observation time are separate properties, and
-a protocol must make clear which property each question measures.
+This project keeps that redundancy but moves it from seats to identities.
 
 Location-proof research already treats a user's own location claim as
 insufficient and uses corroborating devices or witnesses

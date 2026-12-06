@@ -36,3 +36,4 @@ Built from the mid-semester report (`../mid-report/`), `../PROJECT_CONTEXT.md`, 
 - Session sequence diagram added to chapter 3 (Fig. 3.2).
 - Resources table: "New to learn?" column (template asks for it); CVXPY and networkx added.
 - Spring Gantt: owners, weekly meetings and milestones; stage gates and fallback described.
+- Mid-semester feedback from MSFEA CREATES applied; see `MIDREPORT_FEEDBACK.md` for the 12 comments and the action on each.

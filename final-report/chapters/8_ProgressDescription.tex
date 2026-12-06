@@ -39,15 +39,18 @@ reconstruction algorithm.
 
 \subsection{Overall verification approach}
 Table~\ref{tab:alt-high} scores each approach against the five rules of
-Section~\ref{sec:motivation}. Only the combination of a photo quiz with
-Bluetooth-selected witnesses satisfies all five.
+Section~\ref{sec:motivation}. Four of the rules are the constraints of
+Table~\ref{tab:must-mustnot}: non-transferable is C1, non-invasive is C4,
+non-disruptive is C5 and any seating is C6; parallel checking is the
+organizer's need for whole-class verification. Only the combination of a photo
+quiz with Bluetooth-selected witnesses satisfies all five.
 
 \begin{table}[htbp]
 \centering\footnotesize
 \caption{Overall approaches against the five design rules (\checkmark{} satisfies, $\times$ violates).}
 \label{tab:alt-high}
 \begin{tabularx}{\textwidth}{@{}YP{1.35cm}P{1.6cm}P{1.45cm}P{1.6cm}P{1.35cm}@{}}
-\toprule Approach & Parallel & Non-trans\-ferable & Non-invasive & Non-disruptive & Any seating\\\midrule
+\toprule Approach & Parallel & Non-trans\-ferable (C1) & Non-invasive (C4) & Non-disruptive (C5) & Any seating (C6)\\\midrule
 Roll call & $\times$ & \checkmark & \checkmark & $\times$ & \checkmark\\
 Sign-in sheet, ID tap, QR code, app login & \checkmark & $\times$ & \checkmark & \checkmark & \checkmark\\
 Device proximity only (GPS, BLE proofs) & \checkmark & $\times$ (lent phone) & \checkmark & \checkmark & \checkmark\\
@@ -69,6 +72,8 @@ answer is not evidence. Bluetooth fixes this by restricting each reviewer's
 photos to classmates who sit near them.
 
 \subsection{Human interaction}
+Once the photo quiz was chosen, seven ways of asking a reviewer about a
+classmate were compared (Table~\ref{tab:styles}).
 \begin{table}[htbp]
 \centering\small
 \caption{Interaction styles considered for the photo quiz.}
@@ -85,11 +90,13 @@ Live challenge & Show a fresh code or action & Violates C5 (rejected)\\
 \bottomrule
 \end{tabularx}
 \end{table}
-Multi-select and the individual quiz remain the two candidates
-(Table~\ref{tab:styles}); they will be compared with the same assignment and
+Mutual verification and the live challenge were rejected because they break
+C3 and C5. Multi-select and the individual quiz remain the two candidates; they will be compared with the same assignment and
 aggregation logic in the spring recognition trials.
 
 \subsection{Data collection}
+Five ways of collecting phone-to-phone readings were considered for the fall
+tests (Table~\ref{tab:alt-collection}).
 \begin{table}[htbp]
 \centering\small
 \caption{Alternatives for collecting phone-to-phone readings.}
@@ -104,6 +111,8 @@ Fixed beacons or the lecturer's phone as anchors & Fixes scale and orientation &
 \bottomrule
 \end{tabularx}
 \end{table}
+The deciding factor was that the readings had to include RSSI values without
+weeks of app development, which only the BLE Sniffer export provided.
 
 \subsection{Reconstruction algorithm}
 Following the advisor's framing (Section~\ref{sec:bg-families}), six families
@@ -207,8 +216,10 @@ about 0.5\,m apart (estimated). A laptop running our scanner listened for
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{pilot_heatmap.png}
-\caption{Pilot: average RSSI (dBm) heard at each seat from a phone broadcasting
-at 4R2. Darker is stronger; dashed red marks the four real neighbours.}
+\caption{Pilot: average RSSI (dBm) heard by the laptop at each seat from a
+phone broadcasting at 4R2, with the weakest-to-strongest range of readings
+below each seat label. Darker is stronger; dashed red marks the broadcaster's
+four real neighbours.}
 \label{fig:heatmap}
 \end{figure}
 
@@ -236,7 +247,9 @@ was needed to measure the real noise (iteration~5).
 
 \subsection{Dry run (30 October)}
 \label{sec:dryrun}
-With two iPhones and a laptop we found that one iPhone can advertise and scan
+The dry run used two iPhones, each advertising a test code from LightBlue
+while scanning for the other, and a laptop running our scanner as a reference
+listener at known distances. It showed that one iPhone can advertise and scan
 at the same time; that a locked phone stops advertising its name; that
 iPhones show other phones' device names rather than the advertised code; that
 LightBlue does not log RSSI values; and that the laptop read $-41$\,dBm at 1\,m
@@ -281,8 +294,9 @@ everyone. This finding motivated the offset model of Eq.~\ref{eq:model}.
 \centering
 \includegraphics[width=0.92\textwidth]{signal_vs_distance.png}
 \caption{Class test: signal strength against true distance for every phone
-pair (first analysis, 17 November). Closer phones are louder, with a spread of
-about 6\,dB.}
+pair (first analysis, 17 November: 34 listening phones, 1,134 pairs, 0.5\,m
+seat spacing assumed). Closer phones are louder, with a spread of about
+6\,dB.}
 \label{fig:signal-distance}
 \end{figure}
 

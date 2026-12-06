@@ -1,6 +1,9 @@
 \chapter{Detailed Project Schedule}
 \label{app:schedule}
 \section{Fall Semester as Executed}
+Figure~\ref{fig:gantt-fall} shows the fall work as it was carried out. The
+protocol design took the first five weeks; from the pilot onward the work
+focused on Bluetooth reconstruction, which became the semester's deliverable.
 \begin{figure}[htbp]
 \centering
 \begin{ganttchart}[
@@ -24,7 +27,7 @@
 \ganttbar{Algorithm benchmark}{10}{11}\\
 \ganttbar{Final report, presentation}{11}{11}
 \end{ganttchart}
-\caption{Fall semester schedule as executed.}
+\caption{Fall semester schedule as executed.}\label{fig:gantt-fall}
 \end{figure}
 
 \section{Spring Semester Plan}
@@ -37,7 +40,8 @@ minutes and individual progress reports every week, as in the fall. If the
 app is delayed, stage~3 can start with the photo quiz run from a web form and
 the Bluetooth data collected with the fall tools, so the trials do not depend
 on the app being finished. Owners are proposed and will be confirmed at the
-first spring advisor meeting.
+first spring advisor meeting. Table~\ref{tab:workplan} gives the tasks, leads
+and gates, and Figure~\ref{fig:gantt-spring} places them on the calendar.
 
 \begingroup\small
 \begin{longtable}{@{}P{2.4cm}P{6.6cm}P{2.6cm}P{3.0cm}@{}}
@@ -46,7 +50,7 @@ first spring advisor meeting.
 \toprule Period & Task and output & Proposed lead & Gate\\\midrule\endhead
 Feb & Second class test: measured spacing, repeated 60\,s recordings, 30\,s per-phone calibration, blind seat labels; rerun MLE & Tatiana (radio), all & Witness quality confirmed on a new session\\
 Feb--Mar & Build the app: BLE advertise/scan, upload, reconstruction service, photo quiz, instructor view & All & End-to-end demo in a test room\\
-Mar--Apr & Recognition and collusion trials: TPR, FAR, coverage, workload; quiz vs nine-photo screen & Christophe, Joey & University approval for photo use\\
+Mar--Apr & Recognition and collusion trials: TPR, FAR, coverage, workload; quiz vs nine-photo screen & Christophe, Joey & IRB approval (R16)\\
 Apr & Adaptive Bayesian questions, announced decoys, clique detection & Christophe, Joey & Baseline trial results\\
 Apr--May & Final report, presentation and demo & All & Frozen results\\
 \bottomrule
@@ -74,5 +78,8 @@ Apr--May & Final report, presentation and demo & All & Frozen results\\
 \ganttbar{Final report and demo (all)}{13}{16}\\
 \ganttmilestone{Final presentation}{16}
 \end{ganttchart}
-\caption{Spring semester plan.}
+\caption{Spring semester plan with owners and milestones.}\label{fig:gantt-spring}
 \end{figure}
+The critical path runs through the IRB approval and the app: the trials in
+March and April cannot start without both, so the approval request is
+submitted at the start of February, alongside the second class test.

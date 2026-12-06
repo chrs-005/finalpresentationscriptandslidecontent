@@ -1,14 +1,15 @@
 \chapter*{Executive Summary}
 \addcontentsline{toc}{chapter}{Executive Summary}
-\textbf{Motivation and problem.} Attendance in a large lecture must be taken
-in parallel: calling 200 names at about 3\,s each costs 10 minutes of every
-lecture. The parallel methods in use (sign-in sheets, ID-card taps, QR codes,
-app logins) rely on \emph{transferable} evidence that a friend can use for an
-absent student, while biometrics prove the person but are invasive. Prof.~Bazzi's
-EECE 331 attendance form, which asked students whether nearby seats were
-occupied, added redundancy but proved only that a seat was \emph{occupied},
-not \emph{who} occupied it. The problem is to verify the physical presence of
-the registered \emph{person}, not of an account, a device or a seat.
+\textbf{Problem and motivation.} Current attendance methods verify that a
+credential or a device was in the room, not that the registered \emph{person}
+was. Sign-in sheets, ID-card taps, QR codes, app logins and phone detection can
+all be used by a friend on behalf of an absent student, while biometrics prove
+the person but are invasive. Roll call is not transferable but does not scale:
+200 names at about 3\,s each cost 10 minutes of every lecture. This project
+verifies the physical presence of the registered person in parallel. It was
+inspired by Prof.~Bazzi's EECE 331 form, which asked students whether nearby
+seats were occupied: its overlapping answers checked each other, but it proved
+only that a seat was \emph{occupied}, not \emph{who} occupied it.
 
 \textbf{Constraints.} No biometric scans, audio or video; no standing,
 speaking, gesturing or moving; free seating with no seat map as input; no

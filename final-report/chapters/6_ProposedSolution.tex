@@ -135,6 +135,50 @@ targets the students with the least certain status and chooses reviewers with
 a different vantage point (Section~\ref{sec:adaptive}).
 \end{itemize}
 
+\section{Data Protection and Research Ethics}
+\label{sec:privacy}
+The system processes students' photographs, proximity readings and their
+answers about each other, which are personal data. In Lebanon their processing
+falls under Law No.~81/2018 on Electronic Transactions and Personal Data
+\cite{lebanonlaw81}; the design follows the privacy principles of ISO/IEC
+29100 \cite{iso29100}. Table~\ref{tab:data-inventory} lists each data item,
+why it is needed, who can access it and how long it is kept.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Personal data processed by the system, access and retention.}
+\label{tab:data-inventory}
+\begin{tabularx}{\textwidth}{@{}P{2.6cm}YP{3.2cm}P{3.0cm}@{}}
+\toprule Data item & Purpose & Access & Retention\\\midrule
+Registered profile photo & Recognition prompt shown to assigned reviewers & Assigned reviewers during the session; administrator & While enrolled in the course\\
+Temporary session ID & Identify phones in Bluetooth readings without names & Session service only & Expires with the session\\
+Directed RSSI readings & Reconstruct who sits near whom & Session service only & $\leq 30$ days (R14)\\
+Reviewer answers & Count distinct witnesses for each student & Session service; instructor for pending cases & $\leq 30$ days (R14)\\
+Attendance status & Course attendance record & Instructor; the student & Course record policy\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The table applies the ISO/IEC 29100 principles directly. \emph{Purpose
+limitation}: every item is used only for the attendance decision of its
+session, and proximity data is never used to track students between sessions
+(C9). \emph{Data minimization}: radio payloads carry temporary codes, not
+names (R6), and each reviewer sees only the photos assigned to them (R13).
+\emph{Use, retention and disclosure limitation}: raw readings and answers are
+deleted once decisions are final (R14), and no participant sees another's
+answers (R15). \emph{Consent and openness}: students are told what is collected
+and why before the first session.
+
+\textbf{Research ethics.} The fall Bluetooth test recorded only seat codes and
+signal strengths from volunteers, with no names, photos or answers, and raw
+files containing device names were kept off the public repository. The spring
+recognition and collusion trials record photos and answers about real
+classmates, so the team will request approval from AUB's Institutional Review
+Board (IRB) before running them, collect written informed consent from every
+participant, and offer students who decline an instructor-review path that
+does not affect their attendance (R16). The trials start only after approval
+(Appendix~\ref{app:schedule}).
+
 \section{Bluetooth reconstruction as an estimation problem}
 \label{sec:model}
 \subsection{Measurement model}
@@ -206,27 +250,40 @@ over students \cite{efron1979}.
 
 \section{Requirement Specifications}
 \label{sec:specs}
-Table~\ref{tab:requirements} lists the measurable specifications. Each has a
-target value and a verification method; the status column records what was
-achieved by \statusdate.
+Table~\ref{tab:requirements} lists the measurable specifications, grouped
+into five categories: Bluetooth reconstruction (R1--R4), hardware and radio
+payload (R5--R6), attendance accuracy (R7--R9), workload and time (R10--R12),
+and privacy and data protection (R13--R16). Each has a target value and a
+verification method; the status column records what was achieved by
+\statusdate. The fall work met R1--R6; the remaining specifications concern the
+complete protocol and are verified in the spring trials.
 
 \begingroup\small
 \begin{longtable}{@{}P{0.7cm}P{4.6cm}P{2.3cm}P{3.3cm}P{3.0cm}@{}}
 \caption{Engineering specifications, targets, and status.}\label{tab:requirements}\\
 \toprule ID & Requirement & Target & Verification & Status\\\midrule\endfirsthead
 \toprule ID & Requirement & Target & Verification & Status\\\midrule\endhead
+\multicolumn{5}{@{}l}{\textit{Bluetooth reconstruction}}\\
 R1 & Witness quality of the reconstruction (Section~\ref{sec:metrics}) & $\geq 90\%$ at $k=5$ & Class-test data, true seats withheld & 93\% (MLE + offsets), one session\\
 R2 & True closest neighbour among the 3 picks & $\geq 80\%$ of phones & Same & 34/38 = 89\%\\
 R3 & Reconstruction input & No anchors, no seat grid, no room shape & Code inspection & Met\\
 R4 & Bluetooth collection time per session & $\leq 60$\,s & Timed collection & 10\,s recordings in class test\\
+\midrule\multicolumn{5}{@{}l}{\textit{Hardware and radio payload}}\\
 R5 & Added hardware & None beyond students' phones & Bill of materials & Met (free apps, own phones)\\
 R6 & Advertised identifiers & Temporary session or seat codes, no names or student numbers & Payload inspection & Seat codes \texttt{ATT\_<seat>} used\\
+\midrule\multicolumn{5}{@{}l}{\textit{Attendance accuracy}}\\
 R7 & Verification of present students (TPR) & $\geq 95\%$ & Ground-truth trials & Spring\\
 R8 & False acceptance of absent students (FAR) & $\leq 1\%$ & Ground-truth trials, $\geq 299$ absent-target cases for a 1\% bound & Spring\\
 R9 & Usable-witness coverage & $\geq 90\%$ of targets with $\geq m_{\min}$ witnesses & Assignment audit & Spring\\
+\midrule\multicolumn{5}{@{}l}{\textit{Workload and time}}\\
 R10 & Reviewer workload & $\leq 2$ screens of $\leq 9$ photos per session & Assignment audit & Design target\\
 R11 & End-to-end processing after collection & $\leq 60$\,s for 200 students & Timed trial & Spring\\
 R12 & Lecture time used & $\leq 1$\,min, versus about 10\,min for a 200-name roll call & Timed trial & Spring\\
+\midrule\multicolumn{5}{@{}l}{\textit{Privacy and data protection (Section~\ref{sec:privacy})}}\\
+R13 & Photo exposure & Each reviewer sees only the photos assigned to them, $\leq 18$ per session; no browsing of the roster & Assignment audit; access logs & Design target\\
+R14 & Retention of raw data & Raw RSSI readings and individual answers deleted $\leq 30$ days after the session's decisions are final; only the verified/pending status is kept & Retention-job audit & Spring\\
+R15 & Confidentiality of answers & No participant can see another participant's answers or who confirmed them; the instructor sees evidence only for pending cases & Access-control tests & Spring\\
+R16 & Consent and ethics approval & Research-ethics (IRB) approval before any trial that records photos or answers; informed consent from 100\% of trial participants & Approval letter; consent records & To be requested before spring trials\\
 \bottomrule
 \end{longtable}
 \endgroup

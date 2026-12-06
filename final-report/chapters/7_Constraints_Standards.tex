@@ -11,6 +11,8 @@ non-technical constraints. Each is stated with a measurable limit and linked to
 the design decision it drives.
 
 \subsection{Technical Constraints}
+Table~\ref{tab:tech-constraints} lists the technical constraints, most of
+them measured in the pilot and the class test (Chapter~\ref{ch:progress}).
 \begingroup\small
 \begin{longtable}{@{}P{3.0cm}P{6.2cm}P{5.6cm}@{}}
 \caption{Technical constraints and their impact on the design.}\label{tab:tech-constraints}\\
@@ -29,7 +31,15 @@ Trust in clients & An authenticated client can still report fabricated RSSI & Bl
 \end{longtable}
 \endgroup
 
+The two constraints with the largest effect on the design are device
+differences and weak distance dependence: together they explain why the
+reconstruction models per-phone offsets and why its output is used only to
+choose witnesses, not to place students in exact seats.
+
 \subsection{Non-Technical Constraints}
+Table~\ref{tab:nontech-constraints} covers the seven categories of the course
+template (economic, environmental, sustainability, manufacturability, health
+and safety, social, political) together with privacy, ethics and fairness.
 \begingroup\small
 \begin{longtable}{@{}P{3.0cm}P{6.2cm}P{5.6cm}@{}}
 \caption{Non-technical constraints and their impact on the design.}\label{tab:nontech-constraints}\\
@@ -38,20 +48,28 @@ Trust in clients & An authenticated client can still report fabricated RSSI & Bl
 Economic & No hardware purchase: the baseline runs on students' existing phones and the university's existing servers; the fall tests used only free apps (LightBlue, nRF Connect, BLE Sniffer) & Rejects camera, fingerprint or beacon infrastructure in every room\\
 Time (non-disruption) & At most about 1 minute of lecture time per session (R12), versus about 10 minutes for a 200-name roll call; no standing, speaking, gestures or seat changes (C5) & Silent tap-based quiz; parallel collection\\
 Privacy & No biometric templates; photos shown only to assigned reviewers ($\leq 18$ photos per reviewer per session, R10); no names in radio payloads; raw class-test files with device names kept off the public repository & Temporary IDs; photo access tied to assignments; anonymized seat-code dataset\\
-Ethics and consent & Participation in tests is voluntary with consent before collection; university approval for showing classmates' photos must be confirmed before the spring recognition trials & Spring trials scheduled after approval; instructor-review path for anyone who opts out\\
+Ethics and consent & Participation in tests is voluntary with consent before collection; AUB Institutional Review Board approval is required before the spring recognition and collusion trials (R16, Section~\ref{sec:privacy}) & Spring trials scheduled after approval; instructor-review path for anyone who opts out\\
 Fairness and accessibility & Students without a compatible phone, with an outdated photo, or seated out of view must not be marked absent & Pending status and instructor review; uncertainty never penalized\\
 Environmental & The 2.4\,GHz band is shared with Wi-Fi and other Bluetooth devices, and human bodies absorb it, so readings change with occupancy and posture; no new devices are manufactured or discarded, so the system adds no electronic waste & Directed readings fitted with a heavy-tail-tolerant loss; collection repeated per session rather than calibrated once per room\\
 Sustainability and maintainability & Battery use per session target $\leq 1\%$ of a typical phone battery (one $\leq 60$\,s advertise-and-scan window, R4); the system must keep working across iOS and Android updates, which have already changed what other phones can see (dry run) & Short collection window; BLE behaviour re-tested after each major OS release; no per-room hardware to maintain\\
 Manufacturability (deployability) & Software only: one app for both iOS and Android, distributed through the official app stores, and one server; no per-room installation or calibration & No beacons, cameras or readers; same build works in any room (C6)\\
 Health and safety & No radio exposure beyond normal phone use: phones operate within their certified Bluetooth power and exposure limits; no standing, moving between seats or crowding (C5) & Uses only standard BLE advertising of the student's own phone; silent, seated interaction\\
 Social & Friends may vouch for each other (collusion) & Witness diversity, clique detection, announced decoys\\
-Political (institutional) & Use in courses requires approval from the university (instructors and registrar, and the Institutional Review Board if responses are recorded for research); attendance policies differ between courses and faculties & Attendance decision kept as \emph{verified}/\emph{pending} with instructor review; policy thresholds configurable per course\\
+Political (institutional) & Use in courses requires approval from the university (instructors and registrar); attendance policies differ between courses and faculties & Attendance decision kept as \emph{verified}/\emph{pending} with instructor review; policy thresholds configurable per course\\
 Legal & Personal data processing in Lebanon falls under Law No.~81/2018 \cite{lebanonlaw81} & Purpose limitation, retention period and access control documented before deployment\\
 \bottomrule
 \end{longtable}
 \endgroup
 
+Privacy and fairness drive most of the non-technical design: they are the
+reason uncertain cases go to instructor review instead of being marked absent,
+and the reason photos are shown only to assigned reviewers.
+
 \section{Applicable Standards}
+Table~\ref{tab:standards} lists the standards that apply to the radio
+interface, the client--server protocol, data protection, requirements
+engineering, radio-frequency safety and accessibility, and how each one
+affects the design.
 \begin{table}[!htbp]
 \centering\small
 \caption{Applicable standards and how they apply to the design.}
@@ -69,3 +87,8 @@ WCAG 2.2 \cite{wcag22} & Accessibility of user interfaces (contrast, target size
 \bottomrule
 \end{tabularx}
 \end{table}
+ISO/IEC 29100 and Law No.~81/2018 are applied in Section~\ref{sec:privacy},
+and ISO/IEC 27001 governs access to the data listed in
+Table~\ref{tab:data-inventory}; the Bluetooth Core Specification
+determines what the collection step can and cannot rely on, such as address
+rotation and platform limits on advertising.
