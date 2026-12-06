@@ -27,5 +27,5 @@ The criteria are purpose and audience, content and evidence, organization, writi
 | - | Overall | Cite Law 81/2018 and ISO/IEC 29100; state ethics approval | Both cited and applied in Section 3.5; AUB IRB approval is a spring gate (R16, Table B.1) |
 
 ## To confirm with the team
-- R14: the 30-day retention limit is a proposed target.
+- R14: session data kept pseudonymized until course end (team decision: needed for clique detection and algorithm refinement); confirm with AUB IRB.
 - R16: confirm which AUB IRB track applies to the spring trials.

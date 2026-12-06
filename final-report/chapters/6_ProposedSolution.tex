@@ -133,20 +133,23 @@ why it is needed, who can access it and how long it is kept.
 \toprule Data item & Purpose & Access & Retention\\\midrule
 Registered profile photo & Recognition prompt shown to assigned reviewers & Assigned reviewers during the session; administrator & While enrolled in the course\\
 Temporary session ID & Identify phones in Bluetooth readings without names & Session service only & Expires with the session\\
-Directed RSSI readings & Reconstruct who sits near whom & Session service only & $\leq 30$ days (R14)\\
-Reviewer answers & Count distinct witnesses for each student & Session service; instructor for pending cases & $\leq 30$ days (R14)\\
+Directed RSSI readings & Reconstruct who sits near whom; refine the reconstruction across sessions & Session service; project team under pseudonyms & Until the end of the course, pseudonymized (R14)\\
+Reviewer answers & Count distinct witnesses; build the history of who confirms whom for clique detection & Session service; instructor for pending cases & Until the end of the course, pseudonymized (R14)\\
 Attendance status & Course attendance record & Instructor; the student & Course record policy\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 The table applies the ISO/IEC 29100 principles directly. \emph{Purpose
-limitation}: every item is used only for the attendance decision of its
-session, and proximity data is never used to track students between sessions
-(C9). \emph{Data minimization}: radio payloads carry temporary codes, not
+limitation}: every item is used only for attendance: the decision of its
+session, clique detection, which needs the history of who confirms whom across
+sessions, and refinement of the reconstruction. Readings are never used to
+follow students outside the verification window (C9). \emph{Data minimization}: radio payloads carry temporary codes, not
 names (R6), and each reviewer sees only the photos assigned to them (R13).
-\emph{Use, retention and disclosure limitation}: raw readings and answers are
-deleted once decisions are final (R14), and no participant sees another's
+\emph{Use, retention and disclosure limitation}: readings and answers are
+stored under pseudonyms, with the link to student identities held separately,
+kept until the end of the course, then deleted or kept only as anonymized
+research data from students who consented (R14); no participant sees another's
 answers (R15). \emph{Consent and openness}: students are told what is collected
 and why before the first session, as recommended for classroom location
 tracking \cite{cornide2025}.
@@ -262,7 +265,7 @@ R11 & End-to-end processing after collection & $\leq 60$\,s for 200 students & T
 R12 & Lecture time used & $\leq 1$\,min, versus about 10\,min for a 200-name roll call & Timed trial & Spring\\
 \midrule\multicolumn{5}{@{}l}{\textit{Privacy and data protection (Section~\ref{sec:privacy})}}\\
 R13 & Photo exposure & Each reviewer sees only the photos assigned to them, $\leq 18$ per session; no browsing of the roster & Assignment audit; access logs & Design target\\
-R14 & Retention of raw data & Raw RSSI readings and individual answers deleted $\leq 30$ days after the session's decisions are final; only the verified/pending status is kept & Retention-job audit & Spring\\
+R14 & Retention of session data & Kept pseudonymized until course end; then deleted or anonymized (research, with consent) & Retention and access audit & Spring\\
 R15 & Confidentiality of answers & No participant can see another participant's answers or who confirmed them; the instructor sees evidence only for pending cases & Access-control tests & Spring\\
 R16 & Consent and ethics approval & Research-ethics (IRB) approval before any trial that records photos or answers; informed consent from 100\% of trial participants & Approval letter; consent records & To be requested before spring trials\\
 \bottomrule
