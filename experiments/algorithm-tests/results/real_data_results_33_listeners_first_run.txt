@@ -1,0 +1,15 @@
+readings: 1098 directed pairs; listeners 33
+phones with >=1 real neighbour: 38 of 39
+MLE gauss A,n= [-58.08   2.18]
+MLE student-t A,n= [-57.05   2.24]
+MLE robust (pseudo-Huber) A,n= [-57.39   2.26]
+MLE blocked-link mixture A,n= [-57.04   2.21]
+
+method                         closest-in-top3   real-nbrs-in-top3   pos.err   paired diff vs winner (95% bootstrap)
+loud3                          0.763 (29/38)     0.667          nan    +0.053 [-0.079,+0.184]
+wmds+off (ALH winner)          0.711 (27/38)     0.654         5.31    +0.000 [+0.000,+0.000]
+wmds-IRLS+off (Patane)         0.711 (27/38)     0.575         2.34    +0.000 [-0.105,+0.105]
+MLE gauss                      0.842 (32/38)     0.732         4.91    +0.132 [+0.000,+0.263]
+MLE student-t                  0.868 (33/38)     0.794         5.23    +0.158 [+0.026,+0.289]
+MLE robust (pseudo-Huber)      0.842 (32/38)     0.732         4.94    +0.132 [+0.000,+0.263]
+MLE blocked-link mixture       0.842 (32/38)     0.732         5.18    +0.132 [+0.000,+0.263]

@@ -1,0 +1,167 @@
+\chapter{Introduction}
+\label{ch:introduction}
+\section{Problem definition and motivation}
+The project was initially inspired by Prof.~Louay Bazzi's attempt to take
+attendance in EECE 331 during the previous fall semester. He used a form that
+asked participants whether the seats beside, in front of, and behind them were
+occupied. The value of this approach was the redundancy of local observations:
+an occupied seat could be reported by several nearby participants rather than
+through a single check-in. Overlapping answers could support or contradict
+one another, providing a basis for cross-checking the overall occupancy pattern.
+When reports are related to seat positions, front/back and side-neighbor
+relationships also allow mutual consistency checks across submissions.
+
+For example, two participants viewing the same occupied position from different
+neighboring seats can corroborate that observation. A conflicting answer
+identifies a part of the occupancy pattern that needs further checking. The
+result is a network of observations rather than a collection of isolated
+self-reports. These checks need not be statistically independent, and agreement
+does not rule out coordinated false answers.
+
+The form nevertheless linked these observations to credentials, not directly
+to the physical identity of the person using them. The project retains its
+useful principle of redundant, mutually checkable peer observations and extends
+it toward person-level presence verification.
+
+The distinction between person, account, and device is central. An authenticated
+submission associates a request with an account, but it may be sent remotely or
+by a proxy. A radio observation associates a device with a nearby receiver,
+but its owner may have lent it to someone else. The problem is therefore to
+verify the presence of the registered individual, rather than merely count
+credentials, devices, or occupied seats.
+
+An illustrative proxy case makes the limitation concrete. An absent participant
+can give an attending friend access to their account or device. The friend may
+then submit a valid form and plausible neighboring-seat answers. Checking that
+the surrounding seats are occupied can reject some inconsistent submissions,
+but it does not identify which person submitted the otherwise consistent one.
+A consistent occupancy pattern and an authenticated submission therefore answer
+different questions from whether a particular registered person is present.
+
+A second difficulty arises even without dishonesty. A participant may correctly
+report an occupied seat but be unable to identify its occupant, or recognize
+someone seen earlier without seeing them during the current check. Occupancy,
+identity, and observation time are therefore separate properties. A successful
+protocol must make clear which property each question measures; adding more
+answers to an ambiguous question would not close the identity gap.
+
+Location-proof research already treats a user's own location claim as
+insufficient and uses corroborating devices or witnesses
+\cite{applaus,khan2014}. Social authentication offers a complementary idea:
+people who recognize an individual can supply identity evidence
+\cite{schechter2009}. The project investigates their combination for recurrent
+meetings, rather than claiming that peer proofs or social authentication is new.
+
+Early meetings on 25 and 30 September established the non-invasive requirement,
+the phone-lending threat, recurrence, and the limitations of small colluding
+groups. Subsequent discussions emphasized peer observations and overlapping
+witness groups. On 13 October, the team agreed to investigate Bluetooth and
+registered photographs. On 27 October, the advisor specified reconstruction
+without a known classroom shape. The meeting records are reproduced in
+Appendix~\ref{app:minutes}; earlier brainstorms are historical alternatives,
+not requirements to perform disruptive actions.
+
+\section{Desired needs}
+The intended users are meeting participants, an organizer who opens sessions
+and reviews exceptions, and an administrator who manages authorized identities.
+Students and the instructor instantiate these roles in the classroom pilot.
+Participants need brief, silent tasks with uncertainty allowed; organizers
+need person-level evidence, explanations for pending cases, and explicit
+data-handling rules.
+
+For participants, avoiding a false absence is as important as detecting proxy
+attendance. A person seated behind others, new to the group, or temporarily
+unable to use a device should not have to interrupt the meeting to demonstrate
+innocence. For organizers, the useful output is consequently not just a total
+headcount: it is a decision for each registered identity, the evidence supporting
+that decision, and a manageable set of unresolved cases. For administrators,
+identity enrollment and attendance inference are distinct responsibilities;
+knowing who is entitled to attend does not reveal who attended today.
+
+These needs lead to four research questions:
+\begin{enumerate}
+\item Can peer recognition add person-level evidence beyond credentials and
+device proximity in phone-sharing and proxy-attendance scenarios?
+\item Which silent interaction style balances recognition accuracy, witness
+coverage, and participant effort without interrupting the meeting?
+\item Can noisy proximity observations support useful witness selection and
+relative layout reconstruction without requiring a known room shape?
+\item Under what cohort sizes, witness diversity, and collusion conditions can
+repeated peer observations provide useful attendance evidence?
+\end{enumerate}
+
+\section{Scope and system boundary}
+\label{sec:scope}
+The intended scope is \textbf{recurrent, in-person meetings with a sufficiently
+large pool of participants}: recurring classes and workplace or organizational
+meetings. Recurrence allows familiarity and observation history to develop;
+it does not require continuous monitoring between sessions. The design must
+not depend on an AUB course, fixed classroom geometry, or a form platform.
+
+Classroom experiments provide initial validation.
+Other recurrent meetings are intended applications, not already validated ones.
+One-off gatherings of entirely unfamiliar participants and very small groups
+that can readily coordinate false reports are outside the primary setting.
+
+Larger $n$ can support diverse witness assignment, but does not alone prevent
+collusion. Dishonest-participant fractions, witness selection, and connections
+between groups also matter. No minimum $n$ or guaranteed tolerable collusion
+fraction has yet been established; these remain evaluation questions.
+
+Registered identities may be known; actual attendees must be inferred from
+evidence. The Bluetooth/photo architecture is a candidate way to meet the
+constraints rather than the original definition of the problem.
+
+A recurring workplace meeting illustrates the intended transfer. The same
+registered group meets regularly, but its members may use different rooms or
+positions each time. The organizer opens a check, participants silently provide
+local observations, and unresolved identities receive later review. No course
+number or fixed seat grid is essential to that sequence. What must be tested
+outside the classroom is whether the new setting supplies enough visible,
+recognizable, and sufficiently diverse witnesses at an acceptable workload.
+
+The problem can be stated independently of a particular interface. For a
+registered participant $i$ and session $e$, the unknown state is whether that
+person is physically present during the observation window. The available
+inputs are session-bound device observations and reports made by other
+participants, each of which may be missing, mistaken, or dishonest. The output
+is a person-level attendance assessment with uncertainty preserved. Evaluation
+must compare that assessment with independently established presence, rather
+than use agreement among the same witnesses as its own ground truth.
+
+A positive decision concerns the verification window, not the whole meeting.
+Late arrivals, early departures, and repeated checks need a separate policy.
+Insufficient devices, visibility, or witnesses require organizer review rather
+than automatic absence.
+
+\clearpage
+\section{Agreed design constraints: must and must not}
+\label{sec:must-mustnot}
+Table~\ref{tab:must-mustnot} summarizes the requirements used to compare
+protocol alternatives. These constraints describe the problem independently
+of implementation choices such as Bluetooth, MDS, photos per batch, vote
+thresholds, or software stack. Chapter~\ref{ch:methodology} develops the
+engineering specifications and proposed performance targets.
+
+\begingroup\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{@{}P{0.9cm}P{7.1cm}P{7.1cm}@{}}
+\caption{Constraints to apply before selecting or refining a protocol.}\label{tab:must-mustnot}\\
+\toprule ID & Must & Must not\\\midrule\endfirsthead
+\toprule ID & Must & Must not\\\midrule\endhead
+C1 & Establish evidence of the registered person's physical presence in the session. & Treat an account submission, occupied seat, QR code, or detected/lent phone as sufficient identity evidence.\\
+C2 & Target recurrent in-person meetings, allowing familiarity and repeated observations to develop. & Base the main claim on a one-off event or assume an established visual familiarity on the first encounter.\\
+C3 & Use a sufficiently large and diverse witness pool; evaluate coordinated false reports and isolated cliques. & Assume all participants are honest, or claim that large $n$ alone eliminates collusion.\\
+C4 & Remain non-invasive: use ordinary human recognition and only justified, controlled identity data. & Require automated face/fingerprint scans, bodily identifiers, audio capture, or live-video surveillance.\\
+C5 & Fit the ongoing meeting through brief, silent on-device responses and ordinary visual observation. & Require standing, hand-raising, gestures, speaking, approaching others, showing a challenge to someone, or changing seats.\\
+C6 & Support freely chosen positions and relative reconstruction without prior classroom-shape input. & Require a known seat grid, fixed room layout, or physical rearrangement as the primary algorithm's input.\\
+C7 & Infer who is attending from evidence; an authorized enrollment roster may be used. & Assume a correct initial attendee list or infer a person's absence solely from a missing Bluetooth observation.\\
+C8 & Allow uncertainty, insufficient visibility, conflicting evidence, and organizer review. & Equate ``not seen'' with ``absent,'' force guessing, or penalize a single uncertain/incorrect peer response automatically.\\
+C9 & Limit collection to the attendance purpose and session; restrict access to photos, mappings, and response history. & Require continuous tracking between meetings or expose individual peer answers to other participants.\\
+C10 & Keep participant effort bounded and evaluate feasibility on available commodity devices. & Let repeated follow-up grow without a workload limit or require dedicated biometric/ranging infrastructure for the baseline.\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Earlier raise-hand and live-action ideas remain historical, excluded alternatives.
+Chapter~\ref{ch:constraints} expands the practical implementation constraints.

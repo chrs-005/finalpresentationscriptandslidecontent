@@ -1,0 +1,29 @@
+# Build products and local tools
+tmp/
+build/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+*.nav
+*.snm
+
+# Conversation exports remain local research inputs.
+Conv.txt
+handoff.txt
+
+# The reviewed PDF is explicitly versioned in output/pdf/.
+/main.pdf
+/output/pdf/main.pdf
+__pycache__/
+*.pyc

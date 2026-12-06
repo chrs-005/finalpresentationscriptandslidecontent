@@ -1,0 +1,25 @@
+\chapter{List of Resources and Engineering Tools Needed}
+\label{app:resources}
+\begingroup\small
+\begin{longtable}{@{}P{3.1cm}P{6cm}P{6cm}@{}}
+\caption{Resources, present status, and planned learning or procurement.}\\
+\toprule Resource & Purpose and status & Learning/procurement status\\\midrule\endfirsthead
+\toprule Resource & Purpose and status & Learning/procurement status\\\midrule\endhead
+Bluetooth smartphones & Two iPhones used in the reported pilot/dry run; exact models and OS versions still to record & Inventory required; verify API and foreground behavior on each supported OS.\\
+Classroom and measured seat plan & Controlled radio and recognition experiments & Room access and experimental sessions to arrange; measure reference separations.\\
+Bluetooth client/tool & Advertising, scanning, timestamped RSSI export & Python/\texttt{bleak} laptop scanner and LightBlue phone app used for preliminary tests; archive versions and collection settings.\\
+Analysis environment & Parse logs and compare proximity/MDS baselines & Python with NumPy/SciPy/scikit-learn is a proposed analysis stack; learn calibration and missing-data handling.\\
+Mobile UI framework & Registered-photo tasks and uncertainty responses & Flutter was an early candidate; confirm compatibility with the radio client before adoption.\\
+Session service/database & Assignments, identity mapping, observations, and decisions & FastAPI/PostgreSQL were early candidates; final stack not established.\\
+Instructor view & Open sessions, inspect evidence, resolve pending cases & A simple web view is sufficient for the first prototype; React was an early candidate.\\
+Profile-photo source & Recognition prompts & Moodle photos proposed on 27 October; reuse permission and photo quality rules remain to establish.\\
+Development host/network & Local prototype service and collection & Use available equipment where possible; hosting capacity and budget are undocumented.\\
+Version control and LaTeX & Reproducible implementation and project reporting & Git repository connected; this report is maintained as modular LaTeX.\\
+Ground-truth records & Independent attendance labels and controlled scenarios & Instructor-observed truth and a secure experimental log to prepare.\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+The baseline uses existing phones and laptops. Any additional equipment and
+associated costs will be identified after the device inventory and test design
+are finalized.

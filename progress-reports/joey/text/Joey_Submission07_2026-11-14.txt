@@ -1,0 +1,36 @@
+American University of Beirut                     Date:
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk              11/14/2026
+Weekly Progress Report – Submitted per Student
+
+Name:
+
+Joey Saade
+
+Group Members Name:
+
+ Christophe El Chabab, Tatiana Nohra, Joey Saade
+
+Total time in hours spent on the project during this week:
+
+List your personal contribution to the project during this week:
+
+ Helped coordinate the live classroom Bluetooth test held on Friday, November 13. Prepared and reviewed the
+ student instructions for iOS (LightBlue) and Android (nRF Connect), including BLE advertising, seat identifiers, and
+ BLE Sniffer CSV export. Supported communication of the testing procedure ahead of class to reduce setup delays.
+ Reviewed the initial Bluetooth data-collection approach and discussed how noisy RSSI readings affect seating
+ reconstruction and proximity verification. Participated in team discussions on non-adaptive peer-verification quizzes,
+ cross-checking answers, and identifying unreliable responses.
+
+List your planned personal contribution to the project for the next week:
+
+ Research ways to evaluate the reliability of peer attendance verification, including cross-verification between
+ students, detecting random or inconsistent answers, and measuring attendance accuracy. Define useful evaluation
+ metrics and test scenarios for the non-adaptive verification protocol. Review how Bluetooth-based proximity
+ estimates can inform the selection of peers for verification. Coordinate with teammates to review the classroom test
+ findings and prepare for the next protocol-testing phase (target: November 17).
+
+As of today, the teamwork within my group is:
+
+Excellent  Good  Ok                               Deteriorating  Poor
+

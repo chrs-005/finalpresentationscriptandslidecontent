@@ -1,0 +1,160 @@
+% Generated from original PDF field values by scripts/prepare_minutes.py.
+
+\clearpage
+\section{25 September 2026}
+\begingroup\footnotesize
+\textbf{Student brainstorm}\par
+\noindent\begin{tabularx}{\textwidth}{@{}P{2.1cm}YP{2cm}Y@{}}
+Meeting \# & 1 & Time & 4:00 pm\\
+Duration & 1 h & Called by & Students\\
+\end{tabularx}
+\textbf{Minutes taker:} Tatiana Nohra\par
+\textbf{Attendees:} Tatiana Nohra, Christophe El Chabab, Joey Saade (brainstorm; advisor Prof. Louay Bazzi not present)\par
+\subsection*{Main discussions}
+- Scope: non-intrusive attendance app based on social proof, where no student can check in on behalf of another. - Threat model: proxy sign-in, QR/code relay, phone lending, GPS spoofing, Bluetooth relay, forged apps, collusion rings. - Core protocol: passive Bluetooth (BLE) proximity graph - instructor phone as rotating anchor, mutual peer observations, at least 3 distinct attesters per student - plus a random peer handshake for human validation. - Anti-fraud: biometric-gated signing keys, one device per student, twin-device detection, Play Integrity / App Attest. - Platform: web ruled out (browsers cannot broadcast BLE); Flutter mobile app, FastAPI + PostgreSQL, React dashboard. - Evaluation: BLE feasibility test, scripted attacks, simulation, real-class pilot, formal bound on collusion.
+\subsection*{Conclusions}
+- Adopt the two-layer social proof-of-presence design as the proposal to present to Prof. Bazzi. - Build a cross-platform Flutter app, Android first; iOS needs the app open \textasciitilde{}30 s at the start of class. - Draft timeline: working MVP by mid-November, lab attack tests before the end of the fall term, pilot in spring. - Tentative roles: mobile \& radio / backend \& graph / security \& evaluation - to be confirmed after advisor meeting. - No development starts until Prof. Bazzi approves the direction on Tuesday 29/09/2026; a list of open questions for him was prepared.
+\subsection*{Assigned tasks}
+\begin{longtable}{@{}P{8.7cm}P{3.4cm}P{2.6cm}@{}}
+\toprule Task & Student(s) & Deadline\\\midrule\endhead
+No advisor tasks (advisor absent). Team task: finalize technical plan and open questions for Prof. Bazzi & Tatiana Nohra & 29/09/2026\\
+Review the technical plan and prepare feedback and questions for the advisor meeting & Christophe El Chabab & 29/09/2026\\
+Review the technical plan and prepare feedback and questions for the advisor meeting & Joey Saade & 29/09/2026\\
+Present the plan to Prof. Bazzi and obtain approval of the project direction & All & 29/09/2026\\
+\bottomrule\end{longtable}
+\endgroup
+\clearpage
+\section{30 September 2026}
+\begingroup\footnotesize
+\textbf{Problem constraints}\par
+\noindent\begin{tabularx}{\textwidth}{@{}P{2.1cm}YP{2cm}Y@{}}
+Meeting \# & 2 & Time & 10:30 am\\
+Duration & 45 min & Called by & Advisor\\
+\end{tabularx}
+\textbf{Minutes taker:} Tatiana Nohra\par
+\textbf{Attendees:} Louay Bazzi, Tatiana Nohra, Christophe El Chabab, Joey Saade\par
+\subsection*{Main discussions}
+Constraints for the attendance system: it must be non-invasive, and it should verify actual presence rather than credentials. It must detect a person who gives their phone to someone else, or who sends someone to attend on their behalf.
+
+Collusion: in a small weekly meeting (e.g. 5 people), the attendees may become friends and four could cover for the fifth, so the design cannot rely on others noticing. The target is large scale, where statistical confidence in low-probability events becomes meaningful with enough attendees.
+
+Limits of a counting-based approach: it only verifies a unique device with a credential. A more sophisticated approach is needed that uses recurrence and human behavior (people build familiarity and confidence through repeated interaction).
+
+Idea discussed: instead of asking people to prove they are present, give them incentives to interact with others and verify that others are present, which indirectly verifies their own presence.
+\subsection*{Conclusions}
+The problem is still open-ended, and the group expects to converge on a solution over time.
+
+Current direction: an approach based on actual interaction between people (peer verification repeated across meetings), not on counting.
+
+Step one is a literature survey to check whether related work already considers this kind of interaction-based presence verification.
+\subsection*{Assigned tasks}
+\begin{longtable}{@{}P{8.7cm}P{3.4cm}P{2.6cm}@{}}
+\toprule Task & Student(s) & Deadline\\\midrule\endhead
+Literature survey on related work: does prior work consider presence verification based on interaction between people? & Tatiana Nohra, Christophe El Chabab, Joey Saade & Tuesday 10/6/26\\
+\bottomrule\end{longtable}
+\endgroup
+\clearpage
+\section{6 October 2026}
+\begingroup\footnotesize
+\textbf{Social protocol exploration}\par
+\noindent\begin{tabularx}{\textwidth}{@{}P{2.1cm}YP{2cm}Y@{}}
+Meeting \# & 3 & Time & 10:35 am\\
+Duration & 1 hour & Called by & Advisor\\
+\end{tabularx}
+\textbf{Minutes taker:} Tatiana Nohra\par
+\textbf{Attendees:} Louay Bazzi, Tatiana Nohra, Christophe El Chabab, Joey Saade\par
+\subsection*{Main discussions}
+Brainstorming on the base protocol. Guiding principle: do not assume an initial attendee list. The list should be recoverable afterwards from what attendees say about each other (like a new school, where after a month everyone knows who was present). Overlapping groups make collusion harder than isolated cliques.
+
+Idea (raise-hand protocol): attendees are paired. One raises a hand with a number; the paired attendee confirms they see that person and gives their name. Position questions (row, who is nearby) were also suggested.
+
+Concerns: neighbors can vouch for a missing friend, so assignment should be random; random pairing fails when attendees do not know each other; at AUB everyone knows each other, so few would report a friend; one person could hold two phones; lying is always possible.
+
+Search direction: look for work where identity is verified from sensory information perceived by other attendees. Other applications mentioned: work meeting rooms (\textasciitilde{}20 people), conferences and events, banking.
+\subsection*{Conclusions}
+Start working toward one base protocol to refine and analyze mathematically, iterating through debate (two members act as devil's advocate against the third's idea). The raise-hand peer confirmation idea is a promising start, with open issues: neighbor collusion, strangers, and familiar groups.
+
+For the next meeting: more literature, more brainstorming, and a concrete application other than classroom attendance. The group will meet this week and update Louay at the next meeting.
+\subsection*{Assigned tasks}
+\begin{longtable}{@{}P{8.7cm}P{3.4cm}P{2.6cm}@{}}
+\toprule Task & Student(s) & Deadline\\\midrule\endhead
+More literature: work where identity is verified from information perceived by other attendees & Tatiana Nohra, Christophe El Chabab, Joey Saade & Next meeting\\
+Find a concrete application other than classroom attendance & Tatiana Nohra, Christophe El Chabab, Joey Saade & Next meeting\\
+Literature on how social identity is established in a social context & Tatiana Nohra, Christophe El Chabab, Joey Saade & Next meeting\\
+Brainstorm and debate a base protocol (devil's advocate); meet this week & Tatiana Nohra, Christophe El Chabab, Joey Saade & Next meeting\\
+\bottomrule\end{longtable}
+\endgroup
+\clearpage
+\section{13 October 2026}
+\begingroup\footnotesize
+\textbf{Bluetooth and photo verification}\par
+\noindent\begin{tabularx}{\textwidth}{@{}P{2.1cm}YP{2cm}Y@{}}
+Meeting \# & 4 & Time & 10:30 am\\
+Duration & 1 h & Called by & Advisor\\
+\end{tabularx}
+\textbf{Minutes taker:} Christophe El Chabab\par
+\textbf{Attendees:} Tatiana Nohra, Christophe El Chabab, Joey Saade, Prof. Louay Bazzi\par
+\subsection*{Main discussions}
+Discussed and refined the proposed Bluetooth-based attendance verification approach. Agreed to use Bluetooth to detect nearby participants and display their registered images to nearby peers. Discussed using human visual recognition to confirm that the detected device is actually being carried by its registered owner. Reviewed the limitations of device-only proximity verification and the need to combine Bluetooth with social/peer verification. Discussed technical feasibility, privacy, Bluetooth range, security risks, and possible false confirmations. Defined the main research directions and tasks for the following week.
+\subsection*{Conclusions}
+The team agreed to continue with an initial protocol combining Bluetooth proximity detection with peer-based visual identity verification. Bluetooth will establish that registered devices are nearby, while users will confirm the identity of nearby participants using their displayed profile images. Further research is required to determine the appropriate Bluetooth implementation, peer-selection mechanism, privacy requirements, and defenses against collusion, phone sharing, spoofing, and false verification.
+\subsection*{Assigned tasks}
+\begin{longtable}{@{}P{8.7cm}P{3.4cm}P{2.6cm}@{}}
+\toprule Task & Student(s) & Deadline\\\midrule\endhead
+Conduct technical research on Bluetooth discovery, range, communication, device identification, and develop the initial Bluetooth-based protocol flow. & Tatiana Nohra & 18/10/2026\\
+Research the security threats of the proposed approach, including Bluetooth spoofing, relay attacks, phone sharing, collusion, and false peer confirmations. & Christophe El Chabab & 20/10/2026\\
+Research existing social verification, peer attestation, and human-based identity verification approaches. & Joey Saade & 20/10/2026\\
+\bottomrule\end{longtable}
+\endgroup
+\clearpage
+\section{20 October 2026}
+\begingroup\footnotesize
+\textbf{Pilot and graph reconstruction}\par
+\noindent\begin{tabularx}{\textwidth}{@{}P{2.1cm}YP{2cm}Y@{}}
+Meeting \# & 5 & Time & 10:35 am\\
+Duration & 1 hour & Called by & Advisor\\
+\end{tabularx}
+\textbf{Minutes taker:} Tatiana Nohra\par
+\textbf{Attendees:} Louay Bazzi, Tatiana Nohra, Christophe El Chabab, Joey Saade\par
+\subsection*{Main discussions}
+Bluetooth pilot results: we presented the Bluetooth tests we ran (signal strength heard from each seat around the broadcasting phone).
+
+Graph reconstruction: Prof. Bazzi asked us to keep researching how Bluetooth can be used to reconstruct the layout of the class and how people are seated. There should be existing technology that does this from the relationships between signal strengths and the inferred distances between phones.
+
+Protocol: the protocol we previously proposed needs to be refined, and we need ways to test it.
+\subsection*{Conclusions}
+Continue the Bluetooth work, focusing on graph reconstruction: find existing methods that rebuild the seating layout from signal strengths and inferred distances, and study how signal strength relates to distance in our own data.
+
+In parallel, refine the previously proposed protocol and design ways to test it. Present progress at the next meeting.
+\subsection*{Assigned tasks}
+\begin{longtable}{@{}P{8.7cm}P{3.4cm}P{2.6cm}@{}}
+\toprule Task & Student(s) & Deadline\\\midrule\endhead
+Research existing technologies that use Bluetooth to reconstruct the class layout and seating (graph reconstruction) & Tatiana Nohra & Next meeting\\
+Study how Bluetooth signal strength relates to distance, using our test data & Tatiana Nohra & Next meeting\\
+Refine the previously proposed protocol & Christophe El Chabab, Joey Saade & Next meeting\\
+Find ways to test the protocol & Christophe El Chabab, Joey Saade & Next meeting\\
+\bottomrule\end{longtable}
+\endgroup
+\clearpage
+\section{27 October 2026}
+\begingroup\footnotesize
+\textbf{Updated protocol and class test}\par
+\noindent\begin{tabularx}{\textwidth}{@{}P{2.1cm}YP{2cm}Y@{}}
+Meeting \# & 6 & Time & 10:35 am\\
+Duration & 1 hour & Called by & Advisor\\
+\end{tabularx}
+\textbf{Minutes taker:} Tatiana Nohra\par
+\textbf{Attendees:} Louay Bazzi, Tatiana Nohra, Christophe El Chabab, Joey Saade\par
+\subsection*{Main discussions}
+Updated protocol: we presented it to Prof. Bazzi. Each student has a Moodle profile picture. Students enter, sit anywhere and turn on Bluetooth. A graph reconstruction algorithm (MDS, robust quadrilaterals or another, based on last week's research) then rebuilds the seating. Prof. Bazzi confirmed it must work for any seating layout: the class shape is not an input. Peer questions, two options: (1) CAPTCHA style: each student sees 9 photos and marks who is present. Moodle photos of students who appear in no Bluetooth connection are added as decoys, to catch students who mark everyone. (2) One by one: "Is this student present?". If two students' answers contradict, both get specific follow-up questions (e.g. "Where is this student compared to you?"). Contradicting positions lead to a warning. Cross-checking: reliable pairs, where two students confirm each other (mainly for MDS), and groups of 4 students confirming one student's position (robust quadrilaterals). Having many Bluetooth links per student lets good signals make up for noisy ones. Open questions: how to warn students; what a student should do if they genuinely cannot see someone; how to reduce errors; how to stay fair to students who are really present; what happens if the system picks the wrong side of a conflict. Bluetooth test: Prof. Bazzi asked us to run a detailed test in one of his classes with many students.
+\subsection*{Conclusions}
+Prepare a detailed, low-friction Bluetooth test to run in one of Prof. Bazzi's classes next week. Decide whether students install an app, use their laptops, or another option. The test must give usable data on how far we can rely on Bluetooth. Make the Bluetooth part of the protocol more specific and choose the reconstruction algorithm (MDS, robust quadrilaterals or other). Research methods that combine many noisy Bluetooth signals and peer answers vouching for the same student. The seating reconstruction must not depend on the class shape. Work out answers to the open questions (warnings, errors, fairness, conflicting answers) and present them at the next meeting.
+\subsection*{Assigned tasks}
+\begin{longtable}{@{}P{8.7cm}P{3.4cm}P{2.6cm}@{}}
+\toprule Task & Student(s) & Deadline\\\midrule\endhead
+Prepare a full, detailed Bluetooth test to run in one of Prof. Bazzi's classes (low friction: app, laptops or other option) & Tatiana Nohra & Next week (in class)\\
+Research reconstruction algorithms that combine many noisy Bluetooth signals and answers (MDS, robust quadrilaterals, others) & Tatiana Nohra & Next meeting\\
+Specify the full protocol step by step: Bluetooth part, CAPTCHA vs one-by-one questions, follow-up questions & Christophe El Chabab, Joey Saade & Next meeting\\
+Answer the open questions: warnings, students who cannot see someone, errors, fairness, conflicting answers & Christophe El Chabab, Joey Saade & Next meeting\\
+\bottomrule\end{longtable}
+\endgroup

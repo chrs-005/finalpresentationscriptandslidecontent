@@ -1,0 +1,39 @@
+American University of Beirut                   Date:          Submission 9
+EECE 501 – Final Year Project                    27/11/26
+Course Coordinator – Dr. Youssef Tawk
+Weekly Progress Report – Submitted per Student
+
+Name:
+Joey Saade
+
+Group Members Name:
+Tatiana Nohra, Christophe El Chabab
+
+Total time in hours spent on the project during this week: 5
+
+List your personal contribution to the project during this week:
+
+ - Reviewed the updates from the November 25 meeting to catch up on the new direction of our Bluetooth
+ attendance verification work.
+ - Focused on understanding how the existing RSSI-based reconstruction can be treated as a parameter estimation
+ problem, rather than simply selecting the best-performing algorithm.
+ - Looked into the differences between estimation-based methods and graph embedding, particularly how noise and
+ device-specific offsets affect the recovered positions.
+ - Considered how the revised Bluetooth scope fits into our peer-verification protocol and what needs to be
+ validated before moving to the behavioral component next semester.
+
+List your planned personal contribution to the project for the next week:
+
+ - Deepen my literature review of maximum likelihood estimation, least squares, and convex versus non-convex
+ localization methods.
+ - Investigate graph embedding and spectral approaches, with emphasis on preserving relative proximity under
+ noisy measurements.
+ - Contribute to the synthetic dataset design by defining known phone layouts, realistic RSSI noise and device
+ offsets, and suitable comparison metrics.
+ - Help prepare the final presentation by explaining our revised problem formulation, existing results, limitations,
+ and next steps.
+
+As of today, the teamwork within my group is:
+
+3 Excellent  Good                    Ok         Deteriorating  Poor
+

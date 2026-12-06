@@ -1,0 +1,47 @@
+American University of Beirut
+EECE 501 - Final Year Project
+
+Course Coordinator - Dr. Youssef Tawk
+Weekly Progress Report - Submitted per Student
+
+Name:                                                             Date:
+  Joey Saade                                                        24/10/2026
+
+Group Members Name:
+  Joey Saade, Tatiana Nohra, Christophe El Chabab
+
+Total time in hours spent on the project during this week:
+
+                                                                                2 hours
+
+List your personal contribution to the project during this week:
+
+- Participated in the advisor meeting on October 20 and the discussion of the team's Bluetooth pilot
+   results, including signal strengths measured at different classroom seats.
+
+- Discussed the need to refine the proposed attendance verification protocol and establish practical ways
+   to evaluate it.
+
+- Reviewed the advisor's feedback on using Bluetooth signal strengths and inferred distances to
+   reconstruct classroom seating relationships.
+
+- Clarified the next steps with Christophe: refine the proposed protocol and identify ways to test it,
+   alongside Tatiana's Bluetooth research.
+
+List your planned personal contribution to the project for the next week:
+
+  - Work with Christophe to refine the previously proposed protocol, clarifying its steps, peer confirmation
+      process and handling of uncertain or conflicting evidence.
+
+  - Design test scenarios covering genuine attendance, absent students, phone sharing and dishonest peer
+      confirmations.
+
+  - Define evaluation criteria such as false acceptance, false rejection, completion time and usability; outline
+      a small classroom test procedure.
+
+  - Coordinate with Tatiana to assess how Bluetooth findings could support the protocol, and present
+      progress at the next advisor meeting.
+
+As of today, the teamwork within my group is:
+  [X] Excellent [ ] Good [ ] Ok [ ] Deteriorating [ ] Poor
+

@@ -1,0 +1,43 @@
+American University of Beirut                   Date:
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk             24/09/2026
+Weekly Progress Report – Submitted per Student
+
+Name:
+  Joey Saade
+
+Group Members Name:
+  Joey Saade, Tatiana Nohra, Christophe El Chabab
+
+Total time in hours spent on the project during this week: 2 hours
+
+List your personal contribution to the project during this week:
+
+  - Participated in the first team brainstorm on 25/09/2026 (1 hour) to discuss the
+  scope of the Privacy Preserving Presence Verification project.
+
+  - Contributed to the discussion of proxy attendance, phone lending and collusion,
+  and the proposed use of BLE proximity observations with a random peer handshake.
+
+  - Discussed the proposed platform, feasibility tests and next steps to present to Prof.
+  Louay Bazzi. The project direction and individual roles remain subject to advisor
+  approval.
+
+List your planned personal contribution to the project for the next week:
+
+  - Review the technical plan and prepare feedback and questions for the advisor
+  meeting on 29/09/2026.
+
+  - Meet with Prof. Louay Bazzi and the team to discuss the proposed approach, clarify
+  privacy and security constraints, and obtain approval of the project direction.
+
+  - Help revise the plan and confirm individual responsibilities based on the advisor's
+  feedback.
+
+  - Once approved, contribute to the literature review and preparation of the BLE
+  feasibility test on Android and iPhone devices.
+
+As of today, the teamwork within my group is:
+
+Excellent  Good  Ok                             Deteriorating  Poor
+

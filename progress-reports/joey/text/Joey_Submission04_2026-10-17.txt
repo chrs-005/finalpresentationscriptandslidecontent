@@ -1,0 +1,43 @@
+American University of Beirut
+EECE 501 - Final Year Project
+Course Coordinator - Dr. Youssef Tawk
+Weekly Progress Report - Submitted per Student
+
+Name:                                              Date:
+  Joey Saade                                         17/10/2026
+
+Group Members Name:
+  Joey Saade, Tatiana Nohra, Christophe El Chabab
+
+Total time in hours spent on the project during this week: 2 hours
+List your personal contribution to the project during this week:
+
+- Participated in the advisor meeting and team discussion to refine the Bluetooth-based attendance verification
+approach.
+
+- Contributed to discussing how nearby peers could use registered profile images to visually confirm the identity
+of the person carrying each detected device.
+
+- Discussed the limitations of device-only proximity checks and the need to combine Bluetooth detection with
+human identity verification.
+
+- Helped identify open questions involving privacy, peer selection, phone sharing, collusion and false
+confirmations, and clarify the next research direction.
+
+List your planned personal contribution to the project for the next week:
+
+  - Research existing social verification, peer attestation and human-based identity verification approaches, as
+  assigned by Prof. Louay Bazzi (deadline: 20/10/2026).
+
+  - Compare how these approaches select verifiers, establish identity and handle unfamiliar participants or
+  dishonest peer confirmations.
+
+  - Identify privacy requirements for displaying registered profile images and collecting peer confirmations.
+
+  - Summarize relevant findings and propose how they could support the initial Bluetooth-plus-peer-verification
+  protocol for discussion with the team.
+
+As of today, the teamwork within my group is:
+
+✓ Excellent  Good  Ok                              Deteriorating    Poor
+

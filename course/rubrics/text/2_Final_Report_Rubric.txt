@@ -1,0 +1,191 @@
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Rubric for the Fall Semester Report
+Graded on a Group Basis
+
+Key Performance Indicator  Description               Exemplary (95-86)            Accomplished (85-76) Developing (75-66) Beginning (65-55)
+
+  Executive Summary           Project motivation     All criteria included        Most criteria included     Few criteria included  Lacks most items
+            [2%]             Problem definition      All criteria included        Most criteria included     Few criteria included  Lacks most items
+                                                     All criteria included        Most criteria included     Few criteria included  Lacks most items
+Identification of Project          constraints       All criteria included        Most criteria included     Few criteria included  Lacks most items
+ Needs and Motivation         solution approach      All criteria included        Most criteria included     Few criteria included  Lacks most items
+                           Progress accomplished
+                                                        Clearly argued            Argued                     Weak support           Not argued
+                           Problem statement and
+                              supporting factual
+
+                            evidence (references)
+
+           [4%]            Needs identified          All                          Some                       Few                    No needs
+    Requirements,
+  Specifications and          Requirements and                     All                        Most                     Some                    Few
+      Deliverables             Specifications are
+                            included and detailed      Technical and formal        Technical and formal                Some                 Informal
+           [6%]                                                language                       Most                     Some                    Few
+                           Language used for most                  All
+Technical Constraints            specifications                                     Several are included,    Few are included and   Very limited, most are
+           [2%]                                      Comprehesive, most are       Several are detailed and   only few are detailed     NOT detailed nor
+                            Deliverables included     detailed and described                                                            described with
+                                                     with sufficient specificity       described with          or described with           specificity
+                                 List of realistic                                sufficient specificity as         specificity
+                             constraints, detailed,        as appropriate
+                                                                                         appropriate
+                                   specificity
+                           Example: the execution
+                            time of the algorithm
+
+                              should be less than
+                              1msec for real time
+                              operation. Not just
+                           saying algorithm should
+
+                                      be fast
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Rubric for the Fall Semester Report
+Graded on a Group Basis
+
+Key Performance Indicator  Description                Exemplary (95-86)            Accomplished (85-76) Developing (75-66) Beginning (65-55)
+
+Non-technical Constraints        List of realistic    Comprehesive, most are         Several are included,    Few are included and   Very limited, most are
+              [2%]           constraints, detailed,    detailed and described      Several are detailed and   only few are detailed     NOT detailed nor
+                                                      with sufficient specificity                                                        described with
+                                    specificity                                         described with          or described with           specificity
+                            For example: the bill of        as appropriate         sufficient specificity as         specificity
+                             materials required to
+                                                                                          appropriate
+                               build the product
+                           designed in this project
+                           must cost less than $300
+                            when purchased over
+                           the counter in Beirut, at
+
+                              the time of project
+                             completion. Not just
+
+                                saying low cost.
+
+      Research and             Information and        A great deal                 Some information           Very little            The literature review
+Information gathering      literature are collected                                                                                    is not acceptable.
+
+                                and organized
+
+           [5%]               Organization and            Good                     Limited                    Limited organization   The literature review
+                            analysis of literature    A great deal                   Some                                              is not acceptable.
+   Use Engineering                                                                 Not clear
+Judgment to Interpret          Information and            Clear                                               Very little            No interpretation
+                                 literature are
+  Literature Review               interpreted                                                                 No                     Differentiation is not
+           [5%]                                                                                                                                clear
+                           Differentiation from the
+                                   literature
+
+Standards                  Engineering standards            Appropriate,               Some relevant              Many relevant      Standards not listed
+   [2%]                                                comprehensive and           standards are missing      standars are missing
+                                                      relevant to the project
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Rubric for the Fall Semester Report
+Graded on a Group Basis
+
+Key Performance Indicator  Description                 Exemplary (95-86)           Accomplished (85-76) Developing (75-66) Beginning (65-55)
+
+   Design Alternatives                                  Sufficient alternatives    Some alternatives were   Limited alternatives  No alternatives were
+                                                       were considered for the        considered for the    were considered for     considered for the
+            [15%]                                      overall design and for all                             the overall design
+                                                       relevant components of       overall design and for                        overall design and for
+      Make Informed                                                                      some relevant         and for very few     components of the
+Judgments about Design                                         the design.                                  relevant components            design.
+                                                                                      components of the                            No design decisions
+          Decisions                                                                          design.             of the design.      were taken with
+                                                                                                                                   consideration to the
+            [10%]                                      All design decisions were   Some design decisions    Few design decisions     constraints and
+    Design Iterations                                  taken with consideration       were taken with          were taken with        specifications.
+
+             [5%]                                        to the constraints and     consideration to the    consideration to the   No design iterations
+                                                              specifications.          constraints and         constraints and
+        Preliminary                                                                     specifications          specifications.               No
+  Implementation and
+                           Design iterations           Comprehensive               Sufficient               Limited                           No
+           Testing                                                                                                                       Not listed
+                           Component and system        Thorough                          Described                   Some                 Lacking
+            [10%]           testing, evaluation and
+                           analysis of results, using                                    Developing         Not clear nor formal              No
+    List of Resources,     engineering judgements                                     Most included              Generic and
+ Timeline Planning and                                                                 Some details              incomplete
+                             to draw conclusions                                   Missing some details          Few details
+          Schedule
+                           Plan followed               Clear, detailed and formal                           Missing most details
+             [7%]
+                           List of Resources           Comprehensive and
+                                                       specific to the project
+
+                           Plan                        Detailed and appropriate
+
+                           Chart                       Developed and detailed
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Rubric for the Fall Semester Report
+Graded on a Group Basis
+
+Key Performance Indicator  Description               Exemplary (95-86)    Accomplished (85-76) Developing (75-66)     Beginning (65-55)
+                                                      Writing is free of
+Written Communication:         error in grammar,            Smooth          Writing is generally    Writing has some  Writing has many
+     Clarity of Writing        punctuation, and            Technical                free of
+             [5%]                                            logical                                Not consistently     Not technical
+                                     spelling                                 generally smooth            smooth           No logical
+Written Communication:                                         All                                                         No logical
+    Use of illustrations          Writing flow                            mostly technical logical  Mostly technical
+             [5%]                                              All                   Most                 Disjoint
+                                 Language used
+Written Communication:                                        High        most                      Most              Few
+      Content Quality        connection of points
+             [5%]                                                            most                    Few                 Few
+                           figures, graphs, charts,                       Sufficient                Little            Very little
+                               and drawings are
+
+                           accurate, clear, of good
+                               quality , enhance
+
+                            understanding of the
+                           text and consistent with
+
+                                     the text
+
+                            equations are accurate
+                           with a discussion about
+
+                                      usage
+
+                            Content displays deep
+                            understanding of the
+                              topic reflecting the
+                            quality of the written
+
+                                      report
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Rubric for the Fall Semester Report
+Graded on a Group Basis
+
+Key Performance Indicator  Description               Exemplary (95-86)  Accomplished (85-76) Developing (75-66) Beginning (65-55)
+                                                              High
+Written Communication:        Relevant technical                        Sufficient     Little            Very little
+     Technical Details      details are provided to  Technically sound
+             [5%]          allow other engineers to                     Some concerns  Several concerns  Major concerns
+                           understand the design,
+ Adopted Methodology         re-create the choices
+      consistent with       made and to duplicate
+
+ Engineering Judgment           the project in its
+             [5%]                    entirety
+
+                           Approach feasibility and
+                                   correctness
+

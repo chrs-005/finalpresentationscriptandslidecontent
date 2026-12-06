@@ -1,0 +1,309 @@
+\chapter{Progress Description}
+\label{ch:progress}
+\section{Progress to date}
+The team has developed the initial protocol, studied its security and
+verification rules, and begun testing Bluetooth behavior in a classroom.
+Table~\ref{tab:milestones} summarizes the main milestones. The following
+sections describe the alternatives considered, the pilot measurements, and
+the preliminary simulation.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Recorded milestones up to the reporting date.}
+\label{tab:milestones}
+\begin{tabularx}{\textwidth}{@{}P{2.4cm}YP{3cm}@{}}
+\toprule Date & Recorded activity or direction & Evidence/status\\\midrule
+25 Sep 2026 & Student brainstorm: threat model, two-layer proposal, possible mobile/backend stack & Proposal; advisor absent\\
+30 Sep 2026 & Advisor discussion: actual presence, phone lending, interaction rather than device counting & Problem constraints established\\
+6 Oct 2026 & Raise-hand and peer-recognition ideas; randomization, strangers, and collusion discussed & Base protocol still open\\
+13 Oct 2026 & Bluetooth plus registered photos adopted as the research direction & Research tasks assigned\\
+19 Oct 2026 & Bluetooth pilot, round 1: one broadcasting phone measured from 19 seats & Pilot summary and heatmap (Section~\ref{sec:pilot1})\\
+20 Oct 2026 & Pilot results presented; graph reconstruction and protocol testing requested & Advisor minutes\\
+26 Oct 2026 & Simulation comparing reconstruction methods under pilot-level noise & Simulation results (Section~\ref{sec:sim})\\
+27 Oct 2026 & Updated protocol presented; class-scale Bluetooth test requested & Advisor minutes\\
+30 Oct 2026 & Dry run of the no-app data-collection method with LightBlue and laptops & Observations (Section~\ref{sec:dryrun})\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The 27 October discussion added two important design considerations: a
+nine-photo multi-select alternative and reconstruction without known classroom
+shape. It also proposed decoys based on undetected phones. The latter is not
+sufficient ground truth: a missing radio observation does not establish that
+the student is absent. Chapter~\ref{ch:methodology} therefore requires
+independent control labels and preserves uncertainty when observations conflict.
+
+\section{Preliminary design alternatives}
+Alternatives are assessed against the must/must-not boundary in
+Section~\ref{sec:must-mustnot}. Building on the initial occupancy-reporting
+idea, the alternatives address person-level verification in recurrent meetings.
+The comparison includes early alternatives that were later ruled out by
+privacy or non-disruption requirements.
+\subsection{High-level alternatives}
+Self-reported forms and QR codes are convenient but can be forwarded or used by
+a proxy. Device-only GPS or Bluetooth approaches do not bind the observed phone
+to its owner. Automated biometrics were excluded from the working direction
+because the project prioritizes avoiding automated bodily identification.
+Purely social verification avoids radio dependence but creates difficulties in
+target selection, unfamiliar groups, and coverage. The hybrid direction seeks
+to use radio observations to choose plausible witnesses and human observation
+to supply the person-level evidence absent from a device-only approach.
+
+The hybrid approach addresses phone sharing while keeping the interaction
+silent and avoiding automated biometric matching. Its added value over
+proximity alone will be measured during protocol trials.
+
+\subsection{Human interaction alternatives}
+\begin{table}[htbp]
+\centering\small
+\caption{Interaction styles considered; selection remains provisional.}
+\label{tab:styles}
+\begin{tabularx}{\textwidth}{@{}P{2.8cm}YY@{}}
+\toprule Style & Operation & Main tradeoff\\\midrule
+A: Multi-select & Select visible people from $k$ photos & Brief task; selecting everyone is easy\\
+B: Individual quiz & Yes / Not seen / Unsure for each photo & Explicit uncertainty; repetitive answering\\
+F: Pairwise & Identify which of two candidates is visible & Direct comparison; still permits guessing\\
+G: Reverse identification & Observe a person, then match a photo & Active observation; unequal target coverage\\
+H: Free recall & Name people currently seen & Fewer photo prompts; assumes familiarity\\
+I: Mutual verification & Both members independently recognize each other & Reciprocal evidence; reciprocal collusion\\
+J: Live challenge (excluded) & Observe a fresh symbol or action in person & Violates C5 if it requires gestures, speech, movement, or showing a challenge; relay risk remains\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Direction questions, face-visibility awareness, clique-aware assignment, decoys,
+and adaptive follow-up are supporting features rather than separate interaction
+styles. Their effects should be tested individually before combining them.
+The individual quiz is proposed as the simplest baseline because each response
+has an explicit meaning. Multi-select is the first comparison interface; the
+other silent styles remain exploratory. Live-action challenges and earlier
+raise-hand ideas are excluded under C5; their presence in the meeting history
+does not make them current candidates.
+
+\subsection{Graph and platform alternatives}
+A neighborhood graph requires less geometric precision than an exact seat map
+and directly serves witness assignment. Metric, nonmetric, and weighted MDS
+have been explored in simulation, with physical validation still pending.
+A learned graph
+model would need a suitable dataset and validation across devices and rooms;
+it is not currently justified as the first implementation.
+
+Flutter, FastAPI, PostgreSQL, and a React dashboard were considered in the
+initial architecture discussion. The final application stack remains open.
+Current experiments use a Python scanner built on \texttt{bleak}, running on
+laptops, and LightBlue on phones (Section~\ref{sec:prelim}). These tools support
+radio testing while the attendance application is being specified.
+
+\section{Preliminary implementation and testing}
+\label{sec:prelim}
+Three preliminary investigations have been completed: a single-broadcaster
+radio pilot, a reconstruction simulation, and a dry run of the
+data-collection method planned for the class test. No attendance application
+has been built yet. The tests answer a narrower question first: how much
+can Bluetooth signal strength (RSSI) be relied on in a classroom?
+
+\subsection{Implemented measurement tools}
+\label{sec:tools}
+Three Python tools built on the \texttt{bleak} Bluetooth library are
+implemented and archived in \texttt{scripts/}. \texttt{ble\_scan.py} listens
+for a set time and logs each device's median and mean RSSI to a CSV; it
+produced the round 1 data. \texttt{check\_names.py} shows, for each nearby
+device, both the system device name and the advertised name, and confirmed in
+the dry run that laptops read the seat code typed in LightBlue.
+\texttt{ble\_class\_scan.py} records every reading (time, laptop seat, seat
+code, RSSI, address) from phones whose advertised name is a seat code, for the
+class test. Example: \texttt{python scripts/ble\_class\_scan.py B04} writes
+\texttt{class\_B04.csv}. These are measurement tools; the attendance
+application itself is not yet built.
+
+\subsection{Pilot, round 1: one phone, 19 seats (19 October)}
+\label{sec:pilot1}
+\textbf{Setup.} An iPhone broadcast from seat 4R2 of an AUB lecture hall with
+two blocks of three fixed seats separated by a 1.5\,m aisle. Seats and rows
+are about 0.5\,m apart (estimated, not measured with a tape). Two iPhones
+(Tatiana's and Christophe's) were used. A laptop running the
+team's Python scanner (\texttt{bleak}) listened for 10\,s in each of 19 seats,
+one seat at a time, over about 70 minutes. Each seat gave 19 to 75 readings.
+Figure~\ref{fig:heatmap} shows the average signal per seat.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{report-assets/figures/ble_heatmap_r1.png}
+\caption{Pilot round 1: average RSSI (dBm) heard at each seat from a phone
+broadcasting at 4R2. Darker is stronger. Dashed red marks the four real
+neighbors. Small text gives the weakest and strongest reading.}
+\label{fig:heatmap}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Pilot round 1: signal at the broadcaster's neighbors and across the aisle.}
+\label{tab:pilot1}
+\begin{tabularx}{\textwidth}{@{}P{1.6cm}P{4.2cm}P{2.2cm}Y@{}}
+\toprule Seat & Position relative to 4R2 & Average (dBm) & Note\\\midrule
+4R1 & Side neighbor & $-27.5$ & Loudest seat by far\\
+4R3 & Other side neighbor & $-41.0$ & Tied with several farther seats\\
+3R2 & In front & $-41.4$ & \\
+5R2 & Behind & $-48.7$ & Ranked 15th of 19\\
+4L1 & Across the aisle, about 2\,m & $-43.7$ & As loud as seats 1\,m away\\
+4L2 & Across the aisle & $-43.6$ & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Results.} Table~\ref{tab:pilot1} summarizes the key seats.
+\begin{itemize}
+\item The side neighbor was clearly identified: it was about 13\,dB louder
+than any other seat. Three of the four real neighbors were among the four
+loudest seats.
+\item The seat directly behind was missed (15th of 19), and seats across the
+aisle were as loud as seats 1\,m away.
+\item Readings swung by about 5\,dB on average within one seat while nothing
+moved. In seat 4R3 they ranged from $-49$ to $-13$\,dBm.
+\item The log-distance model
+$\mathrm{RSSI}(d) = A - 10\,\eta\log_{10}(d/1\,\mathrm{m})$ fits with $\eta = 0.9$ and
+$A = -45$\,dBm at 1\,m, with a typical miss of 4.7\,dB. Such a low $\eta$ means
+the fitted mean signal changes slowly with distance in this configuration.
+At $\eta = 0.9$, a 4\,dB error can make a neighbor at 0.5\,m appear about
+1.4\,m away.
+The rank correlation between loudness and distance was 0.42.
+\item The phone changed its Bluetooth address three times during the test.
+A stable address cannot therefore be assumed across the test. The collection
+method needs an explicit session identifier or a checked mapping for the
+identifiers each receiver actually exposes.
+\end{itemize}
+These results agree with published measurements. On a bus, changing only who
+held the phones moved readings by about 10\,dB, and signal barely depended on
+distance within 2\,m \cite{leith2020}.
+
+\textbf{Limits.} Only one row of the pairwise table was measured (one
+broadcaster). Seats were measured one after another rather than at the same
+time, and the listener was a laptop, not a phone. The seat spacing is an
+estimate; it will be measured with a tape during the class test. The raw
+per-seat readings (\texttt{data/pilot\_round1\_readings.csv}) and the fitting
+script (\texttt{scripts/fit\_pilot.py}) are archived with the report. They are
+a one-broadcaster sample, not an all-to-all calibration dataset.
+
+\subsection{Simulation of seating reconstruction}
+\label{sec:sim}
+A full physical test of every pairwise link is slow, so the reconstruction
+methods were first compared in simulation (\texttt{scripts/sim\_reconstruction.py};
+outputs in \texttt{data/sim\_results\_*.txt}). Students are placed at random on a
+grid of two blocks of three seats, five rows deep, with a 1.5\,m aisle. Each
+pair's signal follows the log-distance model plus about 3.5\,dB of per-link
+shadowing that does not average away, about 1.5\,dB of per-device offset, and
+5\,dB of reading noise averaged over 30 readings. Each setting is run 200 times.
+A noise-free run recovers every seat.
+
+\textbf{Metrics.} \emph{Close seats} of a phone are the seats touching it in the
+same block: sides, front, back, and diagonals; a seat across the aisle is never
+close. \emph{Close neighbors found} takes, for each phone, as many
+estimated-nearest phones as it has truly close phones and counts the share of
+truly close phones in that list, pooled over all phones. \emph{Recall@3} is the
+class-test metric of Section~\ref{sec:evaluation}: the share of occupied,
+directly adjacent seats (no diagonals) among each phone's three strongest
+peers, averaged over phones. Its noise-free ceiling is 95\% for 30 students,
+because a phone with four adjacent neighbors can list only three. \emph{Exact
+seat} and \emph{within one seat} snap the map to the seat grid (one phone per
+seat) and count phones placed in their true seat, or in their true seat or a
+touching one. The map's rotation, shift, and reflection are fitted either on
+three phones with known seats (realistic) or on all true positions (an
+optimistic upper bound).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Simulated reconstruction of 30 students at pilot-level noise.}
+\label{tab:sim}
+\begin{tabularx}{\textwidth}{@{}YP{3.4cm}P{3.4cm}@{}}
+\toprule Measure & Earlier assumption (0.6\,m seats, 0.9\,m rows; $\eta=1.6$) & Estimated spacing (0.5\,m seats and rows; $\eta=0.9$)\\\midrule
+Close neighbors found: rank by loudness & 65\% & 50\%\\
+Close neighbors found: plain MDS \cite{shang2003} & 41\% & 30\%\\
+Close neighbors found: weighted MDS \cite{costa2006} & 70\% & 46\%\\
+Recall@3: rank by loudness & 57\% & 39\%\\
+Recall@3: weighted MDS & 55\% & 31\%\\
+Weighted MDS + grid snap, 3 known seats: exact / within one seat & 30\% / 73\% & 8\% / 41\%\\
+Same, aligned on all true positions (upper bound) & 42\% / 89\% & 13\% / 55\%\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Results.} Table~\ref{tab:sim} gives both configurations. With the
+estimated 0.5\,m spacing, neighboring seats differ little in distance while the
+signal fades slowly ($\eta=0.9$), so every method degrades sharply: simulated
+recall@3 falls to 39\% for ranking by loudness and 31\% for weighted MDS, well
+below the provisional 80\% target. Weighted MDS still beats plain MDS, but no
+longer beats simple ranking. At half the noise, recall@3 rises to about 60\%;
+with 15 students it is higher, because fewer seats are occupied and each phone
+has fewer competing neighbors. Earlier summaries reported 70\% close neighbors
+and 88\% within one seat; those figures used the earlier spacing and the
+optimistic alignment on all true positions, and are superseded by
+Table~\ref{tab:sim}. Robust quadrilaterals \cite{moore2004} are a candidate
+for the next comparison.
+
+\textbf{Limits.} The noise is Gaussian and the calibration is assumed known.
+The noise magnitudes come from a single-broadcaster pilot, and the 0.5\,m
+spacing is an estimate. Grid snapping uses the known seat layout and is
+therefore a diagnostic, not the layout-free benchmark the advisor requested;
+ranking and unconstrained MDS are the layout-free results. None of these
+numbers is a measured classroom accuracy. The simulation's lesson for the
+protocol is that Bluetooth signal strength alone is unlikely to identify
+neighbors at seat scale, which supports using it only to choose plausible
+witnesses and to check claims. The class test will measure the real values.
+
+\subsection{Dry run of the class-test method (30 October)}
+\label{sec:dryrun}
+The class test aims to collect phone-to-phone readings using an existing app,
+avoiding custom-app development and distribution during this feasibility stage.
+The dry run checked whether LightBlue and the laptop scanner are
+enough. Two iPhones and one laptop were used.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Dry-run observations and their effect on the class test.}
+\label{tab:dryrun}
+\begin{tabularx}{\textwidth}{@{}YY@{}}
+\toprule Observation & Consequence for the test\\\midrule
+One iPhone can broadcast a named virtual device and scan at the same time & Phone-to-phone readings are possible with no custom app\\
+Laptops read the name typed in LightBlue (e.g.\ ``Marc''); other iPhones show only the phone's own name (``Marc's iPhone'') & Laptops identify phones by seat code; screenshots are matched through the phone name each student writes down\\
+A locked phone stops sending the name & Auto-lock off; app kept open on screen\\
+LightBlue's log records events only, not signal values & Phone readings are collected as screenshots of the scan list\\
+At 1\,m and at 2--3\,m the laptop read $-41$ and $-39$\,dBm & One link cannot separate these distances; many links must be combined\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:dryrun} lists the findings. The last row repeats the pilot's
+lesson: over short distances, posture and bodies move the signal as much as
+distance does. Phones will therefore lie flat on desks, screen up, for
+everyone.
+
+\section{Next implementation and test plan}
+\textbf{Class-scale Bluetooth test.} As requested on 27 October, the next step
+is a test in one of Prof.~Bazzi's classes with 30--40 students, mostly on
+iPhones. A sheet with a seat code (e.g.\ C07) is placed on every seat, so the
+code records where each phone was. Each student broadcasts their code from
+LightBlue, keeps the app open for 10 minutes while the lecture continues, and
+takes three screenshots of the scan list three minutes apart. Four to
+six laptops at known seats record every reading continuously. A Microsoft Form
+collects the screenshots, seat code, and the device name needed for matching.
+Consent is obtained before recording begins. Screenshots and the matching table
+may contain identifying device names; access must be restricted, analysis
+exports must use seat codes, and original images require a retention/deletion
+policy. A dry run with four phones precedes the test.
+
+\textbf{Analysis.} Screenshots are read automatically, phone names are matched
+to codes, and laptop and phone readings form one table of who heard whom and
+how loudly. Each method in Table~\ref{tab:sim}, plus robust quadrilaterals, is
+then scored against withheld ground-truth seats. The primary benchmark excludes
+seat-grid input; grid-snapped results are a separate diagnostic. The proposed
+neighborhood criterion is recall@3 as defined in Section~\ref{sec:evaluation}:
+the fraction of occupied adjacent seats recovered among the three strongest
+peers. The provisional target is 80\%. The simulation, scored with the same
+definition, gives 31--39\% at pilot-level noise with the estimated spacing
+(Table~\ref{tab:sim}); the class test will show whether real readings are
+better or worse.
+
+\textbf{In parallel.} Freeze the baseline protocol and implement assignment,
+response validation, and aggregation. Establish honest-user coverage before
+testing phone sharing, blind approval, and collusion. Appendix~\ref{app:schedule}
+gives staged milestones.

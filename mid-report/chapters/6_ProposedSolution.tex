@@ -1,0 +1,317 @@
+\chapter{Proposed Solution Methodology}
+\label{ch:methodology}
+\section{Architecture and roles}
+The working architecture applies to recurrent meetings; students and an
+instructor are the participant and organizer roles in the classroom pilot.
+The design constraints in Section~\ref{sec:must-mustnot} govern every variant.
+The architecture combines a mobile client with a central session
+service. The client obtains Bluetooth observations and presents recognition
+tasks. The service manages session identities, candidate neighborhoods,
+randomized assignments, and evidence aggregation. An instructor opens the
+session and handles unresolved cases. Registered photos provide recognition
+prompts; the system does not perform automatic face matching.
+
+Figure~\ref{fig:workflow} shows the proposed evidence flow. A device's
+participation makes it eligible for investigation, not automatically present.
+Authenticated channels and session-bound identifiers are proposed requirements;
+their implementation has not yet been demonstrated.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+ box/.style={draw=aubred,rounded corners,fill=lightblue,align=center,
+ text width=11.7cm,minimum height=0.85cm,font=\small},
+ arrow/.style={-{Latex[length=2.3mm]},thick},node distance=0.35cm]
+\node[box] (session) {Instructor opens a session; registered clients obtain temporary IDs};
+\node[box,below=of session] (ble) {Bluetooth observations: receiver, sender, RSSI, and time};
+\node[box,below=of ble] (graph) {Candidate proximity graph / optional relative layout};
+\node[box,below=of graph] (assign) {Coverage-aware randomized assignment of $k$ photos to each reviewer\\Optional independently known-absent control};
+\node[box,below=of assign] (human) {Reviewer observes the room and answers each prompt:\\Yes, I recognize them / I do not see them / Unsure};
+\node[box,below=of human] (aggregate) {Check session, distinct witnesses, credibility, and diversity; aggregate by target};
+\node[box,below=of aggregate] (decision) {Enough credible positive evidence: VERIFIED\\Otherwise: PENDING; additional evidence or instructor review};
+\foreach \a/\b in {session/ble,ble/graph,graph/assign,assign/human,human/aggregate,aggregate/decision}
+ \draw[arrow] (\a)--(\b);
+\end{tikzpicture}
+\caption{Proposed attendance workflow. Reviewer answers concern other students; the reviewer's own status is evaluated separately.}
+\label{fig:workflow}
+\end{figure}
+
+\section{Session protocol}
+The initial protocol will proceed as follows:
+\begin{enumerate}
+\item \textbf{Enrollment and session opening.} Associate an authorized account
+with its registered photo and a permitted client. Create a session identifier,
+start time, expiry time, and unpredictable assignment identifiers.
+\item \textbf{Discovery.} Clients advertise temporary identifiers and scan
+during a bounded collection window. They submit observations to the service.
+The service resolves its own issued identifiers and rejects expired data.
+\item \textbf{Neighborhood construction.} Aggregate repeated observations;
+retain missing links as missing; estimate candidate witness relationships.
+Keep observation quality separate from identity-verification status.
+\item \textbf{Assignment.} Randomize over eligible nearby reviewers, excluding
+self-reviews. Track incoming assignments for every target and outgoing workload
+for every reviewer. Prefer diverse witnesses where the graph permits.
+\item \textbf{Human observation.} Display a variable batch of $k$ photographs.
+The batch size depends on the interaction variant under evaluation. Each answer
+records reviewer, target, assignment, session, response, and timestamp.
+\item \textbf{Aggregation and follow-up.} Validate response freshness and
+uniqueness, then apply the decision rule below. Request more evidence for
+under-covered targets, within the session workload limit. Preserve pending
+cases for instructor review.
+\end{enumerate}
+
+The baseline interaction for the first implementation is the individual quiz
+with explicit uncertainty, proposed for comparison with multi-select using the
+same assignment and aggregation logic. Earlier discussions considered batches
+of three or four photos; the 27 October meeting also proposed a nine-photo
+multi-select screen. Thus $k$ remains a variable, and workload and coverage
+must be compared before selecting the final batch size and thresholds.
+
+\section{Attendance decision and assignment capacity}
+For target student $j$, let $W_j$ be the distinct eligible reviewers with usable
+Yes or Not-seen responses, $m_j=|W_j|$, and $Y_j$ the number of positive
+recognitions. An Unsure response or missing response does not count as a usable
+vote. Let $C_j$ indicate that the current credibility and witness-diversity
+policy is satisfied. The proposed rule is
+\begin{equation}
+\operatorname{Verified}(j)\iff
+m_j\geq m_{\min}\ \land\ Y_j\geq r\ \land\ C_j=1.
+\label{eq:decision}
+\end{equation}
+Otherwise the automated status remains pending. ``I do not see this person''
+means a failed current observation, not proof that the person is absent.
+A repeat response from the same reviewer must not create a second witness.
+The initial baseline to evaluate is $m_{\min}=3$ and $r=2$, subject to
+calibration. Distinct reviewers are not necessarily statistically independent.
+The first version of $C_j$ should be an explicit rule, such as allowing at most
+one response per reviewer and flagging repeated reciprocal assignments; it
+must not hide an unspecified trust score.
+
+The outgoing photo count $k$ differs from the incoming witness count $m_j$.
+If $n$ students each receive $k$ photos, and a batch contains one decoy with
+probability $\rho$, the expected number of genuine assignments is
+\begin{equation}
+\mathbb{E}[A_{\mathrm{genuine}}]=n(k-\rho).
+\label{eq:capacity}
+\end{equation}
+For the illustrative choice $k=3$, $\rho=0.25$, only $2.75$ genuine
+assignments per student are available on average. A single round cannot
+guarantee three distinct usable witnesses for every target. Unequal graph
+degrees, skipped answers, and duplicates further reduce coverage. The
+scheduler must reserve follow-up capacity, increase a batch size, or accept
+pending cases. Equation~\ref{eq:capacity} is a necessary capacity check, not
+a sufficient guarantee of a feasible assignment.
+
+\section{Controls, diversity, and security assumptions}
+Known-absent photo prompts are proposed controls for indiscriminate positive
+answering. Their truth must be established independently, for example by a
+controlled evaluation roster maintained by the instructor. A missing Bluetooth
+signal is insufficient evidence of absence. If trustworthy control labels are
+unavailable, the control mechanism should be disabled rather than manufacture
+ground truth.
+
+With independent batches, decoy probability $\rho$, and false-Yes probability
+$q$ on a decoy, the probability of at least one flagged control in $t$ batches is
+\begin{equation}
+P_{\mathrm{flag}}(t)=1-(1-\rho q)^t.
+\end{equation}
+This describes a flag, not proof of deliberate lying. Honest recognition errors
+also produce flags. A reviewer who recognizes the decoy mechanism may behave
+differently on controls and real targets. Controls should therefore support
+reviewer assessment without triggering an automatic disciplinary decision.
+
+Randomized assignments, reduced repeated pairings, and limits on reciprocal
+endorsements are candidate defenses against coordinated groups. Historical
+co-proximity can support assignment diversity but does not establish friendship
+or collusion. A uniform initialization is required when no history exists.
+Strict diversity exclusions can isolate legitimate students, so their effect on
+coverage must be measured. A fully colluding witness set remains an unresolved
+failure case. Session authentication limits account misuse but cannot itself
+prove that a compromised client reported genuine radio observations.
+
+\section{Bluetooth graph reconstruction}
+Let $R_{ij}(t)$ be the RSSI observed by receiver $i$ from transmitter $j$ at time
+$t$. Up to $n(n-1)$ directed pairs exist, but radio and operating-system limits
+may prevent complete coverage. The proposed data pipeline is:
+\begin{enumerate}
+\item Collect repeated, timestamped samples and record the device and seat
+configuration used for each trial.
+\item Aggregate samples within a fixed window, for example by a median, and
+record sample count and variability. Keep the directed measurements available.
+\item Compare reciprocal readings. Construct a symmetric dissimilarity only
+through a documented normalization rule; device asymmetry is not ignored.
+\item For a metric baseline, calibrate an RSSI-to-distance relation using
+measured separations. For a nonmetric baseline, test the stability of relative
+dissimilarity rankings without assuming distances in metres.
+\item Compare direct neighbor selection, metric MDS, nonmetric MDS, and
+weighted or robust fitting on the same held-out seating configurations.
+\end{enumerate}
+
+One possible metric model is
+\begin{equation}
+\widehat d_{ij}=d_0\,10^{(A-\overline R_{ij})/(10\eta)},
+\end{equation}
+where $A$ is calibrated RSSI at reference distance $d_0$ and $\eta$ is a fitted
+path-loss exponent. Section~\ref{sec:pilot1} reports a preliminary fit, which
+must be recalibrated with measured spacing and validated across devices and
+held-out arrangements. It is not a universal propagation law. A weighted
+coordinate fit can minimize
+\begin{equation}
+\min_{X\in\mathbb{R}^{n\times2}}
+\sum_{(i,j)\in E}w_{ij}
+\bigl(\|X_i-X_j\|_2-\widehat d_{ij}\bigr)^2,
+\end{equation}
+using only available edges $E$ and documented quality weights $w_{ij}$.
+Missing measurements must not be replaced by zero distance. Disconnected or
+insufficiently constrained graphs cannot yield a unique room layout.
+
+Relative coordinates are ambiguous under translation, rotation, and reflection.
+Distance scale also depends on calibration; a nonmetric map has no inherent
+metre scale. An orientation reference is needed before interpreting directions
+such as north or ``behind.'' RSSI alone does not determine which way a person's
+face is pointing. Exact seat recovery will be retained only if it improves
+witness selection over a simpler proximity graph.
+
+The 27 October requirement is that the primary reconstruction accept arbitrary
+seating without the classroom shape or a predefined seat grid as an input.
+A measured seat map supplies evaluation ground truth, not algorithm input.
+Grid-constrained and anchor-assisted results must be reported separately from
+the primary layout-free baseline.
+
+\section{Requirement specifications and deliverables}
+Table~\ref{tab:requirements} turns the current design into checkable
+specifications. Numeric targets are proposed evaluation objectives to be
+refined through advisor review and pilot data; they are not achieved performance.
+
+\begingroup\small
+\begin{longtable}{@{}P{1cm}P{8.4cm}P{5.7cm}@{}}
+\caption{Proposed engineering requirements and acceptance checks.}\label{tab:requirements}\\
+\toprule ID & Requirement & Verification method\\\midrule\endfirsthead
+\toprule ID & Requirement & Verification method\\\midrule\endhead
+F1 & A detected phone or submitted answer shall not alone verify its owner. & Borrowed-phone and self-review tests.\\
+F2 & Every counted endorsement shall identify a distinct reviewer, target, assignment, and active session. & Duplicate, stale, and cross-session submissions.\\
+F3 & The interface shall allow Yes, Not seen, and Unsure; incomplete evidence shall produce pending. & UI walkthrough and decision-rule cases.\\
+F4 & The service shall account for incoming coverage and limit outgoing tasks. Proposed cap: two batches of $k$ photos per reviewer per session. & Assignment audit on complete and sparse graphs.\\
+G1 & The primary reconstruction shall not require a predefined seat grid or classroom shape. & Held-out regular and irregular seating arrangements; evaluate grid-constrained variants separately.\\
+U2 & The protocol shall use silent on-device responses and ordinary observation without requiring participants to stand, gesture, speak, approach others, or change seats. & Observe a full trial during an ongoing meeting; count required off-device actions and interruptions.\\
+P1 & Proposed pilot scale: 30 registered participants; complete automated processing within 60 s of session opening under the declared network conditions. & Timed integrated trials, including pending outcomes.\\
+P2 & Proposed objectives: TPR $\geq95\%$, FAR $\leq1\%$, and usable-witness coverage $\geq90\%$. & Ground-truth trials with counts and confidence intervals; no target claimed met without sufficient data.\\
+D1 & Session advertising shall contain temporary identifiers rather than names or student numbers. Photos shall be available only to authorized assignments. & Payload and access-control inspection.\\
+D2 & Raw observations and identity mappings shall have a documented purpose, access policy, and retention period. & Data inventory and deletion check.\\
+U1 & Lack of a compatible device or insufficient visibility shall have an instructor-review path. & Missing-device and obstructed-view scenarios.\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+The planned deliverables are a protocol specification and threat model; a
+Bluetooth collection client and documented dataset; a reproducible graph
+comparison; a mobile recognition interface; a session and assignment service;
+an instructor results view; and an evaluation report with source code, test
+scenarios, limitations, and measured results. The minimum integrated prototype
+will connect proximity observations to one photo-interaction style. Relative
+layout reconstruction remains a research deliverable; exact seat-label recovery
+and advanced reputation are evaluated enhancements rather than established
+capabilities.
+
+\section{Evaluation methodology}
+\label{sec:evaluation}
+The classroom experiment is the first validation case, not the limit of the
+application scope. Subsequent trials must span repeated sessions and evaluate
+cohort size, witness diversity, changing familiarity, and coordinated groups.
+No minimum safe cohort size is claimed before those trials.
+
+Radio evaluation will compare recorded observations with measured seating
+positions across repeated arrangements. Calibration and assessment arrangements
+must be separated, and the evaluation seat map must be withheld from the primary
+reconstruction. Report directed-link coverage, RSSI variability, neighborhood
+precision/recall, and coordinate error after appropriate alignment. Use rigid
+alignment for metric coordinates and report any rescaling of nonmetric maps.
+Evaluate witness usefulness directly: how often can assigned reviewers actually
+see and recognize the target?
+
+Protocol trials will include genuine attendance, independently confirmed
+absence, phone lending, blind approval, small colluding groups, occluded faces,
+and sparse participation. Hold the assignment and aggregation policy constant
+when comparing multi-select and individual-quiz interfaces. Compare uniform
+randomized assignment with proposed diversity controls, and decoys enabled with
+decoys disabled. Controlled dishonest responses must be recorded as experimental
+conditions, with participants informed of the study process.
+
+With independent ground-truth labels, define
+\begin{align}
+\mathrm{TPR}&=\frac{\text{verified present targets}}{\text{all truly present targets}},\\
+\mathrm{FAR}&=\frac{\text{verified absent targets}}{\text{all truly absent targets}}.
+\end{align}
+Pending present targets remain in the TPR denominator. Usable-witness coverage
+is the fraction of evaluation targets receiving at least $m_{\min}$ distinct
+usable witness responses, regardless of the final decision. Also report pending
+rates separately for present and absent targets, time to decision, photo counts,
+and manual-review frequency. Report exact counts and uncertainty, rather than
+accuracy among only the easiest resolved cases. Repeated observations from the
+same classroom are dependent; independent sessions or grouped analysis are
+needed to avoid overstating sample size.
+
+For intuition only, three independent usable witnesses with a two-Yes threshold
+give $P(\mathrm{accept})=3p^2(1-p)+p^3$. Substituting hypothetical recognition
+probability $p=0.9$ gives $97.2\%$; substituting hypothetical false-confirmation
+probability $p=0.1$ gives $2.8\%$. These are mathematical illustrations, not
+measured project results. Visibility, coverage, and collusion invalidate a naive
+independence interpretation.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Threshold sensitivity under the same hypothetical independent votes ($p=0.9$ recognition, $p=0.1$ false confirmation).}
+\label{tab:threshold}
+\begin{tabular}{@{}lccc@{}}
+\toprule Rule & TPR & FAR & Witnesses asked\\\midrule
+2 of 3 & 97.2\% & 2.8\% & 3\\
+3 of 4 & 94.8\% & 0.37\% & 4\\
+3 of 5 & 99.1\% & 0.86\% & 5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:threshold} shows that the 2-of-3 baseline misses the proposed
+FAR objective of 1\% even in this idealized model, while 3-of-5 meets both
+objectives at the cost of more witness workload. The threshold will therefore
+be selected from measured recognition, false-confirmation, and coverage rates,
+not fixed in advance.
+
+A small pilot cannot substantiate a very low FAR. With zero false accepts in
+$N$ independent absent-target trials, the one-sided 95\% upper bound is
+$1-0.05^{1/N}$; 299 such trials put it below 1\%. Classroom dependence requires
+additional allowance.
+\textbf{First experiment: class-scale Bluetooth test.} Prof.~Bazzi agreed on
+27 October to host the first test in one of his classes. It measures radio
+behavior only; the photo questions are tested separately later.
+\begin{itemize}
+\item \emph{Participants and approval:} 30--40 students, mostly with iPhones,
+in one session. Participation is optional. Students give consent in the upload
+form before collection begins. The analysis uses seat codes. Device names
+visible in screenshots require restricted access, de-identification, and a
+documented deletion policy for the original images.
+\item \emph{Ground truth:} a printed sheet with a seat code (e.g.\ C07) is
+placed on every seat before class, so each phone's true seat is known. Seat
+and row spacing are measured with a tape, and empty seats are marked on a room
+map after class.
+\item \emph{Measurements:} each phone broadcasts its code from the free
+LightBlue app. Three scan-list screenshots, three minutes apart, capture the
+identifiers actually exposed by the app; the dry run found that iPhones may
+display device names rather than advertised seat codes. A restricted mapping
+links these to seat codes before analysis. Four to six laptops at known seats record every reading
+continuously for 10 minutes while the lecture continues.
+\item \emph{Analysis:} the methods of Section~\ref{sec:sim} are scored
+against the true seats. The prospective neighborhood metric is recall@3:
+the fraction of occupied, directly adjacent seats found among each receiver's
+three strongest detected peers, averaged across receivers. Missing neighbor
+links count as misses. Because a receiver with four adjacent neighbors can list
+only three, the ceiling is below 100\%; results will also be reported with the
+denominator capped at three, alongside precision@3. The provisional target is 80\%; this definition must
+also be used when comparing simulations with the class test. Grid snapping is
+a separate diagnostic and is excluded from the layout-free benchmark.
+\item \emph{Schedule:} a four-phone dry run two days before the class test.
+The course, room, and date of the test will be agreed with Prof.~Bazzi at the
+next advisor meeting.
+\end{itemize}
+Protocol trials with photo questions and controlled dishonest responses follow
+once the baseline protocol is frozen (Appendix~\ref{app:schedule}).

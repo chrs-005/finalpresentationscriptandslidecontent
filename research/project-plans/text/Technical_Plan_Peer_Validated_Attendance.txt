@@ -1,0 +1,324 @@
+Peer-Validated Attendance — FYP Technical Plan
+
+Peer-Validated Attendance — FYP Technical
+Plan
+
+ Sep 25, 2026 · @​ Tatiana · EECE 501 · Advisor: Prof. Louay Bazzi
+
+Problem & goals
+
+The app marks a student present only when their own phone, unlocked by them, is
+physically in the room and is independently observed by several classmates' phones. No
+roll call, no cameras, and no way for one student to sign in for another.
+
+What the system must guarantee:
+
+    Presence: attendance requires physical co-location in the classroom during the
+    session.
+    Non-transferability: a record can only come from the student's registered device,
+    unlocked by that student.
+    Non-intrusive: the instructor only taps "start session"; students spend under 10
+    seconds of active interaction.
+    Collusion resistance: a few friends in the room cannot vouch for someone who is
+    absent.
+    Privacy: no GPS tracking and no data collected outside the class window.
+
+Success metric                                  Target
+
+Absent student marked present (false accept) < 1% under scripted attacks
+
+Present student marked absent (false reject) < 2%
+
+Active student interaction per session          < 10 s
+
+Time for a 150-student class to converge        < 3 min
+
+Devices supported in pilot                      Android and iOS
+
+                                                                          Page 1 of 8
+Peer-Validated Attendance — FYP Technical Plan
+
+Threat model
+
+The attacker is an ordinary student with one or two phones (possibly rooted) and a few
+willing friends in the room. The instructor and the server are trusted.
+
+Attack       How it works today                             What the attacker needs
+                                                            One friend in class
+Proxy sign-in A friend signs the sheet or answers the roll
+                       call                                 One friend + messaging
+
+Code relay   Someone photographs the rotating QR or         Trusted friend
+             PIN and sends it on WhatsApp
+                                                            Rooted or developer-mode
+Phone        The absent student gives their phone to a      phone
+lending      friend who carries two                         Technical skill + accomplice
+
+GPS          Fake-location app reports the classroom        Reverse-engineering skill
+spoofing     coordinates
+                                                            2–5 colluding students
+Radio relay  A device in the room forwards Bluetooth
+             signals to a remote phone
+
+Forged app   Emulator or modified app sends fake
+             observations
+
+Collusion    Friends in the room vouch for an absent
+ring         member
+
+Out of scope for the first version: a student who checks in and then leaves mid-class. An
+optional random re-check later in the session covers this in phase 2.
+
+Core idea: social proof-of-presence
+
+Peers vouch for each other through their phones' radios, not by clicking "I vouch for X". A
+friend can only vouch for you if your own phone is physically next to theirs, so vouching
+for an absent person becomes impossible by design.
+The protocol has two layers.
+
+Layer 1 — passive proximity graph (every student, automatic)
+
+1. The instructor taps "start session". Their phone becomes the anchor and broadcasts a
+    Bluetooth Low Energy (BLE) token that the server rotates every 10 seconds.
+
+                                                            Page 2 of 8
+Peer-Validated Attendance — FYP Technical Plan
+
+2. Each student opens the app (about 30 seconds in the foreground). Their phone hears
+    the anchor token, broadcasts its own short-lived ID, and scans for classmates' IDs with
+    signal strength (RSSI).
+
+3. The phone signs an observation report with a hardware-protected key that only
+    unlocks with the student's fingerprint or face, then uploads it.
+
+4. The server builds a graph: students are nodes, and an edge exists only when two
+    phones saw each other (mutual observation).
+
+5. A student is present if they are connected to the instructor's anchor and have at least
+    k mutual edges (start with k = 3) from distinct peers.
+
+Layer 2 — random peer handshake (human validation)
+
+1. The server picks a random student who is physically near you in the graph. You cannot
+    choose, so you cannot pick your friend.
+
+2. Both screens show the same short code or emoji. Your peer taps "matches". This takes
+    about 5 seconds.
+
+3. The handshake adds human confirmation and makes collusion rings expensive: the ring
+    has no control over who gets asked.
+
+Theory component. Model attendance as a graph problem and bound the probability that
+c colluders can get an absent student accepted, as a function of k, class size and the
+handshake rate. This gives the report a formal security result beyond the working app.
+
+Anti-fraud mechanisms
+
+Each attack from the threat model is blocked by at least one mechanism; the hardest
+remaining case is phone lending, handled by biometrics plus twin-device detection.
+
+Attack         Countermeasure
+Proxy sign-in
+               Nothing to sign or say: attendance comes only from
+Code relay     the student's own device observations
+
+               No visible code to forward; BLE tokens expire in 10
+               s and must be heard over radio
+
+                                                                                     Page 3 of 8
+Peer-Validated Attendance — FYP Technical Plan
+
+Attack          Countermeasure
+
+Phone lending   Report signing key requires the owner's biometric;
+                one registered device per student with a cooldown
+                on device changes; server flags two devices that
+                share nearly identical neighbours and signal
+                strengths all session ("twin devices")
+
+GPS spoofing GPS is not used as evidence
+
+Radio relay     Mutual observations required; relayed devices
+                show one-way or inconsistent signal strengths
+                against several neighbours; strict timing windows
+
+Forged app      Keys stored in Android Keystore / iOS Secure
+                Enclave; device attestation via Google Play
+                Integrity and Apple App Attest
+
+Collusion ring  k ≥ 3 distinct attesters, random peer handshake,
+                and semester-long anomaly scoring (e.g. a student
+                only ever confirmed by the same 2 people)
+
+Flagged students are not auto-rejected. The instructor sees a short list with the reason
+for each flag and can spot-check in seconds.
+
+System architecture
+
+Three parts: a student app that collects signed radio observations, a backend that turns
+them into an attendance graph, and an instructor dashboard.
+
+  flowchart LR
+      I[Instructor phone<br/>anchor beacon] -- BLE token --> S1[Student app]
+      S1 <-- BLE IDs --> S2[Nearby student apps]
+      S1 -- signed report --> API[Ingestion API]
+      T[Token service] -- rotating IDs --> I
+      T -- rotating IDs --> S1
+      API --> DB[(PostgreSQL)]
+      DB --> G[Graph engine<br/>+ anomaly scoring]
+      G --> D[Instructor dashboard]
+
+                                                                    Page 4 of 8
+Peer-Validated Attendance — FYP Technical Plan
+
+Component                                       Responsibilities
+
+Student app                                     Registration and device binding, BLE advertise and
+                                                scan, biometric-gated signing, report upload, peer
+                                                handshake screen
+
+Instructor app / dashboard Start and end session, act as anchor, live count,
+                                          flagged list with reasons, CSV export
+
+Token service                                   Derives rotating anchor and student IDs from a
+                                                per-session secret, so IDs cannot be predicted or
+                                                reused
+
+Ingestion API                                   Verifies signatures, device attestation and
+                                                timestamps before accepting a report
+
+Graph engine                                    Builds the mutual-observation graph, applies the k-
+                                                attester rule, runs twin-device and collusion
+                                                checks
+
+Platform & tech stack
+
+Recommendation: a cross-platform mobile app in Flutter, built Android-first, with iOS
+added once the protocol works. A web app is ruled out because browsers cannot
+broadcast Bluetooth, and without it peers cannot observe each other.
+
+Layer          Choice                                             Why
+Mobile app
+               Flutter; flutter_blue_plus for                     One codebase for both
+Secure keys &  scanning, a native plugin (e.g.                    platforms; BLE advertising
+biometrics     flutter_ble_peripheral) for                        needs native code either way
+               advertising
+Device                                                            Signing key never leaves the
+attestation    Android Keystore +                                 phone and needs the owner's
+Backend        BiometricPrompt; iOS Secure                        fingerprint or face
+               Enclave + LocalAuthentication
+                                                                  Rejects emulators and
+               Google Play Integrity, Apple App                   modified apps
+               Attest
+                                                                  Fast to build; Python suits the
+               Python FastAPI, PostgreSQL, Redis                  graph analysis
+
+                                                                                                     Page 5 of 8
+Peer-Validated Attendance — FYP Technical Plan
+
+Layer            Choice                                Why
+Graph & anomaly  NetworkX first, custom code if class
+engine           sizes demand it                       Standard graph tools for
+                                                       components, degree and
+Instructor       React web app                         community detection
+dashboard
+Login            AUB Microsoft login if IT allows,     Easy to use from a laptop at the
+                 otherwise AUB email one-time code     lectern
+
+                                                       Ties each account to a real
+                                                       student
+
+Known constraint to test in week 1: iOS restricts Bluetooth advertising when an app is in
+the background, so students keep the app open for about 30 seconds at the start of class.
+Android has fewer limits but advertising support varies by phone model.
+
+Evaluation plan
+
+The system is judged on four tests, from a controlled lab test up to a real-class pilot, each
+tied to a success metric above.
+
+Test             Setup                              Measures
+BLE
+feasibility      5 phones (3 Android, 2 iPhone) in  Detection rate and RSSI vs distance,
+                 an AUB lecture hall at 2–15 m      through walls, with bodies in the
+Scripted                                            way
+attacks
+Simulation       15–20 volunteers; each attack in the False accept rate per attack
+                 threat model run 10+ times
+Real-class
+pilot            Synthetic classes of 30–300        Convergence time, false accept vs k
+                 students with 0–20% colluders      and handshake rate; checks the
+                                                    theory bound
+
+                 One course for 3–4 weeks,          False reject rate vs roll call, time per
+                 alongside the normal roll call     student, usability score (SUS
+                                                    survey)
+
+The pilot needs instructor consent and likely an ethics (IRB) approval, since it collects
+proximity data from students.
+
+                                                                                           Page 6 of 8
+Peer-Validated Attendance — FYP Technical Plan
+
+Timeline & work split
+
+A working Android MVP with the core protocol by mid-November, lab-tested before the
+end of the fall term; spring (EECE 502) covers security hardening, iOS and the real-class
+pilot.
+
+Weeks Dates                                     Milestone
+
+1–2    Sep 28 – Oct 11 Literature review; threat model agreed with Prof.
+
+                                                Bazzi; BLE feasibility test
+
+3–4    Oct 12 – Oct 25 Protocol spec v1, architecture, database schema;
+
+                                                proposal report
+
+5–7    Oct 26 – Nov 15 MVP: app advertises and scans, backend ingests
+
+                                                reports, graph marks attendance, instructor starts
+
+                                                sessions
+
+8–9    Nov 16 – Nov 29 Security layer: signed reports, biometrics, device
+
+                                                attestation, peer handshake
+
+10–11  Nov 30 – Dec 13 Lab attack tests with volunteers; fall report and
+                                 presentation
+
+Spring Jan – May 2027 Anomaly detection, iOS support, theory bound,
+                                        real-class pilot, final demo
+
+Role                                                      Owns
+
+Student A — Mobile & radio                                Flutter app, BLE advertise/scan, biometric signing,
+                                                          handshake screen
+
+Student B — Backend & graph                               API, token service, database, graph engine,
+                                                          collusion and twin-device detection
+
+Student C — Security & evaluation Attestation, threat model, simulation, theory
+                                                    bound, attack tests, instructor dashboard
+
+Names go in once the team confirms who takes which role.
+
+                                                                                                               Page 7 of 8
+Peer-Validated Attendance — FYP Technical Plan
+
+ Open questions for Prof. Bazzi
+
+      By "social proof", do you mean explicit human vouching, passive phone-to-phone
+      observation, or both as proposed here?
+      Is it acceptable to ask students to keep the app open for about 30 seconds at the start
+      of class?
+      What is the fallback for a student without a compatible smartphone?
+      How much weight should the formal security analysis carry versus the working app?
+      Can we pilot in one of your courses in the spring, and who handles the ethics approval?
+      Is AUB Microsoft login integration realistic, or should we use email codes?
+      What are the EECE 501 deliverables and deadlines (proposal, report, presentation)?
+
+                                                                                                                                                                                                                                                      Page 8 of 8
+

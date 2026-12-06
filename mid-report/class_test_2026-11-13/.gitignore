@@ -1,0 +1,5 @@
+# Files the scripts generate when run
+code/pairs.csv
+code/*.npy
+code/algo_results.csv
+code/*.png

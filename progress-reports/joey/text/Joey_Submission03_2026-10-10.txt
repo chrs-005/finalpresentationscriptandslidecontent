@@ -1,0 +1,46 @@
+American University of Beirut
+EECE 501 - Final Year Project
+Course Coordinator - Dr. Youssef Tawk
+Weekly Progress Report - Submitted per Student
+
+Name:                                              Date:
+  Joey Saade                                         10/10/2026
+
+Group Members Name:
+  Joey Saade, Tatiana Nohra, Christophe El Chabab
+
+Total time in hours spent on the project during this week: 2 hours
+
+List your personal contribution to the project during this week:
+
+  - Participated in the advisor meeting and team brainstorming on the base protocol for
+    privacy-preserving presence verification.
+
+  - Contributed to the raise-hand peer-confirmation idea and discussed possible position-based
+    questions, such as row and nearby attendees, to strengthen verification.
+
+  - Helped identify weaknesses in the proposed protocol, including neighbor collusion, random
+    pairing when people do not know each other, one person carrying two phones, and dishonest
+    confirmations.
+
+  - Contributed to defining the next research direction: identity verification using sensory information
+    perceived by other attendees and possible applications beyond classroom attendance.
+
+List your planned personal contribution to the project for the next week:
+
+  - Review more literature on systems where identity is verified from information perceived by other
+    attendees.
+
+  - Research how social identity is established in a social context and identify ideas that may support
+    the protocol.
+
+  - Find and analyze at least one concrete application outside classroom attendance, such as
+    meeting rooms, conferences, events, or banking.
+
+  - Continue brainstorming and debating one base protocol with the team, using a devil's-advocate
+    approach, and prepare an update for Prof. Louay Bazzi.
+
+As of today, the teamwork within my group is:
+
+✓ Excellent   Good  Ok                             Deteriorating  Poor
+

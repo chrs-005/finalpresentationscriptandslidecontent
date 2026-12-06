@@ -1,0 +1,47 @@
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Minutes for the Weekly Group Meeting – Submitted per Group
+
+Meeting # Date:  Time: Duration: Meeting called by: Minutes Taker:
+
+1  9/30/26       10:30 am 45 min q Advisor Students Tatiana Nohra
+
+Attendees:
+Louay Bazzi, Tatiana Nohra, Christophe El Chabab, Joey Saade
+
+Briefly summarize the main discussions during the meeting:
+
+ Constraints for the attendance system: it must be non-invasive, and it should verify actual presence rather than credentials. It
+ must detect a person who gives their phone to someone else, or who sends someone to attend on their behalf.
+
+ Collusion: in a small weekly meeting (e.g. 5 people), the attendees may become friends and four could cover for the fifth, so
+ the design cannot rely on others noticing. The target is large scale, where statistical confidence in low-probability events
+ becomes meaningful with enough attendees.
+
+ Limits of a counting-based approach: it only verifies a unique device with a credential. A more sophisticated approach is
+ needed that uses recurrence and human behavior (people build familiarity and confidence through repeated interaction).
+
+ Idea discussed: instead of asking people to prove they are present, give them incentives to interact with others and verify that
+ others are present, which indirectly verifies their own presence.
+
+Briefly summarize the conclusions drawn regarding the above-mentioned discussions:
+
+ The problem is still open-ended, and the group expects to converge on a solution
+ over time.
+
+ Current direction: an approach based on actual interaction between people (peer
+ verification repeated across meetings), not on counting.
+
+ Step one is a literature survey to check whether related work already considers
+ this kind of interaction-based presence verification.
+
+Enumerate the assigned tasks by the FYP advisor for each student + the deadline for delivery:
+
+   Assigned Task / Per Student                                Name of the Deadline
+                                                                 Student
+
+Literature survey on related work: does prior work consider Tatiana Nohra         Tuesday
+                                                            Christophe El Chabab  10/6/26
+presence verification based on interaction between people?  Joey Saade
+

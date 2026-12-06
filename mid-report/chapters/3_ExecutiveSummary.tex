@@ -1,0 +1,45 @@
+\chapter*{Executive Summary}
+\addcontentsline{toc}{chapter}{Executive Summary}
+The project was initially inspired by Prof.~Bazzi's attempt to take attendance
+in EECE 331 during the previous fall semester, using a form that asked whether
+the seats beside, in front of, and behind each participant were occupied.
+Overlapping reports offered redundant occupancy evidence and mutual consistency
+checks, but did not establish the submitter's physical identity.
+The intended scope extends to recurrent in-person meetings with a sufficiently
+large, diverse witness pool; classrooms provide the initial validation setting.
+Recurrence can build familiarity, while group size alone does not prevent
+collusion. The design must remain non-invasive and non-disruptive: brief,
+silent responses are permitted, but standing, gestures, speech, and staged
+interactions are excluded.
+
+The current solution constructs a candidate neighborhood of nearby devices,
+then distributes small, randomized batches of registered profile photographs
+to participating students. Reviewers report whether they currently see and
+recognize each person. A student's answers support other students' attendance;
+the student's own attendance requires observations from other reviewers.
+Distinct witness responses are aggregated into a verified or pending result.
+Uncertain, missing, or negative visual answers do not automatically establish
+absence. Optional known-answer controls and witness-diversity checks are being
+considered to reduce careless approvals and coordinated false confirmations.
+
+The design is constrained by noisy Bluetooth received signal strength,
+unequal visibility, smartphone capabilities, witness workload, and the need
+to protect photographs and proximity records. It avoids automatic biometric
+matching, but still processes sensitive identity information. Exact seat
+reconstruction is an investigated enhancement; a useful proximity-neighborhood
+graph may be sufficient for witness assignment.
+
+As of \statusdate, the team has defined the problem and threat model, reviewed
+location-proof and social-authentication work, developed a preliminary protocol,
+and completed a 19-seat radio pilot, a preliminary reconstruction simulation,
+and a data-collection dry run. In the pilot, one side neighbor had a mean
+signal about 13\,dB stronger than the other measured seats, while the seat
+behind the broadcaster was poorly ranked. The simulation compared reconstruction
+methods under assumed noise, calibration, and grid conditions; its results
+have not been validated on a physical all-to-all phone dataset. The dry run
+established a phone-to-phone collection method using an existing app. A
+class-scale radio test is planned. No end-to-end prototype result or measured
+attendance accuracy exists yet.
+The next stage is to preserve reproducible radio measurements, select a primary
+interaction style, implement the integrated prototype, and evaluate attendance
+accuracy, coverage, workload, and resistance to specified attacks.

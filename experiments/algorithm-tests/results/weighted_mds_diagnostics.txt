@@ -1,0 +1,13 @@
+readings: 1165 directed pairs; listeners 35
+phones with >=1 real neighbour: 38 of 39
+A0 sweep (deck: 79-86% each):
+ A0 -55 [np.float64(0.789), np.float64(0.632)]
+ A0 -60 [np.float64(0.763), np.float64(0.627)]
+ A0 -65 [np.float64(0.737), np.float64(0.728)]
+ A0 -70 [np.float64(0.789), np.float64(0.732)]
+fill value: [(-85, np.float64(0.763)), (-90, np.float64(0.763)), (-95, np.float64(0.763)), (-100, np.float64(0.763)), (-110, np.float64(0.763))]
+iterations: [(0, np.float64(0.737)), (1, np.float64(0.789)), (2, np.float64(0.763)), (6, np.float64(0.763)), (12, np.float64(0.763))]
+random init, 10 seeds (closest-in-top3): [np.float64(0.79), np.float64(0.79), np.float64(0.76), np.float64(0.76), np.float64(0.74), np.float64(0.76), np.float64(0.76), np.float64(0.74), np.float64(0.76), np.float64(0.79)]
+listener rows: 35 of 39
+pairs 1165
+slope dB/dec -18.0 => -5.4 dB per doubling; spread 7.1

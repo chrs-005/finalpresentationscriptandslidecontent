@@ -1,0 +1,107 @@
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Rubric for the Fall Semester Progress Report
+Graded on a Group Basis
+
+Key Performance Indicator  Description                     Exemplary (95-86)            Accomplished (85-       Developing (75-66)     Beginning (65-55)
+                                                           All criteria included                  76)
+                                                                                                                                        Lacks most items
+  Executive Summary        For the Project motivation ,       Clearly argued            Most criteria included Few criteria included
+            [5%]                Problem definition,                                                                                        Not argued
+                               Constraints, Solution                                    Argued                  Weak support                   None
+Identification of Project                                                                                                                       Few
+ Needs and Motivation        Approach and Progress
+                                   accomplished:                                                                                             Informal
+
+                             Problem statement and                                                                                     Very limited, most
+                           supporting factual evidence                                                                                  are NOT detailed
+                                                                                                                                       nor described with
+                                    (references)
+                                                                                                                                            specificity
+           [5%]            Needs identified                All                          Some                               Few
+  Requirements and
+                           Requirements and                                                                               Some
+     Specifications
+           [5%]            Specifications are included     All                          Most                              Some
+
+Technical Constraints      and detailed                                                                         Few are included and
+           [5%]                                                                                                 only few are detailed
+                           Language used for most          Technical and formal         Technical and formal
+                                 specifications                   language                                        or described with
+                                                                                                                       specificity
+                           List of realistic constraints,  Comprehesive, most are       Several are included,
+                                detailed, specificity       detailed and described      Several are detailed
+                                                           with sufficient specificity   and described with
+                           Example: the execution time                                  sufficient specificity
+                            of the algorithm should be           as appropriate
+                                                                                           as appropriate
+                              less than 1msec for real
+                             time operation. Not just
+                           saying algorithm should be
+
+                                          fast
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Rubric for the Fall Semester Progress Report
+Graded on a Group Basis
+
+Key Performance Indicator  Description                     Exemplary (95-86)             Accomplished (85-       Developing (75-66)    Beginning (65-55)
+                                                                                                   76)
+                           List of realistic constraints,                                                       Few are included and   Very limited, most
+                               detailed, specificity                                    Several are included,   only few are detailed   are NOT detailed
+                                                                                        Several are detailed                           nor described with
+Non-technical Constraints     For example: the bill of     Comprehesive, most are        and described with       or described with
+              [5%]         materials required to build      detailed and described      sufficient specificity         specificity          specificity
+                           the product designed in this    with sufficient specificity
+                           project must cost less than                                     as appropriate              Very little        The literature
+                           $300 when purchased over              as appropriate                                                           review is not
+                           the counter in Beirut, at the                                 Some information       Limited organization        acceptable.
+                           time of project completion.                                                                                    The literature
+                                                                                                Limited                     No            review is not
+                             Not just saying low cost.                                                                     Few              acceptable.
+                                                                                                                 Several concerns of      The literature
+      Research and          Information and literature     A great deal                                             feasibility and       review is not
+Information Gathering      are collected, organized and        Good                                                   correctness           acceptable.
+
+  and Interpretation                 interpreted                                                                                                 No
+ (Literature Review)
+                           Organization and analysis of                                                                                Major concerns of
+                                       literature                                                                                         feasibility and
+                                                                                                                                           correctness
+[25%]                      Differentiation from the
+                                    literature
+                                                           Clear                        Not clear
+
+Methodology                Details and Clarity of                   Good                          Some
+    [10%]                      Methodology                 Scientifically sound
+                                                                                        Appropriate but with
+                                  Approach                                                some concerns of
+                                                                                            feasibility and
+                                                                                              correctness
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Rubric for the Fall Semester Progress Report
+Graded on a Group Basis
+
+Key Performance Indicator            Description         Exemplary (95-86)        Accomplished (85-        Developing (75-66)      Beginning (65-55)
+                                                        Ahead of expectations               76)                                       Unacceptable
+           Progress                   Progress                                                                Slightly below                 No
+             [30%]               Prelimary design                   All               According to             expectations                  No
+                                                                                      expectations                                           No
+   List of Resources and            alternatives                                                               Very limited                  No
+     Standards Needed               Preliminary                                       At least two                                        Lacking
+              [5%]           implementation or plan                                                                                          No
+                           Preliminary testing or plan  Included                  Included                 No
+  Timeline Planning and
+           Schedule           List of Resources and     Initiated                 Missing                  No
+              [5%]                   Standards
+                                                        Specific to the project   Specific to the project  Generic and incomplete
+                                         Plan            and comprehensive             and included
+
+                                        Chart           Detailed and appropriate  Some details             Few details
+
+                                                        Developed and detailed Missing some details Missing most details
+
