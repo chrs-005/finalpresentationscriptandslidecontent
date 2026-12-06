@@ -278,69 +278,40 @@ automated biometric matching.
 The preceding work is compared along three practical axes: the identity being
 proved (device, unique person, or registered participant), the trust placed in
 witnesses and group formation, and the observations required at the time of the
-claim. These axes explain why a strong result in one setting may not transfer
-to a silent, freely seated recurrent meeting. Table~\ref{tab:literature}
-summarizes, for each group of work, what it contributes and what it leaves
-open for this project.
-\begin{table}[!htbp]
-\centering\small
-\caption{Interpretation of prior work for the proposed attendance system.}
-\label{tab:literature}
-\begin{tabularx}{\textwidth}{@{}P{3cm}YY@{}}
-\toprule
-Work & Useful contribution & Remaining gap for this project\\\midrule
-Classroom BLE attendance (Simas, Puckdeevongs, Bala et al.) & Phone located against installed beacons or stations; seat-level accuracy measured & Proves the phone, not the person; needs room infrastructure and a site survey\\
-APPLAUS, Khan et al. & Peer radio proofs; pseudonyms; explicit collusion model & Human presence with a borrowed phone\\
-LINK & Neighbors vouch; frequent mutual vouching down-weighted & Device identities; lent phones accepted\\
-ProLoc & Presence reconstructed from others' encounters; small-cut collusion defense & Radio encounters, not human observation\\
-SybilGuard, Martinez et al. & Social graph and encounter-based Sybil controls & Different attack models; shared neighbors can be legitimate\\
-Siddarth et al. & Isolated small groups identified as the weakness & Overlap as a defense is unproven\\
-Encointer & In-person meetups and mutual signatures & Random assignment; unproved honest-majority security hypothesis\\
-Peer Truth Serum & Rewards for confirming others & Colluders agreeing on a lie\\
-Schechter, Polakis et al. & Recognition by other people; questions must not be answerable online & Unfamiliar and partially visible peers\\
-Face-recognition studies & Familiar faces recognized reliably & Strangers and cross-group errors\\
-Dawid--Skene, Wang et al. & Observer-specific error estimation; spot checks & Ground truth, label volume, and dependence\\
-BLE security work & Relay, replay, and tracking risks & Bluetooth cannot prove the owner is present\\
-MDS family, cooperative localization & Layout from pairwise links; many listeners reduce noise & Seat-scale accuracy with phone signal strength\\
-Clark et al.\ 2020 & Anchorless phone-to-phone map with SDP, MDS, Isomap & Symmetrized links; no per-device offsets; 11 devices\\
-Sonoloc & Anchor-free acoustic map of a lecture hall & Needs audio chirps and microphones; verifies devices, not people\\
-Grade et al. & Bluetooth peer witnesses with witness decay & Device witnesses, not human recognition\\
-Vaghefi et al. & Unknown transmit power estimated with position & Anchors required; no receive offset; simulation\\
-Whitehouse \& Culler; per-model tables & Separate transmitter and receiver calibration terms & Sensor motes or fixed per-model values; no phone-to-phone map\\
+claim. Table~\ref{tab:literature} summarizes, for each group of work, what it
+contributes, what it leaves open, and which of the four properties this project
+needs at the same time it provides.
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}P{3.0cm}P{3.4cm}P{3.3cm}P{0.95cm}P{1.15cm}P{1.0cm}P{1.05cm}@{}}
+\caption{Prior work against this project. Pers.\ = verifies the person;
+Non-disr.\ = non-disruptive; Map = anchor-free phone map; Offs.\ = per-device
+offsets; -- = not applicable.}\label{tab:literature}\\
+\toprule Work & Useful contribution & Remaining gap & Pers. & Non-disr. & Map & Offs.\\\midrule\endfirsthead
+\toprule Work & Useful contribution & Remaining gap & Pers. & Non-disr. & Map & Offs.\\\midrule\endhead
+Device location proofs: APPLAUS, Khan, LINK, ProLoc, Grade \cite{applaus,khan2014,link2012,proloc2024,grade2022} & Peer radio proofs; collusion defenses (down-weighting, TrustRank, witness decay) & Device identities; a lent phone passes & No & Yes & No & No\\
+Classroom BLE attendance \cite{simas2024,puckdeevongs2020,bala2026,akram2015} & Phone located against installed beacons or stations & Proves the phone; needs infrastructure and a survey & No & Yes & No & No\\
+Sybil and collusion: SybilGuard, Martinez, Siddarth, Peer Truth Serum & Sybil controls; isolated groups as the weakness; rewards for agreement & Real classmates colluding; agreement can be a shared lie & -- & -- & No & No\\
+In-person meetups: Encointer, pseudonym parties \cite{encointer2019,ford2020} & Mutual signatures at physical meetups & Random assignment; unproved honest majority & Yes & No & No & No\\
+Social authentication: Schechter, Polakis \cite{schechter2009,polakis2012} & Recognition by other people & Unfamiliar, partly visible peers & Yes & No & No & No\\
+Face recognition; Dawid--Skene, Wang & Familiar faces recognized reliably; per-observer error rates & Strangers; needs ground truth and enough labels & -- & -- & -- & --\\
+BLE security work & Relay, replay and tracking risks & Bluetooth cannot prove the owner is present & -- & -- & -- & --\\
+Phone network localization: Virtual Compass, Clark, MDS family \cite{virtualcompass,clark2020} & Anchor-free layout from pairwise links & Symmetrized links; no device offsets; 11 devices & No & Yes & Yes & No\\
+Sonoloc \cite{sonoloc2018} & Anchor-free acoustic map of a lecture hall & Needs chirps and microphones & No & Partly & Audio & No\\
+Vaghefi et al.\ \cite{vaghefi2013} & Unknown transmit power estimated with position & Anchors; no receive offset; simulation & No & Yes & No & Tx only\\
+Whitehouse \& Culler; per-model tables \cite{whitehouse2002,gaencalib} & Separate transmitter and receiver calibration terms & Motes or fixed tables; no phone map & No & Yes & No & Yes\\
+\midrule
+\textbf{This project} & & & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes}\\
 \bottomrule
-\end{tabularx}
-\end{table}
+\end{longtable}
+\endgroup
 
-Table~\ref{tab:gap} condenses the comparison into the four properties this
-project needs at the same time.
-
-\begin{table}[!htbp]
-\centering\small
-\caption{Gap in the literature: properties of the closest groups of work.}
-\label{tab:gap}
-\begin{tabularx}{\textwidth}{@{}YP{1.9cm}P{1.9cm}P{1.9cm}P{1.9cm}@{}}
-\toprule
-Work & Verifies the person & Non-disruptive & Anchor-free phone map & Per-phone offsets\\\midrule
-Device location proofs: APPLAUS, LINK, ProLoc \cite{applaus,link2012,proloc2024} & No & Yes & No & No\\
-Classroom BLE attendance \cite{simas2024,puckdeevongs2020,bala2026,akram2015} & No & Yes & No & No\\
-In-person meetups: Encointer, pseudonym parties \cite{encointer2019,ford2020} & Yes & No & No & No\\
-Social authentication: trustees recognize you \cite{schechter2009} & Yes & No & No & No\\
-Phone network localization: Virtual Compass, Clark et al.\ \cite{virtualcompass,clark2020} & No & Yes & Yes & No\\
-Acoustic lecture-hall positioning: Sonoloc \cite{sonoloc2018} & No & Partly (chirps) & Yes (audio) & No\\
-RSS localization with unknown transmit power \cite{vaghefi2013} & No & Yes & No & Transmit only\\
-Sensor self-calibration \cite{whitehouse2002} & No & Yes & No & Yes (motes)\\
-\textbf{This project} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes}\\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Table~\ref{tab:literature} motivates testing radio-derived witness selection
-and fresh human recognition jointly. On the radio side, the work differs from
-the literature in four ways: directed readings are kept rather than averaged;
-a transmit and a receive offset are estimated for every phone; no anchors or
-room shape are used; and the evaluation uses a real 38-phone classroom with
-ground truth. On the protocol side, the unresolved issue is whether peer
-recognition supports person-level decisions in a freely seated, recurrent
-meeting while respecting silence, privacy, and bounded effort. Its value must
-be established against measured visibility and coordinated dishonesty, not
-inferred from agreement or geometric fit alone.
+No group of work has all four properties. On the radio side, this project
+differs in four ways: directed readings are kept rather than averaged; a
+transmit and a receive offset are estimated for every phone; no anchors or room
+shape are used; and the evaluation uses a real 38-phone classroom with ground
+truth. On the protocol side, the open question is whether peer recognition
+supports person-level decisions in a freely seated, recurrent meeting while
+respecting silence, privacy and bounded effort, which must be measured against
+real visibility and coordinated dishonesty.
