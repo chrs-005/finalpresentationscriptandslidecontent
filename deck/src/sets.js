@@ -267,7 +267,7 @@ export function hallSet(ctx) {
   const scanStu = pairA.student, sHead = scanStu.head.clone();
   const sFront = CENTER.clone().sub(scanStu.seat.p).setY(0).normalize(), sSide = sFront.clone().cross(V(0, 1, 0)).normalize();
   const scanCam = sHead.clone().addScaledVector(sFront, 1.7).add(V(0, 0.42, 0)).addScaledVector(sSide, -0.6);
-  const scanTgt = sHead.clone().addScaledVector(sSide, -0.5).add(V(0, 0.1, 0));
+  const scanTgt = sHead.clone().addScaledVector(sSide, -0.62).add(V(0, 0.1, 0));
   {
     const gridTex = H.canvasTex(256, 256, (x) => { x.strokeStyle = 'rgba(255,70,100,1)'; x.lineWidth = 2; for (let i = 0; i <= 256; i += 21) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 256); x.stroke(); x.beginPath(); x.moveTo(0, i); x.lineTo(256, i); x.stroke(); } });
     gridTex.wrapS = gridTex.wrapT = THREE.RepeatWrapping;
@@ -281,7 +281,7 @@ export function hallSet(ctx) {
     const tagTex = H.canvasTex(512, 96, (x) => { x.fillStyle = '#ff5c7a'; x.font = '600 44px Inter, sans-serif'; x.fillText('FACE SCAN · 87%', 10, 62); });
     const o3 = new THREE.MeshBasicMaterial({ map: tagTex, transparent: true, opacity: 0, depthTest: false, toneMapped: false }); o3.userData.o = 0.95; const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.056), o3); tag.position.set(0.02, -0.26, 0);
     const holder = new THREE.Group(); holder.position.copy(sHead).addScaledVector(sFront, 0.18).add(V(0, 0.15, 0)); holder.lookAt(scanCam); holder.scale.setScalar(0.72); holder.add(br, line, tag); scanG.add(holder);
-    mesh.position.copy(sHead).add(V(0, 0.15, 0)); mesh.scale.setScalar(0.75); mesh.lookAt(sHead.clone().add(V(0, 0.15, 0)).addScaledVector(sFront, 1)); mesh.rotateY(-Math.PI / 2); scanG.add(mesh);
+    mesh.position.copy(sHead).add(V(0, 0.07, 0)).addScaledVector(sFront, 0.03); mesh.scale.setScalar(0.75); mesh.lookAt(scanCam); scanG.add(mesh);
     [mesh, line, tag, ...br.children].forEach(m => m.renderOrder = 30);
     scanG.userData = { line, grid: gm, mats: [gm, o1, o2, o3] };
     const sl = new THREE.SpotLight(0xffd0d8, 0, 4, 0.35, 0.6); sl.position.copy(scanCam).add(V(0, 0.4, 0)); sl.target.position.copy(sHead); scanG.add(sl, sl.target); scanG.userData.light = sl;
@@ -565,7 +565,7 @@ export function stackSet(ctx) {
 // GRAPH — trust constellation with clay busts; rogue rejected
 // =====================================================================================
 export function graphSet(ctx) {
-  const { H, variants, U } = ctx; const g = new THREE.Group(); lightRig(g, 0.3); const fl = H.floor(); fl.position.y = -1.4; g.add(fl);
+  const { H, variants, U } = ctx; const g = new THREE.Group(); lightRig(g, 0.3); const fl = H.floor(); fl.position.y = -3.4; g.add(fl);
   const N = 17, nodes = [];
   const pts = [V(0, 0.4, 0), V(-1.7, 1.3, -0.3), V(1.5, 1.4, 0.2), V(-2.6, -0.3, 0.4), V(2.4, -0.2, -0.2), V(-1.1, -1.0, 0.6), V(1.0, -0.9, 0.3), V(0.1, 2.1, -0.6), V(-3.3, 1.2, -1), V(3.0, 1.3, -1.1), V(-0.6, 1.0, 1.2), V(0.9, 0.3, -1.4), V(-2.0, 2.4, -1.5), V(1.9, 2.5, -1.6), V(-3.6, -1.0, -1.4), V(3.4, -1.0, -1.6), V(0.0, -1.6, -1.0)];
   const clay = clayMaterial({ ...U, uDim: { value: 0 } }); clay.uniforms.uClip = { value: -10 };
@@ -588,10 +588,10 @@ export function graphSet(ctx) {
   const flows = [];
   E.forEach(([a, b], i) => { const m = H.flowMat(CYAN, 0.35 + (i % 4) * 0.08, 0.3); flows.push(m); g.add(H.tube([nodes[a], nodes[b]], 0.012, m)); });
   // rogue
-  const rp = V(5.6, 0.2, 0.6);
+  const rp = V(3.0, -1.8, 1.6);
   const rs = new THREE.Mesh(new THREE.SphereGeometry(0.42, 40, 28), spheres[0].material.clone()); rs.material.uniforms = { uC: { value: RED } }; rs.position.copy(rp); g.add(rs);
   const rl = new THREE.PointLight(RED, 6, 4); rl.position.copy(rp); g.add(rl);
-  const fail = H.flowMat(RED, 1.6, 0.0); const failT = H.tube([rp, rp.clone().lerp(nodes[4], 0.5).add(V(0, 0.2, 0)), nodes[4]], 0.01, fail); g.add(failT);
+  const fail = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 0.25, 0.35), toneMapped: false, transparent: true, opacity: 0.85 }); fail.uniforms = { uTime: { value: 0 }, uA: { value: 1 } }; const failT = H.tube([rp, rp.clone().lerp(nodes[4], 0.5).add(V(0, 0.2, 0)), nodes[4]], 0.012, fail); g.add(failT);
   const ghostMat = clayMaterial({ ...U, uDim: { value: 0 } }); ghostMat.uniforms.uClip.value = clay.uniforms.uClip.value; ghostMat.uniforms.uBright.value = 0.5;
   const gv = variants[0]; const ghost = new THREE.InstancedMesh(gv.geometry.clone(), ghostMat, 1); ghost.geometry.setAttribute('aFocus', new THREE.InstancedBufferAttribute(new Float32Array([0.3]), 1)); ghost.geometry.setAttribute('aSeed', new THREE.InstancedBufferAttribute(new Float32Array([0.1]), 1)); g.add(ghost);
   const h1 = H.haze(VIOLET, 10, 0.12); h1.position.set(-2, 0, -4); g.add(h1); const h2 = H.haze(RED, 2.5, 0.25); h2.position.copy(rp); g.add(h2);

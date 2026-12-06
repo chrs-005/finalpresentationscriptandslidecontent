@@ -47,7 +47,7 @@ export function initUI({ slides, onGo }) {
   const placeBrand = (animate) => {
     brand.classList.toggle('anim', !!animate);
     const ph = slides[i].id === 'cover' && layer.querySelector('.s-cover .brand-ph');
-    const pad = Math.max(28, Math.min(88, innerWidth * 0.05)), top = Math.max(22, Math.min(40, innerHeight * 0.04));
+    const F = window.__frame ? window.__frame() : { fl: 0, ft: 0, p: innerWidth / 1920 }, pad = F.fl + 88 * F.p, top = F.ft + 40 * F.p;
     if (ph) { const r = ph.getBoundingClientRect(); brand.style.left = r.left + 'px'; brand.style.top = r.top + 'px'; brand.classList.add('big'); }
     else { brand.classList.remove('big'); brand.style.left = pad + 'px'; brand.style.top = top + 'px'; }
   };

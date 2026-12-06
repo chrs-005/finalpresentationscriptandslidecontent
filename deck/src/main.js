@@ -87,9 +87,10 @@ function takeSnap() {
 }
 
 const ui = initUI({ slides: SLIDES, onGo: i => goTo(i) });
-window.__proj = v => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * innerWidth, (1 - p.y) / 2 * innerHeight]; };
+window.__frame = () => { const fw = Math.min(innerWidth, innerHeight * 16 / 9), fh = fw * 9 / 16; return { fw, fh, fl: (innerWidth - fw) / 2, ft: (innerHeight - fh) / 2, p: fw / 1920 }; };
+window.__proj = v => { const p = v.clone().project(camera), F = window.__frame(); return [F.fl + (p.x + 1) / 2 * F.fw, F.ft + (1 - p.y) / 2 * F.fh]; };
 initLinkViz('matrix');
-function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); composer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+function resize() { const F = window.__frame(), w = Math.round(F.fw), h = Math.round(F.fh); renderer.setSize(w, h, false); composer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 
 const start = Math.max(0, SLIDES.findIndex(s => s.id === location.hash.slice(1)));

@@ -35,7 +35,7 @@ export function initLinkViz(slideId = 'matrix') {
   const st = document.createElement('style');
   st.textContent = `
 @font-face{font-family:KMain;src:url(${fMain}) format('woff2')}@font-face{font-family:KMath;src:url(${fMath}) format('woff2')}
-.lv{position:absolute;right:4vw;top:50%;width:${W}px;height:${H}px;transform-origin:100% 50%;pointer-events:none}
+.lv{position:absolute;right:4%;top:50%;width:${W}px;height:${H}px;transform-origin:100% 50%;pointer-events:none}
 .lv .bg{position:absolute;inset:0;border-radius:18px;background:rgba(8,10,26,.78);border:1px solid rgba(120,140,255,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:opacity .7s ease;transition-delay:var(--dl,0s)}
 .lv svg{position:absolute;inset:0;overflow:visible}
 .lv .e{position:absolute;left:0;top:0;transform:translate(var(--x),var(--y)) translate(-50%,-50%) scale(var(--s,1));transition:transform 1.15s cubic-bezier(.65,0,.35,1),opacity .55s ease,color .8s;transition-delay:var(--dl,0s);will-change:transform}
@@ -56,7 +56,7 @@ export function initLinkViz(slideId = 'matrix') {
   const D = (cls, html) => { const e = document.createElement('div'); e.className = 'e ' + cls; e.innerHTML = html; box.appendChild(e); return e; };
   const put = (e, x, y, o = 1, s = 1, dl = 0) => { e.style.setProperty('--x', x + 'px'); e.style.setProperty('--y', y + 'px'); e.style.setProperty('--s', s); e.style.setProperty('--dl', dl + 's'); e.style.opacity = o; };
   let scale = 1;
-  const fit = () => { scale = Math.min(innerWidth * 0.43 / W, innerHeight * 0.8 / H); box.style.transform = `translateY(-50%) scale(${scale})`; }; fit(); addEventListener('resize', () => { fit(); proj = null; });
+  const fit = () => { const F = window.__frame(); scale = Math.min(F.fw * 0.43 / W, F.fh * 0.8 / H); box.style.transform = `translateY(-50%) scale(${scale})`; }; fit(); addEventListener('resize', () => { fit(); proj = null; });
   // screen point of a 3D position, in box coordinates
   let proj = null;
   const project = () => { const r = box.getBoundingClientRect(); const f = v => { const [sx, sy] = window.__proj(v); return [(sx - r.left) / scale, (sy - r.top) / scale]; };

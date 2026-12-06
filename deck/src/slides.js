@@ -56,7 +56,7 @@ export const SLIDES = [
   },
   {
     id: 'origin', layout: 'left', time: '1:00', set: 'hall', steps: 2, fog: 0.02, drift: 0.25, bloom: 0.25, bloomTh: 0.7, p: { focus: 'form', dim: 0.82, rings: 0, arcs: 0 },
-    cam: a => ({ pos: at(a.pair, -1.1, 0.55, -2.6), tgt: at(a.pair, 0.75, 0.05, 0), fov: 40 }),
+    cam: a => ({ pos: at(a.pair, -1.1, 0.55, -2.6), tgt: at(a.pair, 1.0, 0.05, 0), fov: 40 }),
     html: `
       <h2 data-e>“Are the seats around you occupied?”</h2>
       <p class="lead" data-e>Prof. Bazzi’s EECE 331 attendance form</p>
@@ -73,11 +73,11 @@ export const SLIDES = [
     html: `
       <h2 class="huge" data-e>Biometrics?</h2>
       <p class="lead" data-e>Proves who you are, but at a price.</p>
-      <ul class="pts">${pt('y', '<b>Non-transferable:</b> only you have your face')}${pt('n', '<b>Invasive:</b> fingerprints, face recognition, cameras in class')}${pt('n', '<b>Costly:</b> scanners or cameras in every room, plus secure storage of biometric data')}</ul>`,
+      <ul class="pts">${pt('y', '<b>Non-transferable:</b> only you have your face')}${pt('n', '<b>Invasive:</b> fingerprints, face recognition, cameras in class')}</ul>`,
   },
   {
     id: 'social', layout: 'left', time: '1:15', set: 'graph', fog: 0.025,
-    cam: a => ({ pos: V(-0.4, 1.3, 14.2), tgt: V(-0.8, 0.4, 0), fov: 40 }),
+    cam: a => ({ pos: V(-4.2, 1.0, 12.6), tgt: V(-4.6, 0.3, 0), fov: 46 }),
     html: `
       <h2 data-e>Social identity: classmates recognize classmates</h2>
       <p class="lead" data-e>The protocol must be:</p>
@@ -85,7 +85,7 @@ export const SLIDES = [
   },
   {
     id: 'variations', layout: 'wide', time: '1:15', set: 'graph', fog: 0.025,
-    cam: a => ({ pos: V(0.2, 2.6, 17.5), tgt: V(0.2, -3.6, 0), fov: 42 }),
+    cam: a => ({ pos: V(0.6, 3.2, 20), tgt: V(0.6, -4.6, 0), fov: 42 }),
     html: `
       <h2 data-e>Each idea we tried broke a rule</h2>
       <table class="vt"><tr><th data-e>Idea</th><th data-e>Parallel</th><th data-e>Non-transferable</th><th data-e>Non-invasive</th><th data-e>Non-disruptive</th><th data-e>Any seating</th><th data-e>Why it fails</th></tr>
