@@ -2,6 +2,7 @@
 
 Shared workspace for the EECE 501 final presentation (18 min + 7 min Q&A).
 
+- **`PRESENTATION_TODO.md`**: to-do list before Tuesday (missing template slides, wording to match the final report, Q&A prep). **Read this first.**
 - **`SLIDES.md`**: every slide's on-screen text, spoken script and visual. **Start here.**
 - **Live deck**: https://claude.ai/artifact/Jc3GpJ4akDYkTBBz36SZ3X (opens only if Christophe has shared it with you; otherwise use `deck/index.html`)
 - **`PROJECT_CONTEXT.md`**: the whole project background (progression, midterm, experiments, results, novelty check, spring plan, slide decisions). Read it if anything in the slides is unclear.
