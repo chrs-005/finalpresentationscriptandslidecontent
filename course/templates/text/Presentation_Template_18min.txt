@@ -1,0 +1,195 @@
+EECE 501 · FINAL YEAR PROJECT · FALL PRESENTATION
+
+PROJECT XX
+
+[Enter your project title]
+
+TEAM                     ADVISOR            SPONSORED BY
+
+[Student 1, Discipline]  [Advisor name]     [Sponsor name]
+[Student 2, Discipline]
+[Student 3, Discipline]  CO-ADVISOR
+[Student 4, Discipline]
+                         [Co-advisor name]
+                                                                                    18:00 total
+
+Slide                     What it must show                         Time   Ends at  Everyone presents
+Title                     Project, team, advisor, sponsor           0:30   0:30
+Outline                   Roadmap and who presents what             0:30   1:00     Each member is graded individually. Share the
+Motivation & needs        Problem, scope, importance, needs         2:00   3:00     speaking time fairly.
+Technical background      Prior work, grouped by approach           2:00   5:00
+Gap & our position        Comparison table, what is new             1:00   6:00     Rehearse with a timer
+Methodology               Block or flow diagram of the solution     2:00   8:00
+Specs & deliverables      Measurable requirements, outputs          1:30   9:30     The pill on each slide is its time budget. Rehearse
+Constraints               Technical and non-technical               1:30   11:00    with a timer.
+Standards                 Cited standards, how they apply           0:30   11:30
+Design alternatives       Options compared, choice justified        2:30   14:00
+Implementation & testing  What is built, test results               2:30   16:30
+Schedule & resources      Gantt chart for spring, tools             1:00   17:30
+Conclusion                Achieved so far, next steps               0:30   18:00
+Total                     Questions follow, outside the 18 minutes  18:00
+OUTLINE                             [Presenter]  06 Constraints & standards   0:30 · ends at 1:00
+                                    [Presenter]  07 Design alternatives
+Outline                             [Presenter]  08 Implementation & testing             [Presenter]
+                                    [Presenter]  09 Schedule & resources                 [Presenter]
+01 Motivation & desired needs       [Presenter]  10 Conclusion                           [Presenter]
+02 Technical background                                                                  [Presenter]
+03 Gap in the literature                                                                 [Presenter]
+04 Proposed methodology
+05 Specifications & deliverables
+
+Project XX · [Short project title]                                                                    2
+01 · MOTIVATION & DESIRED NEEDS                                              2:00 · ends at 3:00
+
+[One sentence stating the problem you solve]
+
+Why it matters                                                               Desired needs
+
+How the problem came to you and why it is important to others. Back it with  The exact needs the project satisfies, tied to the motivation.
+statistics and cited sources.                                                e.g. “The visually impaired need an efficient way to enter data on a computer.”
+e.g. “[X]% of [users] face [problem] [ref]”
+
+   Scope                                                                     [Image or figure]
+
+    What the project covers, and what it does not.                           A photo or chart that shows the problem.
+
+Project XX · Presenter: [Student name]                                                                                                                                        3
+02 · TECHNICAL BACKGROUND                                                                                               2:00 · ends at 5:00
+
+How others have tackled this problem                                                  Approach C: [category name]
+
+Approach A: [category name]                        Approach B: [category name]        Key works in this group [5], [6].
+                                                                                      Pros: […]
+Key works in this group [1], [2]: papers, patents  Key works in this group [3], [4].  Cons: […]
+or products.
+                                                   Pros: […]
+Pros: […]                                          Cons: […]
+Cons: […]
+Add one figure from a cited source.
+
+Project XX · Presenter: [Student name]                                                                                                       4
+03 · GAP IN THE LITERATURE                                                                                  1:00 · ends at 6:00
+
+Where our project fits                                                                      Limitation
+                                                                                            […]
+Work                                    [Metric 1]  [Metric 2]                  [Metric 3]  […]
+[Ref 1]                                 […]         […]                         […]         […]
+[Ref 2]                                 […]         […]                         […]         [What we add]
+[Ref 3]                                 […]         […]                         […]
+This project (target)                   […]         […]                         […]
+
+The gap we address
+
+[One or two sentences: what no prior work does, and how this project differs.]
+
+Project XX · Presenter: [Student name]                                                                                           5
+04 · PROPOSED METHODOLOGY                                                                                           2:00 · ends at 8:00
+
+Our approach                                                                            Key steps
+
+                     [Block diagram, flow diagram, state diagram or pseudo-code of the  1. [Step]
+                               proposed system. Label every block and interface.]       2. [Step]
+                                                                                        3. [Step]
+                                                                                        4. [Step]
+
+                                                                                        Builds on
+
+                                                                                        Which background work it draws on [ref].
+
+Project XX · Presenter: [Student name]                                                                                                   6
+05 · SPECIFICATIONS & DELIVERABLES                                                                            1:30 · ends at 9:30
+
+What the design must achieve                                   Deliverables
+
+Requirement        Target value         How we verify          The exact items handed over at the end of the project. Be
+[Specification 1]  [e.g. ≥ 90%]         [Test or measurement]  specific.
+[Specification 2]  [e.g. THD < 1%]      […]                    e.g. working prototype, source code, test report
+[Specification 3]  [e.g. 0–75 °C]       […]
+[Specification 4]  […]                  […]
+
+Project XX · Presenter: [Student name]                                                                                             7
+06 · CONSTRAINTS                                                                                                                  1:30 · ends at 11:00
+
+Constraints on the design                                                                        Impact on the design
+
+Technical                                     Non-technical                                      For each constraint, the design decision it drives.
+
+Performance, size, power consumption and      Pick the ones that apply: economic,
+others tied to the specifications.            environmental, sustainability, manufacturability,
+                                              health and safety, social, political.
+Not challenges you faced, such as “we had to
+learn 3D modeling”.                           Avoid cost unless you can prove you met it.
+
+Project XX · Presenter: [Student name]                                                                                                                  8
+06 · APPLICABLE STANDARDS               What it covers                                                      0:30 · ends at 11:30
+                                        […]
+Standards we follow                     […]             How it applies to our design
+                                        […]             […]
+  Standard                                              […]
+  [e.g. IEEE 802.11ax] [ref]                            […]
+  [e.g. IEC / ITU standard] [ref]
+  [Standard 3] [ref]
+
+Project XX · Presenter: [Student name]                                                                                            9
+07 · DESIGN ALTERNATIVES                                                                                                        2:30 · ends at 14:00
+
+Options we weighed, and our choice                                                                                Alternative 3: [name]
+                                                                                                                  […]
+Criterion (from specs & constraints)    Alternative 1: [name]            Alternative 2: [name]                    […]
+[Spec or constraint]                    […]                              […]                                      […]
+[Spec or constraint]                    […]                              […]                                      […]
+[Spec or constraint]                    […]                              […]
+Decision                                [Adopted / rejected]             […]
+
+Why we adopted [Alternative X]                                           Design iterations
+
+[Justify against the requirements and constraints. Cover high-level and  What changed between versions, and why.
+component-level choices.]
+
+Project XX · Presenter: [Student name]                                                                                                                10
+08 · IMPLEMENTATION & TESTING                                                                                  2:30 · ends at 16:30
+
+What we have built and tested so far                                                 Test plan
+
+                                                                                     What was tested, at component or system
+                                                                                     level, and how.
+
+[Photo, screenshot or simulation of the  [Measured or simulated results: plot with
+       implemented component]            axes, units and the target from the specs]
+
+                                                                                     Analysis
+
+                                                                                     Results against the specs: met, or not yet,
+                                                                                     and why.
+
+Project XX · Presenter: [Student name]                                                                                               11
+09 · SCHEDULE & RESOURCES                                                                                                 1:00 · ends at 17:30
+
+Plan for the spring semester                                                               Resources & tools
+
+                                        [Jan]  [Feb]                  [Mar]  [Apr]  [May]  Software, hardware and parts to order, with
+                                                                                           prices if known. Mark tools you still need to
+[Task 1] · [Owner]                                                                         learn.
+[Task 2] · [Owner]
+[Task 3] · [Owner]
+[Integration]
+[System testing]
+[Final report & demo]
+
+Replace with your Gantt chart: tasks, owners, milestones, deadlines.
+
+Project XX · Presenter: [Student name]                                                                                                          12
+10 · CONCLUSION                                                                                              0:30 · ends at 18:00
+
+Where we stand                          Next steps
+
+   Achieved this semester               [Two or three short points, matching the schedule]
+
+    [Two or three short points]
+
+Project XX · Presenter: [Student name]                                                                                             13
+Thank you
+
+Questions?
+Project XX · [Project title] · Advisor: [Advisor name]
+

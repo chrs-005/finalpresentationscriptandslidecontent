@@ -1,0 +1,59 @@
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Minutes for the Weekly Group Meeting – Submitted per Group
+
+Meeting # Date:  Time: Duration: Meeting called by: Minutes Taker:
+
+2  10/6/26       10:35 am 1 hour q Advisor Students Tatiana Nohra
+
+Attendees:
+Louay Bazzi, Tatiana Nohra, Christophe El Chabab, Joey Saade
+
+Briefly summarize the main discussions during the meeting:
+
+ Brainstorming on the base protocol. Guiding principle: do not assume an initial attendee list. The list should be recoverable afterwards from
+ what attendees say about each other (like a new school, where after a month everyone knows who was present). Overlapping groups make
+ collusion harder than isolated cliques.
+
+ Idea (raise-hand protocol): attendees are paired. One raises a hand with a number; the paired attendee confirms they see that person and gives
+ their name. Position questions (row, who is nearby) were also suggested.
+
+ Concerns: neighbors can vouch for a missing friend, so assignment should be random; random pairing fails when attendees do not know each
+ other; at AUB everyone knows each other, so few would report a friend; one person could hold two phones; lying is always possible.
+
+ Search direction: look for work where identity is verified from sensory information perceived by other attendees. Other applications
+ mentioned: work meeting rooms (~20 people), conferences and events, banking.
+
+Briefly summarize the conclusions drawn regarding the above-mentioned discussions:
+
+ Start working toward one base protocol to refine and analyze mathematically,
+ iterating through debate (two members act as devil's advocate against the third's
+ idea). The raise-hand peer confirmation idea is a promising start, with open
+ issues: neighbor collusion, strangers, and familiar groups.
+
+ For the next meeting: more literature, more brainstorming, and a concrete
+ application other than classroom attendance. The group will meet this week and
+ update Louay at the next meeting.
+
+Enumerate the assigned tasks by the FYP advisor for each student + the deadline for delivery:
+
+   Assigned Task / Per Student                                Name of the Deadline
+                                                                 Student
+
+More literature: work where identity is verified       Tatiana Nohra         Next
+from information perceived by other attendees          Christophe El Chabab  meeting
+                                                       Joey Saade
+Find a concrete application other than classroom                             Next
+attendance                                             Tatiana Nohra         meeting
+                                                       Christophe El Chabab
+                                                       Joey Saade
+
+Literature on how social identity is established in a  Tatiana Nohra         Next
+social context                                         Christophe El Chabab  meeting
+                                                       Joey Saade
+
+Brainstorm and debate a base protocol (devil's         Tatiana Nohra         Next
+advocate); meet this week                              Christophe El Chabab  meeting
+                                                       Joey Saade
+

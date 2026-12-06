@@ -1,0 +1,389 @@
+  AMERICAN UNIVERSITY OF BEIRUT
+
+                    Project XX:
+             Enter your project title
+
+                                              by
+
+                    Student 1, Discipline
+                    Student 2, Discipline
+                    Student 3, Discipline
+                    Student 4, Discipline
+
+               Advisor: Enter Advisor Name
+
+            Co-Advisor: Enter co-advisor name
+
+           Sponsored by: Enter sponsor name
+
+                                   A final year project
+               submitted in partial fulfillment of the requirements
+
+                     for the degree of Bachelor of Engineering
+
+             to the Department of Electrical and Computer Engineering
+
+of the Maroun Semaan Faculty of Engineering and Architecture (MSFEA)
+                        at the American University of Beirut
+                                     Beirut, Lebanon
+Acknowledgments
+
+Put an acknowledgment for any help or support received during the scope of the
+FYP.
+
+                                                   ii
+Executive Summary
+
+The executive summary should be one page or less. The purpose of this sum-
+mary is to give a snapshot of the overall structure of the final year project and
+the progress accomplished.
+Accordingly, you should include the following:
+1- A summary about the motivation for your project
+2- What is the problem that is being solved
+3- The constraints related to your project
+4- A brief summary about the proposed solution
+5- A brief summary about the progress accomplished so far
+
+                                                  iii
+Contents
+
+Acknowledgments                  ii
+
+Executive Summary                iii
+
+List of Figures                  vi
+
+List of Tables                   vii
+
+1 Introduction                   1
+
+1.1 Motivation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+
+1.2 Desired Needs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+
+2 Technical Background           2
+
+2.1 RF based Phased Arrays for 5G Communication Systems . . . . . 2
+
+2.1.1 Discussions . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+
+2.2 Detecting and Classifying RF Signals using Machine Learning . . 2
+
+2.2.1 Discussions . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+
+2.3 Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+3 Proposed Solution Methodology  4
+
+3.1 Requirement Specifications . . . . . . . . . . . . . . . . . . . . . . 4
+
+3.2 Deliverables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+
+4 Technical/Non-Technical Constraints and Applicable Standards 5
+    4.1 Project Constraints . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+           4.1.1 Technical Constraints . . . . . . . . . . . . . . . . . . . . . 5
+           4.1.2 Non-Technical Constraints . . . . . . . . . . . . . . . . . . 5
+    4.2 Applicable Standards . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+5 Progress Description           7
+
+5.1 Preliminary Design Alternatives . . . . . . . . . . . . . . . . . . . 7
+
+5.1.1 Design Alternative 1 . . . . . . . . . . . . . . . . . . . . . 7
+
+5.1.2 Design Alternative 2 . . . . . . . . . . . . . . . . . . . . . 7
+
+5.2 Preliminary Implementation and testing . . . . . . . . . . . . . . 7
+
+                        iv
+6 Conclusion                                      9
+
+A List of Resources and Engineering Tools Needed  10
+
+B Detailed Project Schedule                       11
+
+C Weekly Meeting Minutes                          12
+
+Bibliography                                      14
+List of Figures
+
+    2.1 A typcial WLAN RF receiver . . . . . . . . . . . . . . . . . . . . 3
+
+                                                  vi
+List of Tables
+
+    2.1 An example table . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+                                                  vii
+Chapter 1
+
+Introduction
+
+This chapter should include a complete description of the problem that is being
+solved. You must:
+1- Outline the scope of the project.
+2- How did the problem present itself to you in the first place?
+3- Describe the nature of the problem in detail and its importance.
+Accordingly, this chapter must clearly include description of motiva-
+tion for the project and the desired needs it satisfies.
+
+1.1 Motivation
+
+Why is your project important to others? Including statistics and references are
+highly recommended to motivate your project.
+
+1.2 Desired Needs
+
+What are the exact needs that your project will satisfy?
+Example: The visually impaired need an efficient and effective way to enter
+data on the computer. This is a more specific listing of the needs and should be
+related to the motivation.
+
+                                                   1
+Chapter 2
+
+Technical Background
+
+The purpose of the technical background is to understand if the problem tackled
+in your FYP or one similar to it exist anywhere else? Who is working on it?
+How have others solved it? Critically evaluate the pros and cons of the major
+approaches taken by previous work (paper, patents, products, etc..). Clearly
+indicate how your approach or system is or will be differentiated from the ones
+already done (if any). It is important to present the literature in an organized
+and categorized way.
+
+2.1 RF based Phased Arrays for 5G Communi-
+       cation Systems
+
+In this work [1], ....
+
+2.1.1 Discussions
+
+The advantage of the work presented ...
+
+2.2 Detecting and Classifying RF Signals using
+       Machine Learning
+
+In this work, ...
+
+2.2.1 Discussions
+
+The advantage of the work presented in Fig. 2.1 and summarized in Table 2.1 ...
+                                                   2
+                        Figure 2.1: A typcial WLAN RF receiver
+                                 Table 2.1: An example table
+                                        Title 1 Title 2 Title 3
+
+                             Row1 cell4 cell5 cell6
+                             Row2 cell7 cell8 cell9
+
+2.3 Summary
+
+In this section, you compare all the work that you have presented and based on
+such comparison you clearly state which problem your FYP will tackle.
+
+                                                   3
+Chapter 3
+
+Proposed Solution Methodology
+
+In this chapter, you need to outline your solution approach to solving the prob-
+lem. What is the methodology that you will follow? It is very encouraged to use
+diagram (flow diagrams, sequence diagrams, state diagrams, pseudo code, etc.)
+to represent (or summarize) particular functions of your design. Do not forget
+that your proposed solution will be based on the technical background that you
+identified in the previous chapter.
+
+    After presenting your proposed solution, you need to next discuss the en-
+gineering requirements related to your project and the corresponding project
+deliverables.
+
+3.1 Requirement Specifications
+
+Include in this section the formal requirements and specifications that your design
+must satisfy. This should be a formal description of the technical specifications
+of your final product. Some examples of the engineering requirements:
+
+    • The system should detect 90 % of all human faces in an image.
+    • The amplifier will have a total harmonic distortion less than 1%.
+    • The system will have a reliability of 95% in five years.
+    • The system will be operational from 4AM to 10PM, 365 days a year.
+    • The system should be able to operate in the temperature range of 0◦C to
+
+       75◦C.
+
+3.2 Deliverables
+
+List the exact deliverable required from you at the end of the project. Be specific.
+
+                                                   4
+Chapter 4
+
+Technical/Non-Technical
+Constraints and Applicable
+Standards
+
+This chapter is divided into two main parts.
+
+4.1 Project Constraints
+
+In the first part, you need to list and describe the constraints of your project
+(example: performance, size, power consumption, environmental, economical,
+social, political, ethical, etc.). These constraints must be related to the proposed
+solution outlined in 3. The constraints can be summarized as follows:
+
+4.1.1 Technical Constraints
+
+Clearly the technical constraints would be related to the specifications but there
+could be additional ones. These are NOT the technical challenges you faced in
+the project! So please do not include things like we had to learn 3D modeling or
+how to program a PLC.
+
+4.1.2 Non-Technical Constraints
+
+Try to avoid cost from the non-technical constraints because it is very challenging
+to prove you satisfied this constraint.
+
+    The list below summarizes some of the most common constraints
+that can be related to the FYP:
+
+                                                   5
+   1. Economic: This constraint includes the feasibility of implementing the
+       project from a business and economic perspective (budget, bill of mate-
+       rials, timeline, power requirements, etc.).
+
+   2. Environmental: This constraint relates to the impact of the proposed design
+       on the environment as well as the impact of the environment on the design
+       (i.e. temperature range, humidity, vibration, electromagnetic interference
+       immunity, shock, etc.).
+
+   3. Sustainability: Such constraint refers to the sustainability of resources, in-
+       cluding material, energy, supplies, manufacturing techniques, personnel,
+       operation, as well as reliability, lifetime, durability, reusability, and main-
+       tainability.
+
+   4. Manufacturability: For this constraint, the manufacturing process of the
+       proposed design must be discussed. A discussion about the size, weight,
+       packaging, material and parts availability should be considered.
+
+   5. Health and Safety: In this constraint, you should include safety standards
+       as well as impact of the design on users (for example, electrical or physical
+       hazards).
+
+   6. Social: This includes a discussion on the impact of the proposed design on
+       the society at local and global levels.
+
+   7. Political: Political constraints address relationships to political, govern-
+       mental, or union organizations. Examples include obtaining governmental
+       approvals; determining the acceptance of designs for use in different envi-
+       ronments.
+
+4.2 Applicable Standards
+
+You need to include the list of applicable standards used or related to the project.
+Make sure you include citations for all standards used (IEEE, ITU, etc. . . ).
+
+    Do not forget to discuss how these standards are related to the pro-
+posed solution outlined in 3
+
+    The IEEE standards can be found on link: [IEEE Standards]
+
+                                                   6
+Chapter 5
+
+Progress Description
+
+This chapter demonstrates that you considered different design alternatives at
+both the macro and micro level. This means that both high level design choices
+and low level (typically implementation) alternatives are being considered.
+
+The design decisions must be related and justified based on the re-
+quirements and specifications and the technical and non-technical con-
+straints outlined in the previous chapters.
+
+You need to describe the design iterations (if any at this point) that you went
+through to refine your design. Note that this section is a primary factor in the
+assessment. Note, in contrast to the methodology, here is where you technically
+describe your alternatives, and focus on the adopted one.
+
+It is highly encouraged for you to utilize diagrams and illustrations.
+
+5.1 Preliminary Design Alternatives
+
+Clearly indicate the current design choices (high and low level) and relate them
+to requirements and constraints.
+
+5.1.1 Design Alternative 1
+5.1.2 Design Alternative 2
+
+5.2 Preliminary Implementation and testing
+
+By the end of the fall term you are expected to have started implementing your
+design (or parts of it) and partially testing components of it. Include details
+
+                                                   7
+of the implemented components and their testing. Again, use illustrations and
+diagrams generously. They are very effective in conveying the idea.
+
+                                                   8
+Chapter 6
+Conclusion
+
+This chapter concludes the report by summarizing what has been achieved so far
+and what are the next steps to be taken.
+
+                                                   9
+Appendix A
+List of Resources and
+Engineering Tools Needed
+
+Preliminary list of software and hardware tools used/needed and any components
+or material that needs to be ordered with the price (if known). Indicate for each
+tool if it is something new you have to learn.
+
+                                                  10
+Appendix B
+Detailed Project Schedule
+
+Include a detailed and updated schedule including the project implementation
+and assessment/testing plan for the next semester. Discuss the project’s target
+and milestone dates. If you will be implementing your project in discrete stages,
+describe them and discuss how far you think you will be able to get. Include the
+schedule and work plan laying out all identified tasks, task duration, task divi-
+sion of labor, scheduled meetings, deadlines, milestones, and deliverable. This
+schedule should obviously take into account the proposed solution outlined in 3.
+You are required to use ”Gantt Chart” to develop a detailed schedule
+for the team’s member.
+
+                                                  11
+Appendix C
+Weekly Meeting Minutes
+
+                                                  12
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Minutes for the Weekly Group Meeting – Submitted per Group
+
+Meeting # Date:  Time:  Duration: Meeting called by: Minutes Taker:
+                                           Advisor Students
+
+Attendees:
+
+Briefly summarize the main discussions during the meeting:
+
+Briefly summarize the conclusions drawn regarding the above-mentioned discussions:
+
+Enumerate the assigned tasks by the FYP advisor for each student + the deadline for delivery:
+
+            Assigned Task / Per Student                     Name of the Deadline
+                                                               Student
+Bibliography
+
+[1] J. Zhang, K. Zhao, L. Wang, S. Zhang, and G. F. Pedersen, “Dual-polarized
+    phased array with end-fire radiation for 5g handset applications,” IEEE
+    Transactions on Antennas and Propagation, vol. 68, no. 4, pp. 3277–3282,
+    2019.
+
+                                                  14
+

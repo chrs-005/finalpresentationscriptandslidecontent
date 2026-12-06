@@ -1,0 +1,47 @@
+American University of Beirut
+
+EECE 501 - Final Year Project
+Course Coordinator - Dr. Youssef Tawk
+Weekly Progress Report - Submitted per Student
+
+Name:                                                             Date:
+
+Joey Saade                                                        31/10/2026
+
+Group Members Name:
+
+Joey Saade, Tatiana Nohra, Christophe El Chabab
+
+Total time in hours spent on the project during this week:                    2 hours
+List your personal contribution to the project during this week:
+
+- Participated in the October 27 advisor meeting and presentation of the updated protocol
+   combining Bluetooth proximity, seating reconstruction and peer verification using Moodle
+   profile photos.
+
+- Contributed to comparing CAPTCHA-style photo selection with individual presence questions,
+   including the use of decoy photos to identify indiscriminate approvals.
+
+- Discussed follow-up questions for conflicting peer answers, including relative-position questions
+   and the proposed warning mechanism.
+
+- Helped identify unresolved issues involving visibility, incorrect confirmations, conflicting
+   answers and fairness to students who are genuinely present.
+
+List your planned personal contribution to the project for the next week:
+
+   - Work with Christophe to specify the protocol step by step, covering Bluetooth inputs, peer
+      selection, question format and follow-up verification.
+
+   - Compare the two peer-question formats and clarify how decoy responses and contradictory
+      answers should affect verification.
+
+   - Define how students report that they cannot see or identify someone, and propose fair handling
+      of uncertainty and errors.
+
+   - Propose warning and conflict-resolution rules that avoid automatically penalizing a present
+      student; present the refined protocol at the next meeting.
+
+As of today, the teamwork within my group is:
+   [X] Excellent [ ] Good [ ] Ok [ ] Deteriorating [ ] Poor
+

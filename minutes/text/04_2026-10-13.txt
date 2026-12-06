@@ -1,0 +1,44 @@
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Minutes for the Weekly Group Meeting – Submitted per Group
+
+Meeting # Date: Time: Duration: Meeting called by: Minutes Taker:
+
+5  13/10/2026 10:30 am 1 h      q Advisor Students Christophe Chabab
+
+Attendees:
+
+ Tatiana Nohra, Christophe El Chabab, Joey Saade, Prof. Louay Bazzi
+
+Briefly summarize the main discussions during the meeting:
+
+ Discussed and refined the proposed Bluetooth-based attendance verification approach.
+ Agreed to use Bluetooth to detect nearby participants and display their registered images to nearby peers.
+ Discussed using human visual recognition to confirm that the detected device is actually being carried by its registered owner.
+ Reviewed the limitations of device-only proximity verification and the need to combine Bluetooth with social/peer verification.
+ Discussed technical feasibility, privacy, Bluetooth range, security risks, and possible false confirmations.
+ Defined the main research directions and tasks for the following week.
+
+Briefly summarize the conclusions drawn regarding the above-mentioned discussions:
+
+ The team agreed to continue with an initial protocol combining Bluetooth proximity detection with peer-based visual identity
+ verification. Bluetooth will establish that registered devices are nearby, while users will confirm the identity of nearby participants
+ using their displayed profile images. Further research is required to determine the appropriate Bluetooth implementation,
+ peer-selection mechanism, privacy requirements, and defenses against collusion, phone sharing, spoofing, and false verification.
+
+Enumerate the assigned tasks by the FYP advisor for each student + the deadline for delivery:
+
+   Assigned Task / Per Student                                                    Name of the Deadline
+                                                                                     Student
+
+Conduct technical research on Bluetooth discovery, range, communication,          Tatiana Nohra         18/10/2026
+device identification, and develop the initial Bluetooth-based protocol flow.
+
+Research the security threats of the proposed approach, including Bluetooth       Christophe El Chabab  20/10/2026
+
+spoofing, relay attacks, phone sharing, collusion, and false peer confirmations.
+
+Research existing social verification, peer attestation, and human-based identity Joey Saade            20/10/2026
+verification approaches.
+

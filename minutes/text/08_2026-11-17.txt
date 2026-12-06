@@ -1,0 +1,51 @@
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Minutes for the Weekly Group Meeting – Submitted per Group
+
+Meeting # Date: Time: Duration: Meeting called by: Minutes Taker:
+
+8  11/17/26 10:35 am 45 minutes  Advisor q Students Tatiana Nohra
+
+Attendees:
+
+ Tatiana Nohra, Christophe El Chabab, Joey Saade (Prof. Bazzi was not at this meeting)
+
+Briefly summarize the main discussions during the meeting:
+
+ - Prof. Bazzi did not have a meeting with us this week. We met as a team (Tatiana, Christophe, Joey).
+ - We wrote the report on the ALH classroom Bluetooth test together and analysed the results. Closer phones are
+ louder, but the readings are noisy. Exact seats are out of reach. The best methods find a phone’s real closest
+ neighbour about 8 times in 10, against about 7 in 10 for just asking the 3 loudest phones.
+ - We discussed in detail what the results mean for the protocol.
+ - We discussed whether to use fixed Bluetooth beacons to rebuild the class layout and learn its edges, and whether
+ the professor’s device in front of the lectern should be one of the beacons.
+ - We discussed what to test next, and agreed we need a behavioural test that checks how well people recognise
+ faces.
+
+Briefly summarize the conclusions drawn regarding the above-mentioned discussions:
+
+ - We adopt weighted multi-dimensional scaling (weighted MDS) with learned phone offsets to rebuild the seating
+ from Bluetooth readings.
+ - Bluetooth is used to choose who to ask, not to find exact seats.
+ - Beacons and the professor’s device at the lectern: not decided yet. We will ask Prof. Bazzi.
+ - The next step is a behavioural test of face recognition. We still need Prof. Bazzi to confirm where to run it: in his
+ class, or with a group of friends (friends know each other well, so recognition may look too easy).
+
+Enumerate the assigned tasks by the FYP advisor for each student + the deadline for delivery:
+
+   Assigned Task / Per Student                                              Name of the Deadline
+                                                                               Student
+
+Ask Prof. Bazzi: run the face test in his class or with friends; does AUB   Tatiana Nohra,      24 Nov 2026
+need approval to show selfies to classmates; about 10 minutes of class      Christophe El       (weekly
+time; beacons and lectern device                                            Chabab, Joey Saade  meeting)
+
+Prepare the design of the face-recognition test (grids of faces: near, far  Tatiana Nohra,      24 Nov 2026
+and decoy; selfies; seat entry) to present to Prof. Bazzi                   Christophe El       (weekly
+                                                                            Chabab, Joey Saade  meeting)
+Update the Bluetooth test report: add the method decision, correct the
+numbers, and put the behavioural test in the next steps                     Tatiana Nohra,      24 Nov 2026
+                                                                            Christophe El       (weekly
+                                                                            Chabab, Joey Saade  meeting)
+

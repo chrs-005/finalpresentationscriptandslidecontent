@@ -1,0 +1,47 @@
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Minutes for the Weekly Group Meeting – Submitted per Group
+
+Meeting # Date: Time: Duration: Meeting called by: Minutes Taker:
+
+6  10/20/26 10:35 am 1 hour              q Advisor q Students Tatiana Nohra
+
+Attendees:
+ Louay Bazzi, Tatiana Nohra, Christophe El Chabab, Joey Saade
+
+Briefly summarize the main discussions during the meeting:
+
+ Bluetooth pilot results: we presented the Bluetooth tests we ran (signal strength heard from each seat around the
+ broadcasting phone).
+
+ Graph reconstruction: Prof. Bazzi asked us to keep researching how Bluetooth can be used to reconstruct the
+ layout of the class and how people are seated. There should be existing technology that does this from the
+ relationships between signal strengths and the inferred distances between phones.
+
+ Protocol: the protocol we previously proposed needs to be refined, and we need ways to test it.
+
+Briefly summarize the conclusions drawn regarding the above-mentioned discussions:
+
+ Continue the Bluetooth work, focusing on graph reconstruction: find existing methods that rebuild the seating layout
+ from signal strengths and inferred distances, and study how signal strength relates to distance in our own data.
+
+ In parallel, refine the previously proposed protocol and design ways to test it. Present progress at the next meeting.
+
+Enumerate the assigned tasks by the FYP advisor for each student + the deadline for delivery:
+
+   Assigned Task / Per Student                                           Name of the Deadline
+                                                                            Student
+
+Research existing technologies that use Bluetooth to reconstruct the     Tatiana Nohra  Next meeting
+class layout and seating (graph reconstruction)
+
+Study how Bluetooth signal strength relates to distance, using our test  Tatiana Nohra  Next meeting
+data
+
+Refine the previously proposed protocol                                  Christophe El Chabab Next meeting
+                                                                         Joey Saade
+
+Find ways to test the protocol                                           Christophe El Chabab Next meeting
+                                                                         Joey Saade
+

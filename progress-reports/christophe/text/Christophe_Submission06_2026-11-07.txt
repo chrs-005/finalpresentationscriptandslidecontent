@@ -1,0 +1,42 @@
+American University of Beirut                        Date:
+EECE 501 – Final Year Project                         11/10/26
+Course Coordinator – Dr. Youssef Tawk
+Weekly Progress Report – Submitted per Student
+
+Name:
+Christophe El Chabab
+
+Group Members Name:
+
+Joey Saade, Tatiana Nohra, Christophe El Chabab
+
+Total time in hours spent on the project during this week: 3.5 h
+
+List your personal contribution to the project during this week:
+Conducted a comparative study of CAPTCHA-style and Quiz-style peer verification, analyzing
+their advantages and limitations.
+
+Helped develop a complete classroom attendance test protocol to evaluate peer-based presence
+verification.
+
+Prepared the test for deployment in real classroom conditions.
+
+Discussed potential testing opportunities with Dr. Louay, who offered to conduct a trial in
+EECE 331.
+
+List your planned personal contribution to the project for the next week:
+Finalize the application to be used for the classroom test and prepare download instructions for
+students.
+
+Design an optimized face-distribution strategy to maximize the information collected about
+students' presence or absence.
+
+Define how verification requests should be distributed among students to ensure sufficient
+coverage and reliable results.
+
+Prepare and coordinate the first classroom trial in EECE 331.
+
+As of today, the teamwork within my group is:
+
+Excellent  Good                                  Ok  Deteriorating  Poor
+

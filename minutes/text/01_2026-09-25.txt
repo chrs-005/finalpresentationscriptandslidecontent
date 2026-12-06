@@ -1,0 +1,49 @@
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Minutes for the Weekly Group Meeting – Submitted per Group
+
+Meeting # Date: Time: Duration: Meeting called by: Minutes Taker:
+
+1  25/09/26 4:00 pm 1 h                                     Advisor q Students Tatiana Nohra
+
+Attendees:
+
+ Tatiana Nohra, Christophe El Chabab, Joey Saade (brainstorm; advisor Prof. Louay Bazzi not present)
+
+Briefly summarize the main discussions during the meeting:
+
+ - Scope: non-intrusive attendance app based on social proof, where no student can check in on behalf of another.
+ - Threat model: proxy sign-in, QR/code relay, phone lending, GPS spoofing, Bluetooth relay, forged apps, collusion rings.
+ - Core protocol: passive Bluetooth (BLE) proximity graph - instructor phone as rotating anchor, mutual peer observations,
+   at least 3 distinct attesters per student - plus a random peer handshake for human validation.
+ - Anti-fraud: biometric-gated signing keys, one device per student, twin-device detection, Play Integrity / App Attest.
+ - Platform: web ruled out (browsers cannot broadcast BLE); Flutter mobile app, FastAPI + PostgreSQL, React dashboard.
+ - Evaluation: BLE feasibility test, scripted attacks, simulation, real-class pilot, formal bound on collusion.
+
+Briefly summarize the conclusions drawn regarding the above-mentioned discussions:
+
+ - Adopt the two-layer social proof-of-presence design as the proposal to present to Prof. Bazzi.
+ - Build a cross-platform Flutter app, Android first; iOS needs the app open ~30 s at the start of class.
+ - Draft timeline: working MVP by mid-November, lab attack tests before the end of the fall term, pilot in spring.
+ - Tentative roles: mobile & radio / backend & graph / security & evaluation - to be confirmed after advisor meeting.
+ - No development starts until Prof. Bazzi approves the direction on Tuesday 29/09/2026;
+   a list of open questions for him was prepared.
+
+Enumerate the assigned tasks by the FYP advisor for each student + the deadline for delivery:
+
+   Assigned Task / Per Student                                   Name of the Deadline
+                                                                    Student
+
+No advisor tasks (advisor absent). Team task:               Tatiana Nohra                             29/09/2026
+finalize technical plan and open questions for Prof. Bazzi
+
+Review the technical plan and prepare feedback              Christophe El Chabab 29/09/2026
+and questions for the advisor meeting
+
+Review the technical plan and prepare feedback              Joey Saade                                29/09/2026
+and questions for the advisor meeting
+
+Present the plan to Prof. Bazzi and obtain approval         All                                       29/09/2026
+of the project direction
+

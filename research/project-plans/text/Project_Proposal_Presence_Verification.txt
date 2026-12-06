@@ -1,0 +1,103 @@
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Proposed FYP by ECE Faculty Member
+
+Design Project Title:
+Privacy Preserving Presence Verification
+
+Co-Advisor Name (Choose one from the drop-down list):
+
+   Other (Specify):
+
+Project Description:
+
+How can we verify that a particular person is physically present at a given location and time
+without relying on invasive identification technologies? Phones, cards, passwords, and other
+credentials can be transferred to another person, while biometric approaches such as facial or
+voice recognition raise privacy concerns. The project is motivated in part by an attendance
+method used in EECE 331 in Fall 2025–26, in which students provided redundant observations
+of their physical surroundings and presence was established by exploiting the consistency
+among these observations. While the approach worked well and remained lightweight and
+non-invasive, it has a fundamental limitation: a person who is present can potentially act on
+behalf of someone who is absent. Classroom attendance provides a concrete example, but the
+problem of privacy-preserving presence verification is much broader.
+
+This is an exploratory, project with no prescribed solution. Students will investigate existing
+approaches and develop and prototype new ideas. One possible direction is collective presence
+verification, where people who are physically present contribute to establishing one another's
+presence, with evidence potentially accumulating through repeated interactions over time. The
+goal is to make false claims of presence difficult without substantial collusion, while keeping
+verification private, lightweight, and minimally dependent on personal devices. Students are
+encouraged to explore other approaches and to study the tradeoffs among privacy, security,
+usability, and scalability.
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Proposed FYP by ECE Faculty Member
+
+Expected Deliverables:
+Web or mobile application
+
+Technical Constraints:
+
+ 1. The system should quantify its resistance to collusion by measuring the minimum fraction of participants that must cooperate to
+ successfully falsify a presence claim.
+ 2. The system should operate using commonly available mobile devices, without requiring specialized biometric or surveillance
+ hardware.
+ 3. The system should support a large number of participants interacting concurrently and remain practical as the number of participants
+ increases.
+ 4. Presence verification should not depend solely on possession of a device or digital credential, since devices and credentials may be
+ deliberately shared.
+ 5. The system should minimize the collection and storage of personally identifiable or privacy-sensitive data.
+
+Non-Technical Constraints:
+1. The verification process should be lightweight and should not disrupt the activity during
+which presence is being verified.
+2. The system should be easy to use and should not require significant training or technical
+knowledge from participants.
+
+Contemporary Issues:
+1. Digital privacy
+2. Digital identity and authentication
+3. Biometric surveillance
+4. Trust in digital systems
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Proposed FYP by ECE Faculty Member
+Possible Applicable Standards:
+TBD
+
+Resources and Engineering Tools:
+TBD
+
+List of Disciplines (Choose at least one):
+          Applied Electromagnetics and RF Systems
+          Artificial Intelligence and Machine Learning
+          Biomedical Engineering
+          Communication and Signal Processing
+          Computer Hardware Systems
+          Computer Software Systems
+          Control Systems
+          Energy and Power Systems
+          Networks and Security
+          Other:
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Proposed FYP by ECE Faculty Member
+Multidisciplinary (External to ECE):
+
+          Mechanical Engineering (Identify):
+          Civil & Environmental Engineering (Identify):
+          Engineering Management (Identify):
+          Architecture/Graphic Design (Identify):
+          Other Programs (Identify)
+
+Required Courses and Sponsor (If Applicable):
+
+Required Number of Students:
+          3 students
+          4 students
+

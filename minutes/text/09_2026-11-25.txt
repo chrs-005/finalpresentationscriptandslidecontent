@@ -1,0 +1,59 @@
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Minutes for the Weekly Group Meeting – Submitted per Group
+
+Meeting # Date: Time: Duration: Meeting called by: Minutes Taker:
+
+9  11/25/26 10:35 am 1 hour                              q Advisor Students Tatiana Nohra
+
+Attendees:
+
+ Prof. Louay Bazzi, Tatiana Nohra, Christophe El Chabab
+
+Briefly summarize the main discussions during the meeting:
+
+  - Prof. Bazzi framed the Bluetooth part as an estimation (parameter recovery) problem: each reading m_ij is a function of the distance between
+  phones i and j plus some error. The assumptions we make about the noise decide the method: least squares, linear programming, convex
+  optimization (e.g. maximum likelihood) or a non-convex heuristic.
+  - Phone offsets can only be learned relative to the other phones, not in isolation.
+  - Second family: embedding approaches (graph/metric embedding with bounded distortion, spectral graph theory such as the eigenvalues of the
+  m_ij matrix). They do not start from a prior distribution.
+  - Output wanted: relative planar coordinates, invariant to translation and scale (scaled into a unit square). Mapping signal strength to distance exists
+  in the literature, and we already have a rule (6 dB).
+  - Tatiana found a paper on adaptive task assignment (dog/cat labels, workers of different reliability, fixed budget, Bayesian inference). It applies to
+  the adaptive CAPTCHA.
+  - Our data is one sequence of readings; we need more samples, or synthetic data.
+
+Briefly summarize the conclusions drawn regarding the above-mentioned discussions:
+
+  - Focus this semester on this one Bluetooth part, so we have a complete piece of work and results for the presentation. The behavioral test moves
+  to next semester.
+  - Master the literature on both approaches (estimation and embedding), then test both and compare. The literature should be large.
+  - Aim for something specific to this problem. Prof. Bazzi expects prior work on aggregating Bluetooth measurements, so we must look for it.
+  - Get more data: build a synthetic dataset and take more real samples.
+  - Use the noise-distribution and adaptive-assignment ideas to model how reliable each reading and each student is.
+
+Enumerate the assigned tasks by the FYP advisor for each student + the deadline for delivery:
+
+                    Assigned Task / Per Student                                Name of the Deadline
+                                                                                  Student
+
+Literature review: estimation (MLE, convex vs non-convex), embedding (graph    Tatiana Nohra,         Next meeting
+embedding distortion, spectral), and any work aggregating Bluetooth            Christophe El Chabab,
+measurements                                                                   Joey Saade
+
+Build a synthetic dataset (known layout, noise) to test both approaches; plan  Tatiana Nohra,         Next meeting
+collecting more real samples                                                   Christophe El Chabab,
+                                                                               Joey Saade
+
+Study the noise distribution and the signal-to-distance mapping, including     Tatiana Nohra,         Next meeting
+per-phone offsets                                                              Christophe El Chabab,
+                                                                               Joey Saade
+
+Read the adaptive task-assignment paper; prepare results and a presentation on Tatiana Nohra,         Next meeting
+
+the Bluetooth part                                                             Christophe El Chabab,
+
+                                                                               Joey Saade
+

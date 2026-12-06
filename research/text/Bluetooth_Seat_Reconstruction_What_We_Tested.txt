@@ -1,0 +1,111 @@
+Problem Formulation
+
+Input: Directed Bluetooth signal measurements    Dataset
+                                                   ▶ 39 classroom seats
+Mij (phone i hears phone j).                       ▶ 35 listener files
+Output: Relative planar positions xi ∈ [0, 1]2.    ▶ 1,165 directed readings
+
+Mij = A − 10n log10 ∥xi − xj ∥ + tj + ri + εij   Evaluation
+
+▶ tj : transmitting offset of phone j            ▶ Hit@3: Is the true nearest
+▶ ri : receiving offset of phone i                  phone among the 3
+▶ εij : measurement noise                           predicted?
+
+                                                 ▶ Map error (m) after
+                                                    alignment
+
+The objective is to recover relative positions, not absolute coordinates.
+
+                                                                               1/6
+Why Are Bluetooth Measurements Noisy?
+
+       ▶ Signal strength decreases with distance, approximately 5.4 dB per doubling of
+           distance.
+
+       ▶ Distance alone explains only part of the measurements (R2 = 0.34).
+       ▶ Phone-specific transmitting and receiving differences explain approximately 59%
+
+           of the variance.
+       ▶ Remaining noise is heavy-tailed and asymmetric: some readings differ by 10–25
+
+           dB from expectations.
+
+                                                                                                                                                                                                                        2/6
+Approaches Investigated
+
+1. Distance-based approaches               2. Statistical estimation (MLE)
+
+  ▶ Convert Bluetooth readings into          ▶ Work directly with the original
+      estimated distances.                       directed Bluetooth readings.
+
+  ▶ Reconstruct positions from the           ▶ Estimate phone positions and
+      distance matrix.                           transmitting/receiving offsets
+                                                 simultaneously.
+  ▶ Methods: MDS, graph embedding,
+      spectral methods and                   ▶ Find the configuration that best
+      distortion-based approaches.               explains the measurements.
+
+Limitation                                 Main advantage
+These approaches can be affected by        Accounts for individual phone
+differences between phones when            characteristics instead of treating all
+converting signal strength into distance.  phones identically.
+
+The key improvement is modelling phone-specific offsets.
+
+                                                                                    3/6
+Results on Real Classroom Data
+
+                                Nearest-neighbor identification
+                                  ▶ Previous weighted MDS:
+                                      29/38
+                                  ▶ Statistical MLE: 34/38
+
+                                Map reconstruction error
+                                  ▶ Weighted MDS: 1.95 m
+                                  ▶ Statistical MLE: 1.59 m
+
+                                Interpretation
+
+                                ▶ 5 additional phones correctly
+                                   identified within the top 3
+                                   neighbors.
+
+                                ▶ Improvement is promising, but
+
+                                not statistically conclusive     4/6
+Data Quality Is Now the Main Limitation
+
+Synthetic benchmark: same classroom layout, with noise levels varied.
+
+▶ At the current noise level, simulations ▶ Halving measurement noise could
+
+estimate an accuracy ceiling of          raise accuracy to approximately 95%.
+
+approximately 85% ± 6%.                  ▶ Phone calibration can reduce the
+
+▶ Our real-data result (89%) is already  remaining map-error floor, particularly
+
+within this range.                       for phones at the room edges.
+
+Improving measurement quality may be more valuable than developing more
+
+                                                                                  5/6
+Next Steps
+
+       1. Finalize the reconstruction method
+               ▶ Use MLE with phone-specific offsets.
+               ▶ Initialize from a good preliminary map and compare multiple runs.
+
+       2. Improve Bluetooth measurements
+               ▶ Collect longer and repeated measurement windows.
+               ▶ Perform a 30-second per-phone calibration at a known distance.
+               ▶ Test different phone orientations.
+
+       3. Validate the reconstruction
+               ▶ Collect independent seat labels for a blind evaluation.
+               ▶ Compare reconstructed positions and nearest-neighbor identification.
+
+                    Next priority: a second, calibrated data-collection session.
+
+                                                                                                                                                                                                                        6/6
+

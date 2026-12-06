@@ -1,0 +1,13 @@
+method,idea,nearest_found,picks_truly_close,phones_covered,map_error_m
+Loudest 3,Ask the 3 phones you hear loudest.,0.74,0.57,1.0,
+Fingerprints,Neighbours hear the room alike.,0.74,0.55,1.0,
+Loudness + fingerprints,Add both scores; pick the top 3.,0.81,0.6,1.0,
+Hop-count map,Map from who hears whom loudly (yes/no only).,0.21,0.34,1.0,1.72
+Classical MDS,Turn loudness into distances; draw the map that fits them.,0.48,0.41,1.0,1.77
+Rank-only MDS,"Keep only the order of loudness, not the values.",0.57,0.48,1.0,1.81
+Spectral map,Strongly linked phones are pulled together.,0.5,0.41,1.0,1.54
+Weighted MDS,"Like MDS, but trust close (loud) links more.",0.69,0.56,1.0,1.14
+Weighted MDS + phone offsets,"Also learn how loud each phone is, and remove it.",0.83,0.63,1.0,1.14
+Robust quadrilaterals (strictness 0.6),"Place a phone only when 4 phones form a solid shape; else ""unsure"".",0.07,0.16,0.98,2.42
+Robust quadrilaterals (strictness 1.0),"Place a phone only when 4 phones form a solid shape; else ""unsure"".",0.13,0.17,0.93,2.4
+Robust quadrilaterals (strictness 1.5),"Place a phone only when 4 phones form a solid shape; else ""unsure"".",0.21,0.17,0.93,2.61

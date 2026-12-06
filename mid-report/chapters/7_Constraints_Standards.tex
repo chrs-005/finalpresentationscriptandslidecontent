@@ -1,0 +1,73 @@
+\chapter{Technical/Non-Technical Constraints and Applicable Standards}
+\label{ch:constraints}
+Section~\ref{sec:must-mustnot} defines the boundary for solution selection.
+This chapter expands the practical constraints of the Bluetooth/photo direction.
+\section{Technical constraints}
+\textbf{Radio observability.} RSSI varies with transmit power, handset hardware,
+antenna orientation, human-body obstruction, and indoor reflections. Witness
+selection must tolerate incomplete and asymmetric measurements. A short radio
+range or a strong signal cannot be treated as an identity or room-boundary
+guarantee. An adjacent room may contain detectable devices.
+
+\textbf{Platform capability.} Advertising, scanning, permissions, and background
+operation depend on the target phone and operating system. The current design
+does not assume simultaneous scanning and advertising works on every device.
+The pilot should first test foreground operation on the supported platform;
+additional platforms are included only after their capabilities are verified.
+No special direction-finding or channel-sounding hardware is assumed.
+
+\textbf{Observation and workload limits.} A nearby phone owner may be facing
+away or hidden. More assignments can improve coverage but increase interruption.
+The proposed two-batch session cap and 60-second window are design targets
+to evaluate, not evidence that all participants can finish in that time.
+The separate radio-collection experiment runs for 10 minutes and does not
+establish the attendance protocol's completion time.
+
+\textbf{Communication and trust.} The central service requires connectivity
+during assignment and submission. Missing network access should produce a
+pending status. Session-bound requests and duplicate rejection limit replay,
+but a dishonest client can still fabricate radio reports. Cryptographic message
+authenticity is distinct from truthfulness of a human observation.
+
+\textbf{Scaling.} Dense observation storage grows with the number of directed
+pairs, $O(n^2)$ per collection window. Human tasks should remain bounded by
+the assignment budget. The implementation must measure actual scan latency,
+server processing time, and battery impact at the proposed pilot scale before
+claiming suitability for larger classes.
+
+\section{Non-technical constraints}
+\textbf{Privacy and data minimization.} Profile photographs, identity mappings,
+and proximity history remain sensitive even without automated biometric
+matching. The prototype should advertise temporary IDs, limit photo access to
+assigned tasks, and collect no audio or live video for the baseline. The
+radio-only pilot uses scan-list screenshots as temporary research inputs;
+device names in those images require access restrictions and de-identification.
+A temporary identifier does not make the central service anonymous, because
+it retains the identity mapping.
+
+\textbf{Fairness and accessibility.} Unfamiliarity, disability, seating position,
+outdated photographs, or lack of a supported phone can reduce recognition.
+Uncertainty must be available without a presumption of misconduct. An instructor
+must be able to resolve legitimate attendance independently of peer coverage.
+Control failures and frequent proximity must not be treated as accusations.
+
+\textbf{Meeting non-disruption.} C5 permits brief, silent on-device responses
+and ordinary observation. Standing, gestures, speech, movement, and staged
+interactions are excluded even if brief. Individual answers must remain private.
+
+Moodle photographs were proposed on 27 October. Reuse permission, consent,
+data access and retention, and attendance-exception rules must be settled
+before the relevant trials. Resource and infrastructure assumptions are
+detailed in Appendix~\ref{app:resources}.
+
+\section{Applicable standards and guidance}
+\begin{table}[!htbp]
+\centering\small
+\caption{Applicable specifications and their role in the design.}
+\begin{tabularx}{\textwidth}{@{}P{3.3cm}YY@{}}
+\toprule Reference & Relation to the design & Implementation check\\\midrule
+Bluetooth Core Specification \cite{bluetoothcore} & BLE discovery, advertising, and identifiers & Record controller versions, APIs, payloads, and scan settings; Core 6.0 is a reference, not a hardware minimum.\\
+HTTP Semantics, RFC 9110 \cite{http9110} & Client/service requests and HTTPS transport & Document endpoints, authentication, response codes, and TLS configuration.\\
+\bottomrule
+\end{tabularx}
+\end{table}

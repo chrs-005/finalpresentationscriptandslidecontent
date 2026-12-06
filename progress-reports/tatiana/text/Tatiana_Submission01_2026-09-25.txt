@@ -1,0 +1,34 @@
+American University of Beirut                         Date:
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk                  25/09/2026
+Weekly Progress Report – Submitted per Student
+
+Name:
+ Tatiana Nohra
+
+Group Members Name:
+
+ Tatiana Nohra, Christophe El Chabab, Joey Saade
+
+Total time in hours spent on the project during this week: 2 hours
+
+List your personal contribution to the project during this week:
+
+ - Took part in the first team brainstorm meeting (1 h) to define the scope of the peer-validated attendance app.
+ - Drafted the project's technical plan: goals and success metrics, threat model, two-layer social proof-of-presence
+  protocol (BLE proximity graph + random peer handshake), anti-fraud mechanisms, system architecture,
+  tech stack recommendation, evaluation plan and semester timeline.
+ - Prepared the list of open questions for Prof. Bazzi.
+ - Took and wrote the meeting minutes.
+
+List your planned personal contribution to the project for the next week:
+
+ - Present the technical plan to Prof. Bazzi on Tuesday 29/09/2026 and get approval of the project direction.
+ - Update the plan with the advisor's feedback and confirm the role split within the team.
+ - Once approved: start the literature review on attendance and proof-of-presence systems.
+ - Once approved: run a Bluetooth (BLE) feasibility test on Android and iPhone devices in an AUB lecture hall.
+
+As of today, the teamwork within my group is:
+
+ Excellent  Good                                 Ok  Deteriorating  Poor
+

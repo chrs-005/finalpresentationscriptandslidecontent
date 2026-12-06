@@ -1,0 +1,42 @@
+American University of Beirut                   Date:
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk            11/21/26
+Weekly Progress Report – Submitted per Student
+
+Name:
+
+ Tatiana Nohra
+
+Group Members Name:
+
+ Christophe El Chabab, Joey Saade
+
+Total time in hours spent on the project during this week: 3
+
+List your personal contribution to the project during this week:
+
+ - Met with Christophe and Joey (without Prof. Bazzi) to review the report on the ALH classroom Bluetooth test. We
+ analysed the results together and discussed what they mean.
+ - Helped decide the method: weighted MDS with learned phone offsets, to rebuild the seating from Bluetooth
+ readings. It finds a phone’s real closest neighbour about 8 times in 10, against about 7 in 10 for the 3 loudest
+ phones.
+ - Discussed using fixed beacons to rebuild the class layout and learn its edges, and using the professor’s device in
+ front of the lectern as one of the beacons.
+ - Checked the report against what we decided and listed the fixes it needs (add the method decision, correct some
+ numbers, update the next steps).
+ - Worked out the design of the next test, a behavioural test of face recognition: a grid of faces on the phone, the
+ student taps who sits near them, with real classmates (near and far) and decoy faces, plus a screen asking whom
+ they know personally.
+
+List your planned personal contribution to the project for the next week:
+
+ - Ask Prof. Bazzi at the Tuesday 24 Nov meeting: run the face test in his class or with friends, whether AUB needs
+ approval to show selfies to classmates, how much class time we get, and the beacon and lectern question.
+ - Update the Bluetooth test report with the method decision and the corrections.
+ - Choose or build the small app for the face test, once Prof. Bazzi answers.
+ - Agree with Prof. Bazzi on the result that would make us change the protocol.
+
+As of today, the teamwork within my group is:
+
+ Excellent  Good                  Ok           Deteriorating  Poor
+

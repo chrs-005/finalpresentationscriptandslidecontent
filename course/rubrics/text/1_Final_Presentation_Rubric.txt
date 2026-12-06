@@ -1,0 +1,159 @@
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Rubric for the Fall Semester Presentation
+Graded on a Group Basis and per Student in each Group
+
+Presentation per Group:
+
+Key Performance Indicator   Exemplary (95-86)              Accomplished (85-76)          Developing (75-66)              Beginning (65-55)
+
+   Problem Definition        Project problem shown to       A problem statement has        The problem statement has     The problem statement has not
+(Identification of Project  exist with strong supporting      been made with some            weak support with little                 been made.
+                                                                      evidence.                       evidence.
+  Needs, Specifications,                evidence.                                                                        Most specifications are missing.
+     Constraints, and                                         Most specifications are        Some specifications are
+          Research)              All specifications are               included.                        included.             Technical as well as non-
+            [15%]               included and detailed.                                                                   technical constraints were not
+                                                           Most realistic technical and    Few realistic technical and
+                              All realistic technical and   non-technical constraints    non-technical constraints were               identified.
+                             non-technical constraints
+                                                                    were defined.                      defined.              Literature review is very
+                                     were defined.                                                                         minimal and not acceptable.
+                                                              Literature coverage is         Literature coverage and
+                             Literature is well covered,   acceptable but organization    organization are limited. No
+                            organized and analyzed. The     is limited. The work is not   attempt is made differentiate
+                            work is differentiated form    clearly differentiated from    the work from the literature.
+
+                                     the literature.               the literature.
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Rubric for the Fall Semester Presentation
+Graded on a Group Basis and per Student in each Group
+
+Key Performance Indicator  Exemplary (95-86)               Accomplished (85-76)          Developing (75-66)               Beginning (65-55)
+
+                           Methodology is very detailed    Methodology is appropriate    Methodology has several           Methodology has major
+                                       and clear.            but with few concerns of    concerns of feasibility and      concerns of feasibility and
+                                                           feasibility and correctness.
+                                                                                                  correctness.                     correctness.
+
+     Use Engineering       Sufficient alternatives were      Some alternatives were         Limited alternatives were     No alternatives were considered
+Judgment for the Design     considered for the overall      considered for the overall      considered for the overall      for the overall design and for
+                            design and for all relevant                                       design and for very few         components of the design.
+      (Methodology,         components of the design.          design and for some         relevant components of the
+Alternatives, Iterations,                                  relevant components of the                                     No design decisions were taken
+                             All design decisions were                                                  design.               with consideration to the
+  Implementation and       taken with consideration to                  design.
+          Testing)          the constraints and specs,                                     Few design decisions were        constraints and specs, and no
+                           and several design iterations   Most design decisions were    taken with consideration to the       design iterations made.
+            [20%]                                          taken with consideration to
+                                         made.              the constraints and specs,      constraints and specs, and
+                                                           and some design iterations    limited design iterations made.
+
+                                                                        made.
+
+                                  Implementation                  Implementation         Implementation demonstrates      Implementation does not clearly
+                              demonstrates advanced        demonstrates ability to use       limited ability to use the    demonstrate ability to use the
+                           ability to use the techniques,   the techniques, skills, and                                    techniques, skills, and modern
+                                                           modern engineering tools      techniques, skills, and modern   engineering tools necessary for
+                                 skills, and modern        necessary for engineering     engineering tools necessary for         engineering practice.
+                           engineering tools necessary
+                                                                      practice.                engineering practice.
+                             for engineering practice.
+
+                           Testing and evaluation of the    Testing and evaluation of    Testing and evaluation done at    Testing and evaluation are not
+                           components and system are       the components and system       the component OR system                         done.
+                                                                                                 level but not both.
+                                       thorough.                      described                                                No plan was mentioned.
+                           A clear, detailed and formal        A plan, which can be       No clear and formal plan was    No analysis as no testing is done.
+                                                             improved, was followed.                  followed.
+                                 plan was followed.          Analysis of the results is
+                              Analysis of the results is      mostly correct but not         Analysis of the results is
+                                                                                                 mostly incorrect.
+                               thorough and correct.                   detailed.
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Rubric for the Fall Semester Presentation
+Graded on a Group Basis and per Student in each Group
+
+Key Performance Indicator  Exemplary (95-86)                Accomplished (85-76)           Developing (75-66)             Beginning (65-55)
+
+Completeness and Quality       The implementation is           The implementation is       The implementation is limited     The implementation is very
+             [20%]             complete and meets all       almost complete and meets      with only a few requirements     limited and lacking in quality.
+
+                                    requirements.               most requirements.                         met.           The overall quality of the project
+                                                                                                                           is low. One of the worst I have
+                             The overall quality of the      The overall quality of the       The overall quality of the             seen this year.
+                           project is outstanding. One of        project is excellent.            project is marginal.
+                           the best I have seen this year.
+
+Complexity and             Demonstrated ability to apply      Demonstrated ability to      Demonstrated ability to apply  Demonstrated ability to apply
+   Innovation                complex problem solving          apply advanced problem       common problem solving skills  minimal problem solving skills
+
+                           skills in math, science, and/or      solving skills in math,        in math, science, and/or       in math, science, and/or
+                                      engineering           science, and/or engineering                engineering                    engineering
+
+[20%]                      The project is so innovative      The project is innovative     The project is not innovative  The project is a repeat of similar
+                           that it is patentable or can be  but not sure it is patentable    with similar ideas in the     common projects/ideas I have
+                           licensed or commercialized.
+                                                                or can be licensed or      literature or products in the                   seen.
+                                                                   commercialized.                      market.
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Rubric for the Fall Semester Presentation
+Graded on a Group Basis and per Student in each Group
+
+Key Performance Indicator  Exemplary (95-86)                Accomplished (85-76)         Developing (75-66)             Beginning (65-55)
+
+                           Listener can easily follow the   Listener can follow most of  Listener has difficulty        Listener cannot follow
+                              whole presentation with             the presentation.      following presentation.             presentation.
+                                        interest.
+   Oral Communication                                       Slides are in general clear  Slides can be better designed  Slides are poorly designed (font
+                           Slides are clear and very well     and well designed (font    (font size and amount of text  size and amount of text per slide
+(Organization, Slides and      designed (font size and      size and amount of text per  per slide appropriate), some
+          Graphics)           amount of text per slide        slide appropriate), few                                          inappropriate), many
+                                                                                              misspellings and/or              misspellings and/or
+             [25%]         appropriate), no misspellings        misspellings and/or          grammatical mistakes.            grammatical mistakes.
+                                and/or grammatical             grammatical mistakes.
+                                       mistakes.                                          Supporting materials          Insufficient supporting materials
+                                                               Supporting materials        (graphics, examples,                 (graphics, examples,
+                               A variety of supporting          (graphics, examples,     illustrations, analogies,
+                                 materials (graphics,         illustrations, analogies,  references, demos, etc.)             illustrations, analogies,
+                                                              references, demos, etc.)    partially support the              references, demos, etc.)
+                               examples, illustrations,        generally support the                                          minimally support the
+                           analogies, references, demos,                                       presentation.
+                           etc.) significantly support the          presentation.                                                   presentation.
+
+                                     presentation.
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Rubric for the Fall Semester Presentation
+Graded on a Group Basis and per Student in each Group
+
+Presentation for each Student per Group:
+
+Key Performance Indicator  Exemplary (95-86)             Accomplished (85-76)           Developing (75-66)                 Beginning (65-55)
+
+Oral Communication:         Presenter demonstrates          Presenter demonstrates      Presenter has difficulty           Presenter does not seem to
+  Subject knowledge          deep subject knowledge      sufficient subject knowledge   explaining the content.             have grasp of the subject.
+          [50%]               with explanations and
+                                                              but fails to elaborate.   Delivery techniques (posture, eye       Delivery techniques
+Oral Communication:                 elaborations.                                         contact, vocal expressiveness,   (posture, eye contact, vocal
+  Delivery Style and                                     Delivery techniques (posture,         enthusiasm) make the
+                               Delivery techniques              eye contact, vocal                                                expressiveness,
+Audience Engagement        (posture, eye contact, vocal                                 presentation understandable and     enthusiasm) detract from
+          [50%]                                          expressiveness, enthusiasm)        speaker appears tentative.     the understandability of the
+                                  expressiveness,            make the presentation                                          presentation, and speaker
+                              enthusiasm) make the          interesting and speaker                                          appears uncomfortable.
+                            presentation compelling           appears comfortable.
+                               and speaker appears                                      Audience attention is weak.        Audience did not pay
+                             polished and confident.     Audience attention has been                                              attention.
+                                                                    maintained.
+                              Audience attention has
+                            been drawn and engaged.
+

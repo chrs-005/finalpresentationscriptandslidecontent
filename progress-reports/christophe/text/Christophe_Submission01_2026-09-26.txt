@@ -1,0 +1,29 @@
+American University of Beirut                    Date:
+EECE 501 – Final Year Project                    9/26/26
+Course Coordinator – Dr. Youssef Tawk
+Weekly Progress Report – Submitted per Student
+
+Name:
+Christophe El Chabab
+
+Group Members Name:
+Joey Saade, Tatiana Nohra, Christophe El Chabab
+
+Total time in hours spent on the project during this week: 2 h
+
+List your personal contribution to the project during this week:
+- Set up the firts team brainstorm session to set our scope for the project.
+- Contibuted to the project's tehchnical plan: reseraching anti-fraud mechanisms, defining the
+set of constraints with our preliminary sucess metrics, ...
+- Listed directions and questions we would like to explore with our supervisor.
+
+List your planned personal contribution to the project for the next week:
+
+- Meet with Dr. Bazzi and disscuss the path we are taking
+- Set definative constraints defining the problem we look to solve
+- Work on the BLE prototype to start testing later in case of approval
+
+As of today, the teamwork within my group is:
+
+Excellent  Good  Ok                              Deteriorating             Poor
+

@@ -1,0 +1,55 @@
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Minutes for the Weekly Group Meeting – Submitted per Group
+
+Meeting # Date: Time: Duration: Meeting called by: Minutes Taker:
+
+8  13/10/2026 10:30 am 1 h                q Advisor Students Christophe Chabab
+
+Attendees:
+
+ Christophe El Chabab, Prof. Louay Bazzi
+
+Briefly summarize the main discussions during the meeting:
+
+ Presented the complete classroom Bluetooth testing setup to Dr. Bazzi, including the procedure, data collection, and expected results.
+ Discussed the test arrangements and rescheduled the live classroom experiment from Wednesday to Friday.
+ Discussed different face-distribution strategies for the peer-verification quiz.
+ Explored adaptive verification, where subsequent questions depend on previous answers.
+ Discussed reconstructing classroom seating arrangements from pairwise Bluetooth RSSI measurements.
+ Agreed to initially focus on independent, precomputed question sets before investigating adaptive approaches.
+
+Briefly summarize the conclusions drawn regarding the above-mentioned discussions:
+
+ The live classroom test was rescheduled to Friday 13th.
+
+ The team agreed to prioritize the non-adaptive verification protocol, where all face assignments are determined before collecting
+ responses.
+
+ The next research objective is to identify face-distribution strategies that maximize attendance information through redundancy,
+ coverage, and cross-verification.
+
+ Bluetooth data will be cleaned and prepared for testing graph reconstruction algorithms.
+
+ Adaptive question selection will be investigated at a later stage.
+
+Enumerate the assigned tasks by the FYP advisor for each student + the deadline for delivery:
+
+   Assigned Task / Per Student                                                 Name of the Deadline
+                                                                                  Student
+
+Clean and organize the collected Bluetooth data, construct the pairwise RSSI   Tatiana Nohra         11/17/2026
+matrix, and research suitable reconstruction algorithms.
+
+Research face-distribution strategies for non-adaptive quizzes, focusing on    Christophe El Chabab  11/17/2026
+redundancy, information gain, and detecting random answers. Investigate        Joey Saade            11/17/2026
+classroom seating reconstruction algorithms using Bluetooth RSSI data.         All                   11/17/2026
+
+Research methods for evaluating peer-verification reliability, including
+cross-verification, detecting random answers, and measuring attendance
+accuracy.
+
+Coordinate the classroom test, review research findings, and prepare the next
+phase of protocol testing.
+

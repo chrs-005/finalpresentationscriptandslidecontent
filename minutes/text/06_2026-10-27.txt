@@ -1,0 +1,56 @@
+American University of Beirut
+EECE 501 – Final Year Project
+Course Coordinator – Dr. Youssef Tawk
+Minutes for the Weekly Group Meeting – Submitted per Group
+
+Meeting # Date: Time: Duration: Meeting called by: Minutes Taker:
+
+7  10/27/26 10:35 am 1 hour     q Advisor q Students Tatiana Nohra
+
+Attendees:
+ Louay Bazzi, Tatiana Nohra, Christophe El Chabab, Joey Saade
+
+Briefly summarize the main discussions during the meeting:
+
+ Updated protocol: we presented it to Prof. Bazzi. Each student has a Moodle profile picture. Students enter, sit anywhere and turn on
+ Bluetooth. A graph reconstruction algorithm (MDS, robust quadrilaterals or another, based on last week’s research) then rebuilds the
+ seating. Prof. Bazzi confirmed it must work for any seating layout: the class shape is not an input.
+ Peer questions, two options: (1) CAPTCHA style: each student sees 9 photos and marks who is present. Moodle photos of students
+ who appear in no Bluetooth connection are added as decoys, to catch students who mark everyone. (2) One by one: "Is this student
+ present?". If two students’ answers contradict, both get specific follow-up questions (e.g. "Where is this student compared to you?").
+ Contradicting positions lead to a warning.
+ Cross-checking: reliable pairs, where two students confirm each other (mainly for MDS), and groups of 4 students confirming one
+ student’s position (robust quadrilaterals). Having many Bluetooth links per student lets good signals make up for noisy ones.
+ Open questions: how to warn students; what a student should do if they genuinely cannot see someone; how to reduce errors; how
+ to stay fair to students who are really present; what happens if the system picks the wrong side of a conflict.
+ Bluetooth test: Prof. Bazzi asked us to run a detailed test in one of his classes with many students.
+
+Briefly summarize the conclusions drawn regarding the above-mentioned discussions:
+
+ Prepare a detailed, low-friction Bluetooth test to run in one of Prof. Bazzi’s classes next week. Decide
+ whether students install an app, use their laptops, or another option. The test must give usable data on how
+ far we can rely on Bluetooth.
+ Make the Bluetooth part of the protocol more specific and choose the reconstruction algorithm (MDS, robust
+ quadrilaterals or other). Research methods that combine many noisy Bluetooth signals and peer answers
+ vouching for the same student.
+ The seating reconstruction must not depend on the class shape.
+ Work out answers to the open questions (warnings, errors, fairness, conflicting answers) and present them at
+ the next meeting.
+
+Enumerate the assigned tasks by the FYP advisor for each student + the deadline for delivery:
+
+   Assigned Task / Per Student                                          Name of the Deadline
+                                                                           Student
+
+Prepare a full, detailed Bluetooth test to run in one of Prof. Bazzi’s  Tatiana Nohra  Next week (in
+classes (low friction: app, laptops or other option)                                   class)
+
+Research reconstruction algorithms that combine many noisy Bluetooth Tatiana Nohra     Next meeting
+signals and answers (MDS, robust quadrilaterals, others)
+
+Specify the full protocol step by step: Bluetooth part, CAPTCHA vs      Christophe El Chabab Next meeting
+one-by-one questions, follow-up questions                               Joey Saade
+
+Answer the open questions: warnings, students who cannot see            Christophe El Chabab Next meeting
+someone, errors, fairness, conflicting answers                          Joey Saade
+

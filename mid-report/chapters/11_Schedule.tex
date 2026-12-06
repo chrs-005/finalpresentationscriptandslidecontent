@@ -1,0 +1,81 @@
+\chapter{Detailed Project Schedule}
+\label{app:schedule}
+\section{Planning basis and responsibilities}
+The work plan in Table~\ref{tab:workplan} covers prototype integration,
+classroom trials, security evaluation, and the spring multi-session pilot.
+The 27 October meeting assigned Bluetooth testing and reconstruction research
+to Tatiana Nohra, and protocol refinement, follow-up questions, error handling,
+and fairness analysis to Christophe El Chabab and Joey Saade. These activities
+continue in parallel as the prototype develops.
+
+The schedule uses internal planning dates. The course, room, and date of the
+class test will be arranged with Prof.~Bazzi at the next meeting. Official
+submission dates and the spring calendar will be incorporated once confirmed.
+Weekly advisor meetings provide checkpoints for reviewing the design and results.
+
+\begingroup\small
+\begin{longtable}{@{}P{2.3cm}P{5.8cm}P{2.8cm}P{3.7cm}@{}}
+\caption{Project work plan and milestones.}\label{tab:workplan}\\
+\toprule Period & Task and output & Proposed lead & Dependency/gate\\\midrule\endfirsthead
+\toprule Period & Task and output & Proposed lead & Dependency/gate\\\midrule\endhead
+29 Oct--4 Nov & Complete the 30 October dry run; arrange the class test at the next advisor meeting; refine the protocol and ground-truth plan & Tatiana: radio; Christophe and Joey: protocol & Dry run completed; class-test details pending\\
+5--11 Nov & Collect calibrated seat trials; compare proximity graph and MDS families; specify message schema & Tatiana: data; Christophe: assignment; Joey: tests & Decide whether exact layout adds useful information\\
+12--18 Nov & Integrate discovery, photo quiz, assignment, and pending/verified decisions; internal MVP review & All; component ownership to confirm & Use proximity baseline for integration; report unmet layout requirements for advisor review\\
+19--25 Nov & Honest-user pilot; measure coverage, latency, visibility, and photo workload & Joey: evaluation; all: sessions & Independent labels and approved participation process\\
+26 Nov--2 Dec & Phone lending, replay/duplicate, blind approval, and controlled collusion tests & Christophe and Joey & Working baseline and auditable scenario logs\\
+3--9 Dec & Refine selected controls; analyze pilot limits; prepare fall report/demo package & Christophe: report; team: demo & Internal milestone; official deadline unconfirmed\\
+Spring weeks 1--3 & Harden client/service and improve device support; repeat calibration & Tatiana: radio; all: integration & Updated spring calendar and device inventory\\
+Spring weeks 4--7 & Multi-session recurrent-meeting pilot; interface and assignment comparisons & Joey: trials; all: collection & Recruitment, ground truth, and protocol freeze\\
+Spring weeks 8--10 & Analyze uncertainty, session dependence, attacks, and fairness/visibility effects & Christophe and Joey; Tatiana: radio analysis & Complete datasets and reproducible scripts\\
+Spring weeks 11--13 & Final refinement, documentation, presentation, and submission & Christophe: report; team: review and presentation & Confirm official deadlines; freeze results before final writing\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{Gantt charts and decision gates}
+\begin{figure}[htbp]
+\centering
+\begin{ganttchart}[
+ hgrid,vgrid,x unit=1.3cm,y unit chart=0.62cm,
+ bar height=0.48,bar/.append style={fill=aubred!65},
+ milestone/.append style={fill=aubred},
+ bar label font=\footnotesize,milestone label font=\footnotesize,
+ title label font=\footnotesize]{1}{6}
+\gantttitle{Proposed fall implementation blocks}{6}\\
+\gantttitle{29 Oct}{1}\gantttitle{5 Nov}{1}\gantttitle{12 Nov}{1}
+\gantttitle{19 Nov}{1}\gantttitle{26 Nov}{1}\gantttitle{3 Dec}{1}\\
+\ganttbar{Radio/data (Tatiana)}{1}{2}\\
+\ganttbar{Protocol (Christophe, Joey)}{1}{2}\\
+\ganttmilestone{Feasibility gate}{2}\\
+\ganttbar{Integrated MVP (all)}{2}{3}\\
+\ganttbar{Honest-user pilot (Joey, all)}{4}{4}\\
+\ganttbar{Attack tests (Christophe, Joey)}{5}{5}\\
+\ganttbar{Analysis/report (Christophe)}{5}{6}
+\end{ganttchart}
+\caption{Fall project schedule.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{ganttchart}[
+ hgrid,vgrid,x unit=0.49cm,y unit chart=0.65cm,
+ bar height=0.48,bar/.append style={fill=aubred!65},
+ bar label font=\footnotesize,title label font=\footnotesize]{1}{13}
+\gantttitle{Proposed spring teaching weeks}{13}\\
+\gantttitlelist{1,...,13}{1}\\
+\ganttbar{Hardening (Tatiana, all)}{1}{3}\\
+\ganttbar{Multi-session pilot (Joey, all)}{4}{7}\\
+\ganttbar{Analysis (Christophe, Joey)}{8}{10}\\
+\ganttbar{Final report (Christophe)}{11}{13}\\
+\ganttbar{Review/presentation (all)}{11}{13}
+\end{ganttchart}
+\caption{Spring project schedule in teaching weeks.}
+\end{figure}
+
+The first gate is useful radio information, not perfect seat reconstruction.
+If geometry is inadequate, the proximity graph remains an integration baseline;
+any change to the layout-reconstruction objective requires advisor review.
+The second gate is adequate honest-user
+coverage before evaluating additional anti-fraud controls. A larger spring
+pilot should begin only after the protocol, data definitions, and ground-truth
+procedure are stable. Optional features should not delay a complete baseline.

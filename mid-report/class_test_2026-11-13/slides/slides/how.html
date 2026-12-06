@@ -1,0 +1,12 @@
+<section id="how">
+<p class="eyebrow">THE WINNING METHOD</p>
+<h2>Three steps, and no room information needed</h2>
+<div class="cards">
+<div class="card"><p class="step">1. Guess distances</p><p class="txt">Turn loudness into distance with one rule: about −60 at 1 m, and every 6 quieter is twice as far.</p><p class="tag">−60 is our round number, not a published rule</p></div>
+<div class="card"><p class="step">2. Draw the map</p><p class="txt">Place all phones so their distances fit the guesses as well as possible. Trust loud, close pairs more.</p><p class="tag">Known as weighted MDS</p></div>
+<div class="card"><p class="step">3. Learn each phone</p><p class="txt">Find phones that always sound louder or quieter than the map says. Remove that, redraw, repeat 6 times.</p><p class="tag">The other phones act as the ground truth</p></div>
+</div>
+<div class="callout"><p>Then your 3 closest dots on the map are the people to ask. The map may come out rotated or mirrored, but neighbours stay neighbours.</p></div>
+<p class="source">Tested with four different starting rules (−55 to −70 at 1 m): the best method scored 79–86% every time.</p>
+<aside>What this slide means: the method is not a black box, and it works in any room. What to say: “Think of a table of driving distances between cities: you draw the map that fits the table. Step 3 is the key: some phones are louder speakers or better listeners, and comparing with all the other phones reveals it.” Caveat on leakage, if asked: the true seats were used only to score the result; each phone’s loudness was learned against the method’s own map, never the true seats.</aside>
+</section>

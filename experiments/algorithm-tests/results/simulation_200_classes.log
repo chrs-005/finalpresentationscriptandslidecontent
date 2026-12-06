@@ -1,0 +1,62 @@
+matched 10 done
+matched 20 done
+matched 30 done
+matched 40 done
+matched 50 done
+matched 60 done
+matched 70 done
+matched 80 done
+matched 90 done
+matched 100 done
+matched 110 done
+matched 120 done
+matched 130 done
+matched 140 done
+matched 150 done
+matched 160 done
+matched 170 done
+matched 180 done
+matched 190 done
+matched 200 done
+matched time 233 s
+misspecified 10 done
+misspecified 20 done
+misspecified 30 done
+misspecified 40 done
+misspecified 50 done
+misspecified 60 done
+misspecified 70 done
+misspecified 80 done
+misspecified 90 done
+misspecified 100 done
+misspecified 110 done
+misspecified 120 done
+misspecified 130 done
+misspecified 140 done
+misspecified 150 done
+misspecified 160 done
+misspecified 170 done
+misspecified 180 done
+misspecified 190 done
+misspecified 200 done
+misspecified time 257 s
+
+== matched (200 fake classes of 42 phones)
+method                           hit@3  prec@3  pos.err(m)  | hit@3 diff vs winner (+-se)
+loud3                            0.885  0.601     -       | +0.001 (0.004)
+wmds+off (ALH winner)            0.884  0.607   1.62      | +0.000 (0.000)
+wmds-IRLS+off (Patane)           0.833  0.547   1.87      | -0.051 (0.004)
+MLE gauss                        0.954  0.725   1.86      | +0.071 (0.004)
+MLE student-t                    0.949  0.713   1.88      | +0.066 (0.004)
+MLE robust (pseudo-Huber)        0.947  0.710   1.46      | +0.063 (0.004)
+MLE blocked-link mixture         0.953  0.724   1.56      | +0.069 (0.004)
+
+== misspecified (200 fake classes of 42 phones)
+method                           hit@3  prec@3  pos.err(m)  | hit@3 diff vs winner (+-se)
+loud3                            0.891  0.615     -       | +0.046 (0.005)
+wmds+off (ALH winner)            0.845  0.561   1.74      | +0.000 (0.000)
+wmds-IRLS+off (Patane)           0.774  0.483   2.01      | -0.072 (0.004)
+MLE gauss                        0.948  0.718   2.40      | +0.103 (0.005)
+MLE student-t                    0.948  0.725   2.39      | +0.103 (0.005)
+MLE robust (pseudo-Huber)        0.945  0.720   1.84      | +0.100 (0.004)
+MLE blocked-link mixture         0.954  0.737   2.04      | +0.109 (0.005)
