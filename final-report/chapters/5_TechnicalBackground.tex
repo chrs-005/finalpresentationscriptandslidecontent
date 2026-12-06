@@ -221,13 +221,25 @@ simulated. Virtual Compass \cite{virtualcompass} and other collaborative
 smartphone positioning systems use several radios, Wi-Fi anchors or fixed
 beacons.
 
-\textbf{Novelty check.} On 2 December we searched specifically for work that
-maps individual phones to planar coordinates from phone-to-phone Bluetooth.
-We did not find a paper that does so without anchors while jointly estimating
-per-phone transmit \emph{and} receive offsets from directed readings, or one
-evaluated on a real classroom of this size with seat-level ground truth. This
-was a targeted search rather than a systematic review, so we state that we did
-not find such work, not that none exists.
+\textbf{Per-device offsets are not new.} Whitehouse and Culler framed sensor
+calibration as parameter estimation, giving every transmitter and every
+receiver its own calibration terms and fitting them from many pairwise
+measurements, because pairwise calibration cannot separate the two
+\cite{whitehouse2002}. Contact-tracing apps corrected phone differences with
+fixed per-model tables of transmit power and RSSI correction
+\cite{gaencalib}. Our model applies the same idea to smartphones, but estimates
+the offsets from the session's own readings, jointly with the positions.
+
+\textbf{Novelty check.} On 2 and 6 December we searched specifically for work
+that maps individual phones to planar coordinates from phone-to-phone
+Bluetooth. We did not find a paper that combines (i)~an anchor-free map from
+directed phone-to-phone RSSI, (ii)~per-phone transmit and receive offsets
+estimated jointly with the positions, and (iii)~an evaluation on a real
+classroom of this size with seat-level ground truth, nor one that uses such a
+map to choose human witnesses. Each element has precedents; the contribution
+is their combination and the application. This was a targeted search rather
+than a systematic review, so we state that we did not find such work, not that
+none exists.
 
 \section{Adaptive allocation of verification questions}
 Choosing which photos to show to which reviewer resembles budgeted
@@ -278,6 +290,7 @@ BLE security work & Relay, replay, and tracking risks & Bluetooth cannot prove t
 MDS family, cooperative localization & Layout from pairwise links; many listeners reduce noise & Seat-scale accuracy with phone signal strength\\
 Clark et al.\ 2020 & Anchorless phone-to-phone map with SDP, MDS, Isomap & Symmetrized links; no per-device offsets; 11 devices\\
 Vaghefi et al. & Unknown transmit power estimated with position & Anchors required; no receive offset; simulation\\
+Whitehouse \& Culler; per-model tables & Separate transmitter and receiver calibration terms & Sensor motes or fixed per-model values; no phone-to-phone map\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -298,6 +311,7 @@ In-person meetups: Encointer, pseudonym parties \cite{encointer2019,ford2020} & 
 Social authentication: trustees recognize you \cite{schechter2009} & Yes & No & No & No\\
 Phone network localization: Virtual Compass, Clark et al.\ \cite{virtualcompass,clark2020} & No & Yes & Yes & No\\
 RSS localization with unknown transmit power \cite{vaghefi2013} & No & Yes & No & Transmit only\\
+Sensor self-calibration \cite{whitehouse2002} & No & Yes & No & Yes (motes)\\
 \textbf{This project} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes}\\
 \bottomrule
 \end{tabularx}
