@@ -123,6 +123,32 @@ remains vulnerable to dishonest witnesses. Application identifiers must have
 bounded lifetimes; platform control of address rotation must be checked rather
 than assuming the app can synchronize it.
 
+\section{Bluetooth attendance systems in classrooms}
+\label{sec:bg-attendance}
+The closest applications are Bluetooth attendance systems, and all of them
+locate a student's \emph{phone} against fixed infrastructure. Simas et al.\
+place Estimote beacons in rooms and assign each phone to the nearest beacon by
+signal strength \cite{simas2024}. Puckdeevongs et al.\ install four
+Raspberry Pi stations on the classroom walls, identify each student by the
+registered MAC address of their phone, and estimate positions with a neural
+network trained on a site survey: errors were under 1\,m in 72.6\% of cases in
+a 49\,m$^2$ room but only 49.6\% in a 184\,m$^2$ lecture room
+\cite{puckdeevongs2020}. Bala et al.\ note that QR codes and RFID cards record
+who checked in, not who is present, and test four beacons mounted above workstations in a
+40-workstation room; the best classifier identified the exact workstation only
+40.7\% of the time, rising to 73\% for four zones of ten workstations
+\cite{bala2026}. Cornide-Reyes et al.\ use beacons at workstations to track
+group work, and stress informed consent and anonymization of location data
+\cite{cornide2025}.
+
+These systems share three limits for our problem. They need installed beacons
+or stations and a survey of each room, which C6 rules out. They prove that a
+\emph{phone} was in the room, and a lent phone, or a phone whose MAC address is
+registered to someone else, passes; Bala et al.\ explicitly leave identity
+binding outside their scope. And their accuracy at seat level is low even with
+anchors, which supports our choice to use radio only for choosing nearby
+witnesses.
+
 \section{Relative localization from radio measurements}
 Virtual Compass builds a neighbourhood graph from Bluetooth and Wi-Fi
 observations and embeds phones and laptops in a relative 2D layout without
@@ -237,6 +263,7 @@ open for this project.
 \begin{tabularx}{\textwidth}{@{}P{3cm}YY@{}}
 \toprule
 Work & Useful contribution & Remaining gap for this project\\\midrule
+Classroom BLE attendance (Simas, Puckdeevongs, Bala et al.) & Phone located against installed beacons or stations; seat-level accuracy measured & Proves the phone, not the person; needs room infrastructure and a site survey\\
 APPLAUS, Khan et al. & Peer radio proofs; pseudonyms; explicit collusion model & Human presence with a borrowed phone\\
 LINK & Neighbors vouch; frequent mutual vouching down-weighted & Device identities; lent phones accepted\\
 ProLoc & Presence reconstructed from others' encounters; small-cut collusion defense & Radio encounters, not human observation\\
@@ -266,6 +293,7 @@ project needs at the same time.
 \toprule
 Work & Verifies the person & Non-disruptive & Anchor-free phone map & Per-phone offsets\\\midrule
 Device location proofs: APPLAUS, LINK, ProLoc \cite{applaus,link2012,proloc2024} & No & Yes & No & No\\
+Classroom BLE attendance with beacons \cite{simas2024,puckdeevongs2020,bala2026} & No & Yes & No & No\\
 In-person meetups: Encointer, pseudonym parties \cite{encointer2019,ford2020} & Yes & No & No & No\\
 Social authentication: trustees recognize you \cite{schechter2009} & Yes & No & No & No\\
 Phone network localization: Virtual Compass, Clark et al.\ \cite{virtualcompass,clark2020} & No & Yes & Yes & No\\
