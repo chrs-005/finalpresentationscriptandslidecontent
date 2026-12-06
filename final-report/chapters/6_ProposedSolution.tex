@@ -178,7 +178,11 @@ M_{ij}=A-10\,n\log_{10}\lVert x_i-x_j\rVert+t_j+r_i+\varepsilon_{ij},
 where $x_i\in\mathbb{R}^2$ is the unknown position of phone $i$, $A$ the signal
 at unit distance, $n$ the path-loss exponent \cite{rappaport2002}, $t_j$ the
 transmit offset of sender $j$, $r_i$ the receive offset of listener $i$, and
-$\varepsilon_{ij}$ the noise from bodies, posture and reflections. Directed
+$\varepsilon_{ij}$ the noise from bodies, posture and reflections. The offsets
+describe each phone's hardware and are therefore expected to stay fixed for a
+given phone, which is why calibration tables are kept per phone model
+\cite{whitehouse2002,gaencalib}; what varies between readings is
+$\varepsilon_{ij}$. Directed
 readings are kept: $M_{ij}$ and $M_{ji}$ are separate observations.
 
 \subsection{Identifiability}
