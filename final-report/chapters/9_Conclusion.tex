@@ -1,55 +1,32 @@
 \chapter{Conclusion}
 \label{ch:conclusion}
 \section{Achieved this Semester}
-This project addresses attendance that cannot be handed to a friend. Existing
-parallel methods verify a credential, a device or a seat, all of which are
-transferable; biometrics verify the person but are invasive. We proposed
-social identity verification: classmates confirm classmates through a short,
-silent photo quiz, and phone-to-phone Bluetooth is used only to decide which
-classmates are close enough to be asked.
-
-The semester's technical core was anchor-free seating reconstruction. Starting
-from a pilot that showed a single Bluetooth link to be a poor ruler, we ran a
-class-scale test with 39 phones and 1,165 directed readings, found that
-per-phone transmit and receive offsets explain 59\% of the signal variance,
-and built a measurement model and maximum-likelihood estimator that includes
-them. Against 16 methods from five other families, re-implemented and scored on
-the same data, it selected good witnesses 93\% of the time, against 81\% for
-the loudest-signal baseline, with no anchors and no knowledge of the room. Per-device
-calibration and anchor-free mapping each have precedents
+We proposed social identity verification: classmates confirm classmates
+through a short, silent photo quiz, and phone-to-phone Bluetooth only decides
+which classmates are close enough to be asked. The semester's technical core
+was anchor-free seating reconstruction. A class-scale test with 39 phones and
+1,165 directed readings showed that per-phone transmit and receive offsets
+explain 59\% of the signal variance. A maximum-likelihood estimator that models
+them selected good witnesses 93\% of the time, against 81\% for the
+loudest-signal baseline, with no anchors and no knowledge of the room.
+Per-device calibration and anchor-free mapping each have precedents
 (Section~\ref{sec:bg-families}); the contribution is their combination for
 phone-to-phone Bluetooth, measured on a real classroom, and the use of the map
-to choose human witnesses. Our diagnostics show that the data quality, not the
-algorithm, is now the limiting factor.
-
-These results are from a single session and support the feasibility of
-Bluetooth-based witness selection; they do not yet measure attendance accuracy
-or resistance to collusion.
+to choose human witnesses. Attendance accuracy and collusion resistance are not yet
+measured.
 
 \section{Next Steps}
 The spring semester (Appendix~\ref{app:schedule}) will:
 \begin{enumerate}
-\item fix the reconstruction method and metrics in advance, then test them
-once on a second, calibrated class test (details in Table~\ref{tab:workplan}),
-since choosing the best of 20 methods on one session favours the winner;
-\item use that test to find where the noise comes from: whether it varies over
-time (so longer recordings help) or is fixed per link, and whether each
-phone's offsets stay the same from one session to the next;
-\item choose witnesses from the uncertainty of the map rather than a single
-best map, since many maps fit the data equally well;
+\item fix the method in advance and test it once on a second, calibrated class
+test (Table~\ref{tab:workplan}), also checking whether the noise and the phone
+offsets stay the same between sessions;
+\item choose witnesses from the map's uncertainty rather than a single best map;
 \item build the end-to-end app: Bluetooth collection, reconstruction, photo
 quiz, session service and instructor view;
-\item run recognition and collusion trials with real students, measuring TPR,
-FAR, coverage and workload against specifications R7--R12, after IRB approval
-(Section~\ref{sec:privacy}); bounding FAR at 1\% needs about 300 independent
-attempts with no false acceptance, spread over different students and
-sessions;
-\item implement adaptive Bayesian question allocation, announced decoys and
-clique detection, treating witnesses as possibly colluding and never rewarding
-students for agreeing with each other;
-\item write the final report and prepare the final demonstration.
+\item after IRB approval (Section~\ref{sec:privacy}), run recognition and
+collusion trials measuring TPR, FAR, coverage and workload (R7--R12); bounding
+FAR at 1\% needs about 300 independent attempts with no false acceptance;
+\item add adaptive questioning, decoys and clique detection, assuming
+witnesses may collude.
 \end{enumerate}
-Newer ranging technologies (Bluetooth Channel Sounding, UWB) measure distance
-more precisely, but in 2026 they are available only on a few phone models and
-mainly for phone-to-accessory ranging; they will be considered for a small
-ground-truth sub-study rather than for the main system.

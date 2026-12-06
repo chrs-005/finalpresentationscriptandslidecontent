@@ -189,9 +189,9 @@ about 0.5\,m apart (estimated). A laptop running our scanner listened for
 10\,s in each of 19 seats, one at a time, over about 70 minutes, giving 19 to
 75 readings per seat (Fig.~\ref{fig:heatmap}).
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
-\includegraphics[width=0.85\textwidth]{pilot_heatmap.png}
+\includegraphics[width=0.62\textwidth]{pilot_heatmap.png}
 \caption{Pilot: average RSSI (dBm) heard by the laptop at each seat from a
 phone broadcasting at 4R2, with the weakest-to-strongest range of readings
 below each seat label. Darker is stronger; dashed red marks the broadcaster's
@@ -245,9 +245,9 @@ measurement test, not an attendance-verification test.
 readings; 38 phones had a real neighbour within 1\,m. Figure~\ref{fig:alh-setup}
 shows where the phones sat.
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
-\includegraphics[width=\textwidth]{alh_setup.png}
+\includegraphics[width=0.85\textwidth]{alh_setup.png}
 \caption{Class test in ALH, 13 November: seats of the 39 participating phones.
 Filled phones advertised their seat code and recorded what they heard; hollow
 phones only advertised. Grey cells are empty seats; rows A--G run from front to
@@ -342,9 +342,9 @@ was 1.59\,m against 1.95\,m for weighted MDS.
 Figure~\ref{fig:mle-map} shows the map produced by MLE with offsets, aligned
 to the room only for drawing and scoring.
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
-\includegraphics[width=0.9\textwidth]{alh_mle_map.png}
+\includegraphics[width=0.75\textwidth]{alh_mle_map.png}
 \caption{Final reconstruction (MLE with per-phone offsets) of the class test.
 Grey lines join each phone's true seat to its reconstructed position; the
 relative map was rotated, reflected and scaled onto the room only for drawing
@@ -358,7 +358,7 @@ them. This is why the map is used only to rank nearby classmates, not to place
 students in seats. Figure~\ref{fig:witness-example} shows what this ranking
 means for one student.
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\textwidth]{alh_witness_example.png}
 \caption{Witness selection for the student in seat C8 (one illustrative case).
@@ -384,8 +384,6 @@ algorithm.
 \item Loss function (closest in top 3): Gaussian 34, Student-t 33, L1 30,
 $\ell_\infty$ 26. Starting MLE from the SDP solution gives 33; random starts
 give 31, confirming local minima and the need for a good initialization.
-\item The spectral family is the weakest (best 64\%), consistent with its
-sensitivity to heavy-tailed errors.
 \end{itemize}
 
 \subsection{Diagnostics: data, not algorithm, is the limit}
@@ -403,11 +401,9 @@ noise level, closest-neighbour accuracy is capped at about $85\pm6\%$; our
 real-data result lies within that range. Halving the noise raises the ceiling
 to about 95\%, and per-phone calibration removes a map-error floor of about
 1\,m, mainly for phones at the room edges.
-\item \textbf{Redundancy.} The 1,165 readings constrain about 160 unknowns
-(78 coordinates, 78 offsets, $A$ and $n$). Since offsets do not change over
-time, longer or repeated recordings should average the noise while the offsets
-stay fixed, and a 30\,s calibration per phone at a known distance could remove
-them directly.
+\item \textbf{Redundancy.} The 1,165 readings constrain about 160 unknowns;
+longer recordings or a 30\,s per-phone calibration could reduce the noise and
+pin down the offsets.
 \end{itemize}
 
 \section{Limitations}
@@ -415,8 +411,8 @@ them directly.
 \item All real-data results come from \textbf{one session} in one room. The
 winning method was chosen after comparing many methods on the same data,
 which favours it; a second, independent session is needed to confirm it.
-\item Seat spacing is assumed (0.5\,m by 0.8\,m) and must be measured.
-\item Listener seats were inferred, with four close calls.
+\item Seat spacing is assumed (0.5\,m by 0.8\,m), and listener seats were
+inferred with four close calls.
 \item The photo-verification protocol, attendance accuracy (TPR, FAR), real
 collusion attacks and the adaptive protocol have \textbf{not been tested}.
 \end{itemize}

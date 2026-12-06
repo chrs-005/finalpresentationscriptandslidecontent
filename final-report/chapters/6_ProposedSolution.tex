@@ -185,8 +185,7 @@ same holds for the $r_i$, so offsets are learned only relative to each other
 and are constrained to have zero mean. The model depends on positions only
 through distances, so the map is defined up to translation, rotation and
 reflection; and a change of scale is absorbed by $A$. The output is therefore a
-\emph{relative} map, normalized to the unit square $[0,1]^2$. Only relative
-positions are needed to choose witnesses.
+\emph{relative} map, which is all that witness selection needs.
 
 \subsection{Estimator}
 With Gaussian noise, the maximum-likelihood estimate solves
@@ -284,9 +283,7 @@ TPR and FAR.
 
 \section{Spring direction: adaptive Bayesian questioning}
 \label{sec:adaptive}
-After a first round of nearby photos, later rounds focus on students whose
-status is still uncertain, mix in already-confirmed students and decoys to
-check the reviewer, and choose reviewers outside the target's group of
-friends; questioning stops once enough credible evidence exists. This follows
-budgeted crowd-labelling policies such as the optimistic knowledge gradient
-\cite{chen2015optkg}.
+Later rounds ask about students whose status is still uncertain, mix in
+confirmed students and decoys to check the reviewer, prefer reviewers outside
+the target's friends, and stop once the evidence suffices, following budgeted
+crowd-labelling policies \cite{chen2015optkg}.
