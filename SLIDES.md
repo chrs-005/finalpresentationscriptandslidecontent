@@ -45,11 +45,11 @@ Open questions are marked **⚠ TODO**.
 
 **On screen**
 - Roll call works in school, not here
-- **200** students · **× 3 s** per name · **10 min** of lecture gone
-- It has to be **parallel**: the whole class at once.
+- **200** students · **× 5 s** per name · **≈ 17 min** of lecture gone
+- The process needs to be **parallelized**.
 
 **Script**
-> "How do you take attendance at university? In school the teacher calls names. With 200 students at three seconds each, that's ten minutes of every lecture. It has to be parallel: the whole class at once."
+> "How do you take attendance at university? In school the teacher calls names. With 200 students at five seconds each, that's about seventeen minutes of every lecture. The process needs to be parallelized."
 
 **Visual:** view from the stage, with a spotlight hopping from student to student like a roll call.
 
@@ -73,17 +73,18 @@ Open questions are marked **⚠ TODO**.
 
 ## 5 · Where it started (1:00)
 
-**On screen**
-- "Are the seats around you occupied?"
-- Prof. Bazzi's EECE 331 attendance form
-- ✓ **Redundant:** every seat is checked by several neighbours
-- ✗ Shows a seat is **occupied**, not **who** is in it
+**On screen** (click reveals the last line)
+- "Are the seats around you occupied?" · Prof. Bazzi's EECE 331 attendance form
+1. Each student marks which seats **around them** are occupied
+2. Every seat is reported by **several neighbours**
+3. **Redundancy is the key:** one false answer is outvoted by the others
+4. The answers combine into a map of which seats are filled
+- *(click)* ✗ It shows a seat has **someone** in it, not **who** that someone is
 
 **Script**
 > "Prof. Bazzi's form had a great property: redundancy. Every seat was reported by several neighbours, so the class checked itself. But it only showed that a seat was taken, not who was sitting there. That's the gap we set out to close."
 
-**Visual:** a dull, grey paper-style EECE 331 form floats over the dimmed hall, with a 3×3 seat grid around "YOU" and checkboxes for Front, Left, Right and Behind.
-
+**Visual:** the seat-form card beside a student pair in the hall.
 ---
 
 ## 6 · Biometrics? (0:40)
