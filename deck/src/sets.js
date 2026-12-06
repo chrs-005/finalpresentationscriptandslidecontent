@@ -59,8 +59,10 @@ export function hallSet(ctx) {
   const STAGE_Z = -6.2, CENTER = V(0, 0, STAGE_Z - 3), ROWS = 6, SEATS = 11, ARC = 0.95;
   const rowR = r => 7.4 + r * 1.35, rowY = r => r * 0.5;
   const darkMat = H.dark(0x0b0c15, 0.55), deskMat = new THREE.MeshStandardMaterial({ color: 0x3a2a30, roughness: 0.45, metalness: 0.1, envMap: env, envMapIntensity: 0.3 }), seatMat = H.dark(0x12141f, 0.7);
+  const fadeMats = [darkMat, deskMat, seatMat].map(m => ({ m, c: m.color.clone(), e: m.envMapIntensity }));
   const glows = []; const G = (c, i) => { const m = H.glow(c, i); m.userData.base = m.color.clone(); glows.push(m); return m; };
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), new THREE.MeshStandardMaterial({ color: 0x05060c, roughness: 0.35, metalness: 0.4, envMap: env, envMapIntensity: 0.2 }));
+  fadeMats.push({ m: fl.material, c: fl.material.color.clone(), e: fl.material.envMapIntensity });
   fl.rotation.x = -Math.PI / 2; fl.position.y = -0.02; g.add(fl);
   for (let r = 0; r < ROWS; r++) {
     const R0 = rowR(r) - 0.7, R1 = rowR(r) + 0.65;
@@ -350,6 +352,41 @@ export function hallSet(ctx) {
   bt.position.copy(nC.seat.p).add(V(0, 2.6, 0)); bt.scale.setScalar(0.8); nearG.add(bt);
   const btLight = new THREE.PointLight(0x5aa0ff, 2.5, 6); btLight.position.copy(bt.position); nearG.add(btLight);
   const nearLinks = nN.map(o => { const A = nC.phone, C = o.phone, B = A.clone().add(C).multiplyScalar(0.5).add(V(0, 0.45, 0)); const m = H.tube(new THREE.QuadraticBezierCurve3(A, B, C).getPoints(24), 0.012, H.flowMat(CYAN, 0.7, 0.35)); nearG.add(m); return m; });
+  // SOCIAL (slide 7): the real students around the scanned one rise out of their seats into a trust network
+  const SG = new THREE.Group(); SG.visible = false; g.add(SG);
+  const NP7 = [V(0, 0.4, 0), V(-1.7, 1.3, -0.3), V(1.5, 1.4, 0.2), V(-2.6, -0.3, 0.4), V(2.4, -0.2, -0.2), V(-1.1, -1.0, 0.6), V(1.0, -0.9, 0.3), V(0.1, 2.1, -0.6), V(-3.3, 1.2, -1), V(3.0, 1.3, -1.1), V(-0.6, 1.0, 1.2), V(0.9, 0.3, -1.4), V(-2.0, 2.4, -1.5), V(1.9, 2.5, -1.6), V(-3.6, -1.0, -1.4), V(3.4, -1.0, -1.6), V(0.0, -1.6, -1.0)];
+  const E7 = [[0, 1], [0, 2], [0, 5], [0, 6], [0, 10], [0, 11], [1, 3], [1, 7], [1, 8], [1, 10], [2, 4], [2, 7], [2, 9], [2, 11], [3, 5], [3, 8], [3, 14], [4, 6], [4, 9], [4, 15], [5, 6], [5, 16], [6, 16], [7, 12], [7, 13], [8, 12], [9, 13], [14, 16], [15, 16], [12, 1], [13, 2]];
+  const sUpV = V(0, 1, 0), sFwd = sFront.clone(), sRightW = sFwd.clone().cross(sUpV).normalize().negate();
+  const SC = sHead.clone().add(V(0, 2.6, 0)).addScaledVector(sFwd, 1.2), SS = 0.85;
+  const nodeW = NP7.map(p => SC.clone().addScaledVector(sRightW, p.x * SS).addScaledVector(sUpV, p.y * SS).addScaledVector(sFwd, p.z * SS));
+  const socStu = students.filter(x => x !== scanStu).map(x => [x, x.seat.p.distanceTo(scanStu.seat.p)]).sort((a, b) => a[1] - b[1]).slice(0, 17).map(x => x[0]);
+  socStu[0] = scanStu; // the scanned student becomes the centre of the network
+  const rogueStu = students.filter(x => !socStu.includes(x)).map(x => [x, x.seat.p.distanceTo(scanStu.seat.p)]).sort((a, b) => a[1] - b[1])[0][0];
+  const rogueW = SC.clone().addScaledVector(sRightW, 2.1 * SS).addScaledVector(sUpV, -2.4 * SS).addScaledVector(sFwd, 1.6 * SS);
+  const sphMat = (c) => new THREE.ShaderMaterial({ uniforms: { uC: { value: c } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `varying vec3 vN; varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.0); vW=w.xyz; vN=normalize(mat3(modelMatrix)*normal); gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: `uniform vec3 uC; varying vec3 vN; varying vec3 vW; void main(){ vec3 V=normalize(cameraPosition-vW); float f=pow(1.0-abs(dot(normalize(vN),V)),2.6); float sp=pow(max(dot(reflect(-V,normalize(vN)),normalize(vec3(-0.4,0.8,0.5))),0.0),50.0); gl_FragColor=vec4(uC*(0.05+f*1.5)+sp*0.7,1.0); }` });
+  const sphR = NP7.map((_, i) => (i < 7 ? 0.52 : 0.36) * SS);
+  const sphs = nodeW.map((p, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), sphMat(CYAN)); m.position.copy(p); m.scale.setScalar(0.001); SG.add(m); return m; });
+  const rogueSph = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), sphMat(RED)); rogueSph.position.copy(rogueW); rogueSph.scale.setScalar(0.001); SG.add(rogueSph);
+  const socLinks = E7.map(([a, b]) => { const m = H.tube([nodeW[a], nodeW[b]], 0.012, H.flowMat(CYAN, 0.35, 0.3)); m.material.uniforms.uA.value = 0; SG.add(m); return m; });
+  const failMat7 = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 0.25, 0.35), toneMapped: false, transparent: true, opacity: 0 });
+  const fail7 = H.tube([rogueW, rogueW.clone().lerp(nodeW[4], 0.5).add(V(0, 0.2, 0)), nodeW[4]], 0.014, failMat7); SG.add(fail7);
+  const faceCam = Math.atan2(sFwd.x, sFwd.z);
+  let soc0 = 0;
+  const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  const eOut = x => { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); };
+  const eIO = x => { x = Math.max(0, Math.min(1, x)); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const socPose = (stu, u, to, scl) => { const o = new THREE.Object3D();
+    const from = stu.seat.p, end = to.clone().addScaledVector(sUpV, -0.55 * scl);
+    const lift = eOut(u / 0.32) * 0.7, tr = eIO((u - 0.12) / 0.88);
+    const p = from.clone().lerp(end, tr); p.y += lift * (1 - tr);
+    p.y += Math.sin(Math.PI * tr) * 0.35;
+    const settle = u > 0.9 ? Math.sin((u - 0.9) / 0.1 * Math.PI) * 0.04 : 0; p.y += settle;
+    const yaw = sm((u - 0.15) / 0.6), sc = sm((u - 0.3) / 0.65);
+    const tilt = Math.sin(Math.PI * tr) * 0.12;
+    o.position.copy(p); o.rotation.set(-tilt, stu.seat.yaw + (faceCam - stu.seat.yaw) * yaw, 0); o.scale.setScalar(1 + (scl - 1) * sc); o.updateMatrix(); stu.mesh.setMatrixAt(stu.k, o.matrix); stu.mesh.instanceMatrix.needsUpdate = true; };
+  const socReset = () => { [...socStu, rogueStu].forEach(stu => { stu.mesh.setMatrixAt(stu.k, stu.mat); stu.mesh.instanceMatrix.needsUpdate = true; }); };
   let scanT0 = -1;
   // LINKS (slide 13): six classmates; every phone hears every other phone
   const lkStu = [nC, ...nN].sort((a, b) => (a.seat.r - b.seat.r) || (a.seat.p.x - b.seat.p.x));
@@ -364,7 +401,7 @@ export function hallSet(ctx) {
   window.__linkPts = { phones: lkStu.map(x => x.phone.clone()), heads: lkStu.map(x => x.head.clone()), seats: lkStu.map(x => x.seat.p.clone()), mids: lkMids };
   let lkT = 0, lkF = 0, lkClock = 0;
   let lk0 = 0, lkOff = 0; addEventListener('deckstep', e => { const d = e.detail, on = d.id === 'matrix' && d.step === 1 ? 1 : 0; lkOff = 0; if (on && !lkT && lkF < 0.02) lk0 = performance.now(); if (!on && lkT && d.id === 'matrix' && d.step === 2) { lkOff = performance.now() + 1500; return; } lkT = on; });
-  const st = { dim: 0, rings: 1, arcs: 1, rogue: 0, pair: 0, spot: 0, qr: 0 };
+  const st = { fade: 0, dim: 0, rings: 1, arcs: 1, rogue: 0, pair: 0, spot: 0, qr: 0 };
   const target = { ...st };
   let focusMode = 'none', rollIdx = -1;
   // roll call: the student whose name was called raises a hand
@@ -379,10 +416,10 @@ export function hallSet(ctx) {
     { const o = new THREE.Object3D(); holders.forEach((h, i) => { if (!scanners.includes(h)) return; o.position.copy(h.phone); o.rotation.set(-Math.PI / 2 + 0.85, h.seat.yaw, 0, 'YXZ'); o.scale.setScalar(mode === 'qr' ? 0 : 1); o.updateMatrix(); pScr.setMatrixAt(i, o.matrix); }); pScr.instanceMatrix.needsUpdate = true; }
     const nearC = students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0];
     const nearSet = new Set(students.map(x => [x, x.seat.p.distanceTo(nearC.seat.p)]).sort((a, b) => a[1] - b[1]).slice(0, 6).map(x => x[0]));
-    const farT = povTarget(); povG.visible = mode === 'far' || mode === 'quiz'; formT = mode === 'form' ? 1 : 0; pilotG.visible = mode === 'pilot' || mode === 'pilotTop'; pilotOn = mode === 'pilotTop' ? 1 : 0; if (formT) formG.visible = true; scanG.visible = mode === 'scan'; farMarks.visible = mode === 'far'; nearG.visible = mode === 'near'; lkG.visible = mode === 'links';
+    const farT = povTarget(); povG.visible = mode === 'far' || mode === 'quiz'; formT = mode === 'form' ? 1 : 0; pilotG.visible = mode === 'pilot' || mode === 'pilotTop'; pilotOn = mode === 'pilotTop' ? 1 : 0; if (formT) formG.visible = true; scanG.visible = mode === 'scan'; farMarks.visible = mode === 'far'; nearG.visible = mode === 'near'; lkG.visible = mode === 'links'; SG.visible = mode === 'social'; if (mode === 'social') soc0 = performance.now(); else socReset();
     scrTarget = mode === 'quiz' ? 0 : 0.5; scrT0 = 0;
     { const v = povViewer(); v.mesh.setMatrixAt(v.k, (mode === 'far' || mode === 'quiz') ? zero : v.mat); v.mesh.instanceMatrix.needsUpdate = true; }
-    students.forEach(s => { const f = (mode === 'pair' && (s.seat === pairA || s.seat === pairB)) || (mode === 'near' && nearSet.has(s)) || (mode === 'links' && lkStu.includes(s)) || (mode === 'far' && s === farT) || (mode === 'scan' && s === pairA.student) || ((mode === 'pilot') && pilotSeats.has(s.seat)) ? 1 : 0; s.mesh.geometry.attributes.aFocus.setX(s.k, f); s.f = f; });
+    students.forEach(s => { const f = (mode === 'pair' && (s.seat === pairA || s.seat === pairB)) || (mode === 'near' && nearSet.has(s)) || (mode === 'links' && lkStu.includes(s)) || (mode === 'social' && (socStu.includes(s) || s === rogueStu)) || (mode === 'far' && s === farT) || (mode === 'scan' && s === pairA.student) || ((mode === 'pilot') && pilotSeats.has(s.seat)) ? 1 : 0; s.mesh.geometry.attributes.aFocus.setX(s.k, f); s.f = f; });
     rollIdx = -1;
     { const roll = mode === 'roll'; rollHand.visible = roll; rollStu.mesh.setMatrixAt(rollStu.k, roll ? zero : rollStu.mat); rollStu.mesh.instanceMatrix.needsUpdate = true;
       if (roll) { rollStu.mesh.geometry.attributes.aFocus.setX(rollStu.k, 1); rollStu.f = 1; } }
@@ -393,8 +430,8 @@ export function hallSet(ctx) {
   }
   return {
     group: g,
-    anchors: { lk: nC.seat.p.clone(), rollHead: rollStu.head.clone(), pilotYou: pilotG.userData.you.clone(), scanCam: scanCam.clone(), scanTgt: scanTgt.clone(), quizCam: quizCam.clone(), quizTgt: quizTgt.clone(), povCam: povCam.clone(), povTgt: povTgt.clone(), near: (students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0]).seat.p.clone(), rogue: rogueSeat.p.clone(), rogueDesk: holders.at(-1).phone.clone(), pair: pa.clone().add(pb).multiplyScalar(0.5), pairHead: pairA.student.head.clone().add(pairB.student.head).multiplyScalar(0.5) },
-    enter(p = {}) { Object.assign(target, { dim: 0, rings: 0, arcs: 1, rogue: 0, pair: 0, spot: 0, qr: 0, pilot: 0 }, p); setFocus(p.focus || 'none'); },
+    anchors: { socC: SC.clone(), socFwd: sFwd.clone(), socRight: sRightW.clone(), lk: nC.seat.p.clone(), rollHead: rollStu.head.clone(), pilotYou: pilotG.userData.you.clone(), scanCam: scanCam.clone(), scanTgt: scanTgt.clone(), quizCam: quizCam.clone(), quizTgt: quizTgt.clone(), povCam: povCam.clone(), povTgt: povTgt.clone(), near: (students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0]).seat.p.clone(), rogue: rogueSeat.p.clone(), rogueDesk: holders.at(-1).phone.clone(), pair: pa.clone().add(pb).multiplyScalar(0.5), pairHead: pairA.student.head.clone().add(pairB.student.head).multiplyScalar(0.5) },
+    enter(p = {}) { Object.assign(target, { fade: 0, dim: 0, rings: 0, arcs: 1, rogue: 0, pair: 0, spot: 0, qr: 0, pilot: 0 }, p); setFocus(p.focus || 'none'); },
     update(t, dt) {
       const k = 1 - Math.exp(-dt * 2.2);
       for (const key in st) st[key] += (target[key] - st[key]) * k;
@@ -402,7 +439,8 @@ export function hallSet(ctx) {
       qrMat.opacity = st.qr; qrLight.intensity = st.qr * 8; qrScan.material.opacity = 0; beams.forEach(m => { m.uniforms.uTime.value = t; m.uniforms.uA.value = st.qr; });
       spot.intensity = st.spot * 6;
       hemi.intensity = 1.1 * (1 - st.dim * 0.9); key.intensity = 1.3 * (1 - st.dim * 0.85);
-      glows.forEach(m => m.color.copy(m.userData.base).multiplyScalar(1 - st.dim * 0.75));
+      glows.forEach(m => m.color.copy(m.userData.base).multiplyScalar((1 - st.dim * 0.75) * (1 - st.fade)));
+      fadeMats.forEach(o => { o.m.color.copy(o.c).multiplyScalar(1 - st.fade * 0.8); o.m.envMapIntensity = o.e * (1 - st.fade * 0.9); });
       ringU.uAll.value = st.rings * (1 - st.dim); ringU.uFoc.value = st.pair; ringU.uRogue.value = st.rogue;
       if (povG.visible) { const o = karimTex.offset.x; if (Math.abs(o - scrTarget) > 1e-4) { if (scrT0 === 0) { scrT0 = t; scrFrom = o; } const u = Math.min(1, Math.max(0, (t - scrT0 - 0.35) / 0.75)), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; karimTex.offset.x = scrFrom + (scrTarget - scrFrom) * e; if (u >= 1) { karimTex.offset.x = scrTarget; scrT0 = 0; } } }
       if (qrGroup.visible && qrGroup.userData.card) { const c = qrGroup.userData.card, tap = 1; c.position.x = -0.3 + 0.3 * tap; c.position.y = 0.06 - 0.04 * tap; c.position.z = 0.09 + 0.16 * (1 - tap); qrGroup.userData.led.material.color.setRGB(0.4, 0.6 + 2.0 * 1, 0.8); }
@@ -413,8 +451,12 @@ export function hallSet(ctx) {
       if (scanG.visible) { scanA += (1 - scanA) * 0.03; if (scanT0 < 0) scanT0 = t; const su = Math.min(1, Math.max(0, (t - scanT0 - 0.6) / 1.8)), se = su * su * (3 - 2 * su); scanG.userData.line.position.y = 0.11 - 0.22 * se; scanG.userData.mats.forEach(m => m.opacity = m.userData.o * Math.min(1, scanA * 1.6) * (m === scanG.userData.line.material ? Math.sin(Math.PI * su) : 1)); } else { scanA = 0; scanT0 = -1; }
       if (nearG.visible) { { const rt = performance.now() / 1000; bt.rotation.y = Math.sin(rt * 0.6) * 0.22; bt.rotation.z = Math.sin(rt * 0.45) * 0.04; bt.position.y = nC.seat.p.y + 2.6 + Math.sin(rt * 0.9) * 0.07; btLight.position.copy(bt.position); } nearLinks.forEach(m => m.material.uniforms.uTime.value = 0); }
       if (lkG.visible) { lkF += (lkT - lkF) * Math.min(1, dt * 6); lkClock = (performance.now() - lk0) / 1000; if (lkOff && performance.now() > lkOff) { lkT = 0; lkOff = 0; } lkMats.forEach((m, k) => m.opacity = Math.max(0, Math.min(1, (lkClock - 2.2 - k * 0.07) / 0.4)) * 0.6 * lkF); }
+      if (SG.visible) { const el = (performance.now() - soc0) / 1000;
+        socStu.forEach((stu, i) => { const v = Math.max(0, Math.min(1, (el - 0.6 - i * 0.06) / 2.3)); socPose(stu, v, nodeW[i], 0.62 * sphR[i] / (0.52 * SS) * SS); const sv = sm((v - 0.62) / 0.38); sphs[i].scale.setScalar(Math.max(0.001, sv * sphR[i])); });
+        const vr = Math.max(0, Math.min(1, (el - 3.0) / 1.8)); socPose(rogueStu, vr, rogueW, 0.55 * SS); rogueSph.scale.setScalar(Math.max(0.001, sm((vr - 0.62) / 0.38) * 0.42 * SS));
+        const la = Math.max(0, Math.min(1, (el - 3.6) / 0.8)); socLinks.forEach(m => m.material.uniforms.uA.value = la); failMat7.opacity = 0.85 * Math.max(0, Math.min(1, (el - 4.6) / 0.6)); }
       arcU.uA.value = st.arcs * (1 - st.dim * 0.92);
-      holders.forEach((h, i) => { const f = h.rogue ? 0 : (h.f || 0); const lit = h.rogue ? (0.15 + st.rogue) : (1 - st.dim * (1 - f) * 0.97); const c = h.rogue ? RED : CYAN; pScr.instanceColor.setXYZ(i, c.r * 1.6 * lit + 0.2 * lit, c.g * 1.6 * lit + 0.2 * lit, c.b * 1.6 * lit + 0.2 * lit); });
+      holders.forEach((h, i) => { const f = h.rogue ? 0 : (h.f || 0); const lit = (h.rogue ? (0.15 + st.rogue) : (1 - st.dim * (1 - f) * 0.97)) * (1 - st.fade); const c = h.rogue ? RED : CYAN; pScr.instanceColor.setXYZ(i, c.r * 1.6 * lit + 0.2 * lit, c.g * 1.6 * lit + 0.2 * lit, c.b * 1.6 * lit + 0.2 * lit); });
       pScr.instanceColor.needsUpdate = true;
       for (let i = 0; i < NPart; i++) { const u = (poff[i] + t * 0.35) % 1; const q = hsCurve.getPoint(u); const j = Math.sin(i * 12.9 + t * 3) * 0.012; pp.set([q.x + j, q.y + Math.cos(i * 7.1 + t * 2.3) * 0.012, q.z + j], i * 3); }
       pgeo.attributes.position.needsUpdate = true; parts.material.opacity = st.pair; hsLine.material.uniforms.uA.value = st.pair; hsLine.material.uniforms.uTime.value = t;
@@ -596,9 +638,18 @@ export function graphSet(ctx) {
   const gv = variants[0]; const ghost = new THREE.InstancedMesh(gv.geometry.clone(), ghostMat, 1); ghost.geometry.setAttribute('aFocus', new THREE.InstancedBufferAttribute(new Float32Array([0.3]), 1)); ghost.geometry.setAttribute('aSeed', new THREE.InstancedBufferAttribute(new Float32Array([0.1]), 1)); g.add(ghost);
   const h1 = H.haze(VIOLET, 10, 0.12); h1.position.set(-2, 0, -4); g.add(h1); const h2 = H.haze(RED, 2.5, 0.25); h2.position.copy(rp); g.add(h2);
   const o = new THREE.Object3D();
-  return { group: g, enter() { },
-    update(t) {
-      spheres.forEach((s, i) => { s.position.y = s.userData.p.y + Math.sin(t * 0.8 + i) * 0.07; });
+  // "students become bubbles": on entering from the hall, busts start seated in rows and fly into the network
+  const seatPos = pts.map((p, i) => { const row = Math.floor(i / 6), col = i % 6; return V(-0.8 + col * 1.15 + (row % 2) * 0.4, -2.0 + row * 0.75, 3.2 - row * 1.4); });
+  let asm = 1, asm0 = -1, blank = false;
+  const tubes = []; g.traverse(m => { if (m.material && m.material.uniforms && m.material.uniforms.uA && m.material !== fail) tubes.push(m.material); });
+  return { group: g, enter(p = {}) { asm = p.assemble ? 0 : 1; asm0 = -1; blank = !!p.blank; g.children.forEach(c => { if (c !== fl) c.visible = !blank; }); },
+    update(t, dt = 0.016) {
+      if (asm < 1) { if (asm0 < 0) asm0 = performance.now(); asm = Math.min(1, (performance.now() - asm0) / 2600); }
+      const ease = u => u * u * (3 - 2 * u);
+      spheres.forEach((s, i) => { const u = Math.max(0, Math.min(1, (asm * 1.45 - i * 0.022) )), e = ease(Math.min(1, u)); const home = s.userData.p.clone(); home.y += Math.sin(t * 0.8 + i) * 0.07;
+        s.position.copy(seatPos[i]).lerp(home, e); s.scale.setScalar(Math.max(0.001, Math.max(0, (e - 0.55) / 0.45))); });
+      tubes.forEach(m => m.uniforms.uA.value = Math.max(0, (asm - 0.75) / 0.25));
+      rs.visible = rl.visible = ghost.visible = h2.visible = asm > 0.9 && !blank; failT.visible = asm > 0.95 && !blank;
       g.userData.busts.forEach(im => { const vr = im.userData.vr, s0 = 0.62; im.userData.ids.forEach((id, k) => { const sp = spheres[id]; const sc = s0 * sp.userData.r / 0.52; o.position.copy(sp.position).sub(vr.chest.clone().multiplyScalar(sc)).add(V(0, -0.05, 0)); o.rotation.set(0, Math.sin(id * 1.7) * 0.4 + Math.sin(t * 0.3 + id) * 0.08, 0); o.scale.setScalar(sc); o.updateMatrix(); im.setMatrixAt(k, o.matrix); }); im.instanceMatrix.needsUpdate = true; });
       const rpp = rp.clone().add(V(Math.sin(t * 0.9) * 0.15, Math.sin(t * 1.3) * 0.1, 0)); rs.position.copy(rpp); rl.position.copy(rpp);
       o.position.copy(rpp).sub(gv.chest.clone().multiplyScalar(0.5)); o.rotation.set(0, -0.7, 0); o.scale.setScalar(0.5); o.updateMatrix(); ghost.setMatrixAt(0, o.matrix); ghost.instanceMatrix.needsUpdate = true;

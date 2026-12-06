@@ -76,15 +76,15 @@ export const SLIDES = [
       <ul class="pts">${pt('y', '<b>Non-transferable:</b> only you have your face')}${pt('n', '<b>Invasive:</b> fingerprints, face recognition, cameras in class')}</ul>`,
   },
   {
-    id: 'social', layout: 'left', time: '1:15', set: 'graph', fog: 0.025,
-    cam: a => ({ pos: V(-4.2, 1.0, 12.6), tgt: V(-4.6, 0.3, 0), fov: 46 }),
+    id: 'social', layout: 'left', time: '1:15', set: 'hall', fog: 0.02, drift: 0, bloom: 0.45, bloomTh: 0.4, p: { focus: 'social', fade: 1, dim: 0.97, spot: 0, rings: 0, arcs: 0 },
+    cam: a => ({ pos: a.socC.clone().addScaledVector(a.socFwd, 9.5).addScaledVector(a.socRight, -3.4).add(V(0, 0.3, 0)), tgt: a.socC.clone().addScaledVector(a.socRight, -3.4).add(V(0, -0.3, 0)), fov: 46 }),
     html: `
       <h2 data-e>Social identity: classmates recognize classmates</h2>
       <p class="lead" data-e>The protocol must be:</p>
       <ul class="pts">${pt('y', '<b>Parallel:</b> the whole class at once')}${pt('y', '<b>Non-transferable:</b> proves the person, not a phone or login')}${pt('y', '<b>Non-invasive:</b> no biometrics')}${pt('y', '<b>Non-disruptive:</b> no standing, speaking or gestures')}${pt('y', '<b>Any seating:</b> no seat map')}</ul>`,
   },
   {
-    id: 'variations', layout: 'wide', time: '1:15', set: 'graph', fog: 0.025,
+    id: 'variations', layout: 'wide', time: '1:15', set: 'graph', fog: 0.025, p: { blank: true },
     cam: a => ({ pos: V(0.6, 3.2, 20), tgt: V(0.6, -4.6, 0), fov: 42 }),
     html: `
       <h2 data-e>Each idea we tried broke a rule</h2>
