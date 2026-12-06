@@ -60,10 +60,11 @@ export const SLIDES = [
     html: `
       <h2 data-e>“Are the seats around you occupied?”</h2>
       <p class="lead" data-e>Prof. Bazzi’s EECE 331 attendance form</p>
-      <ol class="steps"><li><b>1</b><span data-e>Each student marks which seats <em>around them</em> are occupied</span></li>
-      <li><b>2</b><span data-e>Every seat is reported by <em>several neighbours</em></span></li>
-      <li><b>3</b><span data-e><em>Redundancy is the key:</em> one false answer is outvoted by the others</span></li>
-      <li><b>4</b><span data-e>The answers combine into a map of which seats are filled</span></li></ol>
+      <ol class="steps"><li><b>1</b><span data-e>Each student marks the seats <em>around them</em> that are occupied</span></li>
+      <li><b>2</b><span data-e>Every seat is checked by <em>several neighbours</em>: redundancy is key</span></li>
+      <li><b>3</b><span data-e>The answers combine into a map of filled seats</span></li>
+</ol>
+      <ul class="pts">${pt('y', '<b>Non-transferable:</b> cheating would need a high degree of collaboration')}</ul>
       <ul class="pts reveal">${pt('n', 'It shows a seat has <b>someone</b> in it, not <b>who</b> that someone is')}</ul>`,
   },
   {
