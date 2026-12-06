@@ -1,6 +1,6 @@
-\chapter{Design Alternatives, Implementation and Testing}
+\chapter{Progress Description}
 \label{ch:progress}
-\section{Progress over the semester}
+\section{Progress over the Semester}
 Table~\ref{tab:milestones} lists the milestones recorded in the weekly
 minutes (Appendix~\ref{app:minutes}). The work moved from defining the
 problem, through a sequence of protocol designs, to a measured study of
@@ -31,7 +31,7 @@ Bluetooth reconstruction, which became the semester's technical core on
 \end{tabularx}
 \end{table}
 
-\section{Design alternatives}
+\section{Preliminary Design Alternatives}
 \label{sec:alternatives}
 Alternatives were considered at four levels: the overall verification
 approach, the human interaction, the data-collection method, and the
@@ -126,7 +126,7 @@ Convex SDP & SDP with L1 loss, SDP with offsets & Convex relaxation; approximate
 \end{tabularx}
 \end{table}
 
-\section{Design decisions}
+\section{Design Decisions}
 \label{sec:decisions}
 Table~\ref{tab:decisions} records each major decision, the alternatives it
 was taken against, and the constraint or specification that justified it.
@@ -150,7 +150,7 @@ Semester focus & Complete Bluetooth study & Behavioural test this fall & Agreed 
 \end{longtable}
 \endgroup
 
-\section{Design iterations}
+\section{Design Iterations}
 \label{sec:iterations}
 Table~\ref{tab:iterations} summarizes how the design changed and why. Each
 iteration was triggered by a failure of the previous one, measured or argued.
@@ -172,8 +172,9 @@ iteration was triggered by a failure of the previous one, measured or argued.
 \end{longtable}
 \endgroup
 
-\section{Implementation}
+\section{Preliminary Implementation and Testing}
 \label{sec:prelim}
+\subsection{Implemented components}
 No attendance application exists yet; the fall implementation consists of the
 measurement tools and the analysis pipeline.
 \begin{itemize}
@@ -195,7 +196,6 @@ of Section~\ref{sec:metrics} and paired bootstrap tests (\texttt{bench.py},
 pandas and scikit-learn.
 \end{itemize}
 
-\section{Testing}
 \subsection{Pilot: one phone, 19 seats (19 October)}
 \label{sec:pilot1}
 \textbf{Setup.} An iPhone broadcast from seat 4R2 of a lecture hall with two

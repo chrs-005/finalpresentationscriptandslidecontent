@@ -23,7 +23,16 @@ Built from the mid-semester report (`../mid-report/`), `../PROJECT_CONTEXT.md`, 
 `figures/minutes/` holds flattened copies of `../minutes/*.pdf` (the originals are PDF forms whose text does not render when embedded).
 
 ## Check before submitting
-- [ ] Vaghefi et al. reference (`vaghefi2013` in `references.bib`): confirm volume/issue/year on IEEE Xplore; page numbers were left out.
-- [ ] Seat spacing is still assumed (0.5 m × 0.8 m); the report says so.
-- [ ] Standards table cites ISO/IEC 29100, ISO/IEC 27001, ISO/IEC/IEEE 29148 and Lebanese Law 81/2018; keep or trim.
+- [x] Vaghefi et al. reference: confirmed (IEEE Trans. Signal Process. 61(6):1389-1403, 2013, doi 10.1109/TSP.2012.2232664).
+- [x] Seat spacing is still assumed (0.5 m x 0.8 m); the report says so (class-test section and Limitations).
+- [x] Standards table: kept ISO/IEC 29100, 27001, ISO/IEC/IEEE 29148, Law 81/2018; added IEEE C95.1-2019 and WCAG 2.2 to back the health-and-safety and accessibility constraints.
 - [ ] Team read-through of chapters 3 and 5.
+- [ ] Resources table "New to learn?" column: confirm each entry with the team.
+
+## Changes on 6 Dec (template and rubric pass)
+- Headings renamed to the Moodle LaTeX template: Motivation, Desired Needs, Requirement Specifications / Deliverables (now separate sections), Project Constraints > Technical / Non-Technical Constraints, Applicable Standards, chapter 5 "Progress Description" with Preliminary Design Alternatives and Preliminary Implementation and Testing, Appendix A "List of Resources and Engineering Tools Needed".
+- Non-technical constraints now cover all seven template categories (added environmental, sustainability, manufacturability, health and safety, political).
+- Executive summary shortened to one page (template limit).
+- Session sequence diagram added to chapter 3 (Fig. 3.2).
+- Resources table: "New to learn?" column (template asks for it); CVXPY and networkx added.
+- Spring Gantt: owners, weekly meetings and milestones; stage gates and fallback described.

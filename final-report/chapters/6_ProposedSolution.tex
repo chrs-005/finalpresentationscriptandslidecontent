@@ -52,6 +52,39 @@ session and time.
 request more evidence for under-covered targets within the workload cap;
 leave the rest pending for instructor review.
 \end{enumerate}
+Figure~\ref{fig:sequence} shows the same steps as messages between the
+instructor, a student's phone, the classmates' phones around it and the
+session service.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+ msg/.style={-{Latex[length=2mm]},thick},
+ lbl/.style={font=\footnotesize,fill=white,inner sep=1pt},
+ head/.style={draw=aubred,fill=lightblue,rounded corners,font=\small\bfseries,minimum width=2.6cm,minimum height=0.7cm,align=center},
+ note/.style={draw=aubred,fill=aubred!8,font=\footnotesize,align=center,inner sep=3pt}]
+\def\xI{0}\def\xP{4.2}\def\xN{8.0}\def\xS{12.4}
+\node[head] at (\xI,0) {Instructor};
+\node[head] at (\xP,0) {Student phone\\(reviewer)};
+\node[head] at (\xN,0) {Nearby\\phones};
+\node[head] at (\xS,0) {Session\\service};
+\foreach \x in {\xI,\xP,\xN,\xS} \draw[dashed,gray] (\x,-0.5)--(\x,-11.2);
+\draw[msg] (\xI,-1.1)--node[lbl,above]{1. open session} (\xS,-1.1);
+\draw[msg] (\xS,-1.9)--node[lbl,above]{2. session ID, temporary phone ID, expiry} (\xP,-1.9);
+\draw[msg,<->] (\xP,-2.8)--node[lbl,above]{3. BLE advertise + scan ($\leq 60$\,s)} (\xN,-2.8);
+\draw[msg] (\xP,-3.7)--node[lbl,above]{4. directed readings $M_{ij}$} (\xS,-3.7);
+\node[note,anchor=north] at (\xS,-4.1) {5. reconstruct map\\and offsets (MLE);\\assign $k$ nearby\\photos, no self-review};
+\draw[msg] (\xS,-6.4)--node[lbl,above]{6. $k$ classmates' photos} (\xP,-6.4);
+\node[note,anchor=north] at (\xP,-6.8) {7. look around,\\tap who is visible};
+\draw[msg] (\xP,-8.3)--node[lbl,above]{8. answers (reviewer, target, time)} (\xS,-8.3);
+\node[note,anchor=north] at (\xS,-8.7) {9. count distinct\\witnesses, Eq.~\eqref{eq:decision}};
+\draw[msg] (\xS,-10.6)--node[lbl,above]{10. verified list + pending cases for review} (\xI,-10.6);
+\end{tikzpicture}
+\caption{Sequence of one attendance session. Bluetooth (step~3) only decides
+which photos each reviewer sees (step~5); presence is decided from other
+students' answers (step~9).}
+\label{fig:sequence}
+\end{figure}
 
 Two interaction styles remain under comparison: a nine-photo multi-select
 screen (``tap everyone you see'') and an individual quiz (``Do you see
@@ -171,7 +204,7 @@ and true positions after aligning the relative map onto the true seats
 Differences between methods are reported with paired 95\% bootstrap intervals
 over students \cite{efron1979}.
 
-\section{Requirement specifications and deliverables}
+\section{Requirement Specifications}
 \label{sec:specs}
 Table~\ref{tab:requirements} lists the measurable specifications. Each has a
 target value and a verification method; the status column records what was
@@ -198,7 +231,9 @@ R12 & Lecture time used & $\leq 1$\,min, versus about 10\,min for a 200-name rol
 \end{longtable}
 \endgroup
 
-\textbf{Deliverables.} For the fall semester: (1)~the problem definition,
+\section{Deliverables}
+\label{sec:deliverables}
+For the fall semester: (1)~the problem definition,
 threat model and protocol specification (this report); (2)~a documented
 class-scale Bluetooth dataset with ground truth, anonymized to seat codes;
 (3)~a reproducible benchmark of 20 reconstruction algorithms on that dataset;

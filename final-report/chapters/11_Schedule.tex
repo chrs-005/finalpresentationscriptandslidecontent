@@ -1,6 +1,6 @@
 \chapter{Detailed Project Schedule}
 \label{app:schedule}
-\section{Fall semester as executed}
+\section{Fall Semester as Executed}
 \begin{figure}[htbp]
 \centering
 \begin{ganttchart}[
@@ -27,8 +27,17 @@
 \caption{Fall semester schedule as executed.}
 \end{figure}
 
-\section{Spring semester plan}
-Owners are proposed and will be confirmed at the first spring advisor meeting.
+\section{Spring Semester Plan}
+The spring plan is organized in four stages, each closed by a gate that must
+be met before the next stage relies on it: (1)~confirm the reconstruction on an
+independent session; (2)~build the end-to-end app; (3)~measure attendance
+accuracy, coverage and workload in recognition and collusion trials;
+(4)~add adaptive questioning. The team meets the advisor weekly and submits
+minutes and individual progress reports every week, as in the fall. If the
+app is delayed, stage~3 can start with the photo quiz run from a web form and
+the Bluetooth data collected with the fall tools, so the trials do not depend
+on the app being finished. Owners are proposed and will be confirmed at the
+first spring advisor meeting.
 
 \begingroup\small
 \begin{longtable}{@{}P{2.4cm}P{6.6cm}P{2.6cm}P{3.0cm}@{}}
@@ -47,19 +56,23 @@ Apr--May & Final report, presentation and demo & All & Frozen results\\
 \begin{figure}[htbp]
 \centering
 \begin{ganttchart}[
- hgrid,vgrid,x unit=0.62cm,y unit chart=0.62cm,
+ hgrid,vgrid,x unit=0.5cm,y unit chart=0.6cm,
  bar height=0.48,bar/.append style={fill=aubred!65},
  milestone/.append style={fill=aubred},
  bar label font=\footnotesize,milestone label font=\footnotesize,
  title label font=\footnotesize]{1}{16}
 \gantttitle{Spring 2027}{16}\\
 \gantttitle{Feb}{4}\gantttitle{Mar}{4}\gantttitle{Apr}{4}\gantttitle{May}{4}\\
-\ganttbar{Second class test + calibration}{1}{4}\\
-\ganttbar{Build the app}{3}{8}\\
+\ganttbar{Weekly advisor meeting + minutes (all)}{1}{16}\\
+\ganttbar{Second class test + calibration (Tatiana)}{1}{4}\\
+\ganttmilestone{Witness quality confirmed}{4}\\
+\ganttbar{Build the app (all)}{3}{8}\\
 \ganttmilestone{End-to-end demo}{8}\\
-\ganttbar{Recognition and collusion trials}{8}{12}\\
-\ganttbar{Adaptive Bayesian questions}{11}{14}\\
-\ganttbar{Final report and demo}{13}{16}
+\ganttbar{Recognition/collusion trials (Christophe, Joey)}{8}{12}\\
+\ganttmilestone{TPR/FAR measured (R7, R8)}{12}\\
+\ganttbar{Adaptive questions (Christophe, Joey)}{11}{14}\\
+\ganttbar{Final report and demo (all)}{13}{16}\\
+\ganttmilestone{Final presentation}{16}
 \end{ganttchart}
 \caption{Spring semester plan.}
 \end{figure}

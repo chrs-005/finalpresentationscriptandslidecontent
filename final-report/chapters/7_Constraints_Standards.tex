@@ -4,7 +4,13 @@ Section~\ref{sec:must-mustnot} defines the boundary for solution selection.
 This chapter states the practical constraints with the values measured or
 targeted, and the design decision each one drives.
 
-\section{Technical constraints}
+\section{Project Constraints}
+\label{sec:constraints}
+The constraints below follow the template's division into technical and
+non-technical constraints. Each is stated with a measurable limit and linked to
+the design decision it drives.
+
+\subsection{Technical Constraints}
 \begingroup\small
 \begin{longtable}{@{}P{3.0cm}P{6.2cm}P{5.6cm}@{}}
 \caption{Technical constraints and their impact on the design.}\label{tab:tech-constraints}\\
@@ -23,7 +29,7 @@ Trust in clients & An authenticated client can still report fabricated RSSI & Bl
 \end{longtable}
 \endgroup
 
-\section{Non-technical constraints}
+\subsection{Non-Technical Constraints}
 \begingroup\small
 \begin{longtable}{@{}P{3.0cm}P{6.2cm}P{5.6cm}@{}}
 \caption{Non-technical constraints and their impact on the design.}\label{tab:nontech-constraints}\\
@@ -34,13 +40,18 @@ Time (non-disruption) & At most about 1 minute of lecture time per session (R12)
 Privacy & No biometric templates; photos shown only to assigned reviewers ($\leq 18$ photos per reviewer per session, R10); no names in radio payloads; raw class-test files with device names kept off the public repository & Temporary IDs; photo access tied to assignments; anonymized seat-code dataset\\
 Ethics and consent & Participation in tests is voluntary with consent before collection; university approval for showing classmates' photos must be confirmed before the spring recognition trials & Spring trials scheduled after approval; instructor-review path for anyone who opts out\\
 Fairness and accessibility & Students without a compatible phone, with an outdated photo, or seated out of view must not be marked absent & Pending status and instructor review; uncertainty never penalized\\
+Environmental & The 2.4\,GHz band is shared with Wi-Fi and other Bluetooth devices, and human bodies absorb it, so readings change with occupancy and posture; no new devices are manufactured or discarded, so the system adds no electronic waste & Directed readings fitted with a heavy-tail-tolerant loss; collection repeated per session rather than calibrated once per room\\
+Sustainability and maintainability & Battery use per session target $\leq 1\%$ of a typical phone battery (one $\leq 60$\,s advertise-and-scan window, R4); the system must keep working across iOS and Android updates, which have already changed what other phones can see (dry run) & Short collection window; BLE behaviour re-tested after each major OS release; no per-room hardware to maintain\\
+Manufacturability (deployability) & Software only: one app for both iOS and Android, distributed through the official app stores, and one server; no per-room installation or calibration & No beacons, cameras or readers; same build works in any room (C6)\\
+Health and safety & No radio exposure beyond normal phone use: phones operate within their certified Bluetooth power and exposure limits; no standing, moving between seats or crowding (C5) & Uses only standard BLE advertising of the student's own phone; silent, seated interaction\\
 Social & Friends may vouch for each other (collusion) & Witness diversity, clique detection, announced decoys\\
+Political (institutional) & Use in courses requires approval from the university (instructors and registrar, and the Institutional Review Board if responses are recorded for research); attendance policies differ between courses and faculties & Attendance decision kept as \emph{verified}/\emph{pending} with instructor review; policy thresholds configurable per course\\
 Legal & Personal data processing in Lebanon falls under Law No.~81/2018 \cite{lebanonlaw81} & Purpose limitation, retention period and access control documented before deployment\\
 \bottomrule
 \end{longtable}
 \endgroup
 
-\section{Applicable standards}
+\section{Applicable Standards}
 \begin{table}[!htbp]
 \centering\small
 \caption{Applicable standards and how they apply to the design.}
@@ -53,6 +64,8 @@ ISO/IEC 29100:2011 Privacy framework \cite{iso29100} & Privacy principles: conse
 ISO/IEC 27001:2022 \cite{iso27001} & Information-security management & Access control for photo store, identity mapping and raw radio logs\\
 ISO/IEC/IEEE 29148:2018 \cite{iso29148} & Requirements engineering & Specifications R1--R12 are stated as measurable, verifiable requirements with a verification method each\\
 Lebanese Law No.~81/2018 \cite{lebanonlaw81} & Electronic transactions and personal data & Legal basis and notice for processing students' photos and attendance records\\
+IEEE Std C95.1-2019 \cite{ieeec951} & Human exposure limits to RF electromagnetic fields & The app uses only the phone's own certified BLE radio at normal advertising power; no added transmitters, so exposure stays within the phone's certified limits (health and safety constraint)\\
+WCAG 2.2 \cite{wcag22} & Accessibility of user interfaces (contrast, target size, screen-reader support) & The photo quiz must meet WCAG 2.2 level AA so that students with visual or motor impairments can answer; otherwise they fall back to instructor review (fairness and accessibility constraint)\\
 \bottomrule
 \end{tabularx}
 \end{table}

@@ -1,59 +1,44 @@
 \chapter*{Executive Summary}
 \addcontentsline{toc}{chapter}{Executive Summary}
-\textbf{Motivation and problem.} Taking attendance in a large lecture must be
-parallel: calling 200 names at about 3\,s each costs 10 minutes of every
-lecture. The parallel methods in use today (sign-in sheets, ID-card taps, QR
-codes and app logins) all rely on \emph{transferable} evidence: a friend can
-sign for an absent student, carry their card, or forward a photo of the QR
-code. Biometrics would prove the person, but they are invasive and require
-dedicated hardware and secure biometric storage. The project was inspired by
-Prof.~Bazzi's EECE 331 attendance form, which asked students whether the seats
-around them were occupied. Its strength was redundancy: every seat was checked
-by several neighbours. Its weakness was that it proved a seat was
-\emph{occupied}, not \emph{who} occupied it. The problem is therefore to verify
-the physical presence of the registered \emph{person}, not of an account, a
-device or a seat, while remaining parallel, non-invasive and non-disruptive,
-and without assuming a known seating layout.
+\textbf{Motivation and problem.} Attendance in a large lecture must be taken
+in parallel: calling 200 names at about 3\,s each costs 10 minutes of every
+lecture. The parallel methods in use (sign-in sheets, ID-card taps, QR codes,
+app logins) rely on \emph{transferable} evidence that a friend can use for an
+absent student, while biometrics prove the person but are invasive. Prof.~Bazzi's
+EECE 331 attendance form, which asked students whether nearby seats were
+occupied, added redundancy but proved only that a seat was \emph{occupied},
+not \emph{who} occupied it. The problem is to verify the physical presence of
+the registered \emph{person}, not of an account, a device or a seat.
 
-\textbf{Constraints.} The design must not use biometric scans, audio or video;
-must not require participants to stand, speak, gesture or move; must accept
-free seating with no seat map as input; must never infer absence from a
-missing radio signal; and must run on students' own phones with no added
-hardware (Chapters~\ref{ch:introduction} and~\ref{ch:constraints}).
+\textbf{Constraints.} No biometric scans, audio or video; no standing,
+speaking, gesturing or moving; free seating with no seat map as input; no
+absence inferred from a missing radio signal; and no hardware beyond
+students' own phones (Chapters~\ref{ch:introduction} and~\ref{ch:constraints}).
 
-\textbf{Solution approach.} We propose \emph{social identity verification}:
-during class each student answers a short silent photo quiz on their phone,
-showing a few classmates' registered profile pictures, and taps the ones they
-can see. A student is verified when enough distinct classmates confirm them;
-a student never proves their own presence. Because a witness can only vouch
-for someone they can actually see, Bluetooth Low Energy (BLE) is used to
-choose \emph{who gets asked}: every phone advertises and listens, and the
-resulting matrix of received signal strengths (RSSI) is used to reconstruct
-who sits near whom. Bluetooth never counts as proof of presence or absence.
+\textbf{Solution approach.} In \emph{social identity verification}, each
+student answers a short silent quiz showing a few classmates' registered
+photos and taps the ones they can see. A student is verified when enough
+distinct classmates confirm them, and never proves their own presence.
+Bluetooth Low Energy (BLE) is used only to choose \emph{who gets asked}: every
+phone advertises and listens, and the received signal strengths (RSSI) are
+used to reconstruct who sits near whom.
 
 \textbf{Progress accomplished.} This semester's technical core is anchor-free
-seating reconstruction from phone-to-phone Bluetooth. After a 19-seat pilot,
-a simulation study and a dry run, we ran a class-scale test in Prof.~Bazzi's
-lecture on 13 November 2026: 39 phones advertised their seat codes and 35
-recorded every phone they heard, giving 1,165 directed readings. Analysis
-showed that the phones themselves, not distance, dominate the signal: per-phone
-transmit and receive offsets explain 59\% of the variance. We therefore model
-each reading as $M_{ij}=A-10n\log_{10}\lVert x_i-x_j\rVert+t_j+r_i+\varepsilon_{ij}$
-and estimate positions and offsets jointly by maximum likelihood (MLE).
-We re-implemented 20 algorithms from six families and scored them on the same
-data with no anchors and no room layout. MLE with per-phone offsets selected
-good witnesses 93\% of the time, against 87--88\% for weighted MDS and 81\% for
-choosing the loudest phones; its true closest neighbour was among its three
-picks for 34 of 38 phones. A quick literature check did not find prior work
-that recovers individual phones' planar positions from phone-to-phone
-Bluetooth without anchors while jointly estimating per-phone transmit and
-receive offsets. Diagnostics indicate that data quality, not the algorithm,
-now limits accuracy.
+seating reconstruction from phone-to-phone Bluetooth. After a 19-seat pilot, a
+simulation and a dry run, a class-scale test on 13 November 2026 gave 1,165
+directed readings among 39 phones. Per-phone transmit and receive offsets
+explain 59\% of the signal variance, so we model each reading as
+$M_{ij}=A-10n\log_{10}\lVert x_i-x_j\rVert+t_j+r_i+\varepsilon_{ij}$ and
+estimate positions and offsets jointly by maximum likelihood (MLE). Of 20
+re-implemented algorithms from six families, run with no anchors and no room
+layout, MLE with offsets selected good witnesses 93\% of the time, against
+87--88\% for weighted MDS and 81\% for the loudest phones, and found the true
+closest neighbour among its three picks for 34 of 38 phones. We did not find
+prior work that combines anchor-free phone-to-phone mapping with per-phone
+transmit and receive offsets.
 
-\textbf{Status and next steps.} These results come from one session and are
-suggestive rather than conclusive. The photo-verification protocol, attendance
-accuracy and collusion resistance have not yet been tested. The spring
-semester plan is a second, longer test with per-phone calibration; an
-end-to-end app combining Bluetooth and the photo quiz; recognition and
-collusion trials measuring true-positive rate, false-acceptance rate, coverage
-and workload; and adaptive Bayesian question allocation.
+\textbf{Next steps.} These single-session results are suggestive; attendance
+accuracy and collusion resistance are untested. In spring we will run a
+second, calibrated test, build the end-to-end app, and measure true-positive
+rate, false-acceptance rate, coverage and workload in recognition and
+collusion trials.

@@ -1,22 +1,27 @@
-\chapter{List of Resources and Engineering Tools}
+\chapter{List of Resources and Engineering Tools Needed}
 \label{app:resources}
+Table~\ref{tab:resources} lists the hardware, software and other resources
+used in the fall and needed in the spring, with their cost and whether the
+team had to learn the tool for this project.
+
 \begingroup\small
-\begin{longtable}{@{}P{3.1cm}P{5.6cm}P{3.4cm}P{2.6cm}@{}}
-\caption{Resources, status, and cost.}\\
-\toprule Resource & Purpose & Status & Cost\\\midrule\endfirsthead
-\toprule Resource & Purpose & Status & Cost\\\midrule\endhead
-Students' smartphones (iPhone and Android) & Advertise and record Bluetooth readings; run the photo quiz & Used in class test (39 phones) & None (own devices)\\
-LightBlue, nRF Connect & Advertise a seat or session code from a phone & Used & Free apps\\
-BLE Sniffer app & Record received advertisements with RSSI; CSV export & Used & Free app\\
-Laptops with Python and \texttt{bleak} & Pilot scanner and name checks & Used & Own equipment\\
-Python 3, NumPy, SciPy, pandas, scikit-learn, Matplotlib & Data pipeline, 20 reconstruction methods, metrics, figures & Used & Open source\\
-Microsoft Forms / Google Drive & Upload of listener CSVs; restricted storage of raw files & Used & University accounts\\
-Lecture hall and class time & Class-scale tests & ALH, 13 Nov (Prof.~Bazzi's class) & None\\
-Tape measure & Measure seat and row spacing & Needed for spring test & $<\$10$\\
-Mobile framework (Flutter or native) & Spring app with BLE advertise/scan and quiz & To learn & Open source\\
-Backend (e.g.\ FastAPI + PostgreSQL) and web dashboard & Session service, assignment, instructor view & To build & Open source; university server\\
-Profile-photo source & Recognition prompts & Moodle photos proposed; permission to confirm & None\\
-Git, GitHub, LaTeX & Version control and reporting & Used & Free\\
+\begin{longtable}{@{}P{2.9cm}P{4.2cm}P{2.6cm}P{2.1cm}P{2.3cm}@{}}
+\caption{Resources, status, cost, and learning required.}\label{tab:resources}\\
+\toprule Resource & Purpose & Status & Cost & New to learn?\\\midrule\endfirsthead
+\toprule Resource & Purpose & Status & Cost & New to learn?\\\midrule\endhead
+Students' smartphones (iPhone and Android) & Advertise and record Bluetooth readings; run the photo quiz & Used in class test (39 phones) & None (own devices) & No\\
+LightBlue, nRF Connect & Advertise a seat or session code from a phone & Used & Free apps & Yes (learned in fall)\\
+BLE Sniffer app & Record received advertisements with RSSI; CSV export & Used & Free app & Yes (learned in fall)\\
+Laptops with Python and \texttt{bleak} & Pilot scanner and name checks & Used & Own equipment & Yes (\texttt{bleak}, learned in fall)\\
+Python 3, NumPy, SciPy, pandas, scikit-learn, Matplotlib & Data pipeline, reconstruction methods, metrics, figures & Used & Open source & No\\
+CVXPY, networkx & Semidefinite-programming and graph-embedding methods of the benchmark & Used & Open source & Yes (learned in fall)\\
+Microsoft Forms / Google Drive & Upload of listener CSVs; restricted storage of raw files & Used & University accounts & No\\
+Lecture hall and class time & Class-scale tests & ALH, 13 Nov (Prof.~Bazzi's class) & None & ---\\
+Tape measure & Measure seat and row spacing & Needed for spring test & $<\$10$ & No\\
+Mobile framework (Flutter or native) & Spring app with BLE advertise/scan and quiz & To build & Open source & Yes (spring)\\
+Backend (e.g.\ FastAPI + PostgreSQL) and web dashboard & Session service, assignment, instructor view & To build & Open source; university server & Partly (FastAPI new)\\
+Profile-photo source & Recognition prompts & Moodle photos proposed; permission to confirm & None & ---\\
+Git, GitHub, LaTeX & Version control and reporting & Used & Free & No\\
 \bottomrule
 \end{longtable}
 \endgroup
