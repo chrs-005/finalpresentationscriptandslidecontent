@@ -35,8 +35,8 @@ export const SLIDES = [
       <div class="team nofx">${[['m1', 'Christophe El Chabab', 'p1', 1], ['m2', 'Tatiana Nohra', 'p2', 0], ['m3', 'Joey Saade', 'p3', 0]].map(([m, n, ph, dual]) => `
         <div class="member"><div class="portrait" data-portrait="${ph}"><img alt="" src="${PORTRAITS[ph]}"></div>
         <div class="mname" data-morph="${m}">${n}</div>
-        <div class="mmaj"><span data-e>Computer Science &amp; Engineering</span><span data-e>(CSE, E4)</span>${dual ? '<span data-e>Mathematics (dual degree)</span>' : ''}<em data-e>Concentration</em><span data-e>Artificial Intelligence &amp; Data Science</span></div></div>`).join('')}</div>
-      <p class="note adv" data-e>Advised by Prof. Louay Bazzi</p>`,
+        <div class="mmaj"><span data-e>Computer Science &amp; Engineering</span><span data-e>(CSE, E4)</span>${dual ? '<span data-e>Mathematics (dual degree)</span>' : '<span aria-hidden="true" style="visibility:hidden">Mathematics (dual degree)</span>'}<em data-e>Concentration</em><span data-e>Artificial Intelligence &amp; Data Science</span></div></div>`).join('')}</div>
+      <p class="note adv" data-e>Advised by <b>Prof. Louay Bazzi</b></p>`,
   },
   {
     id: 'rollcall', layout: 'left', time: '0:40', set: 'hall', fog: 0.02, drift: 0.3, p: { focus: 'roll', dim: 0.82, spot: 1, rings: 0, arcs: 0 },
@@ -44,8 +44,8 @@ export const SLIDES = [
     html: `
       <h2 data-e>How do you take attendance in a 200-seat hall?</h2>
       <p class="lead" data-e>Roll call works in school. Not here.</p>
-      <div class="stats"><div><b data-e>200</b><span data-e>students</span></div><div><b data-e>× 3 s</b><span data-e>per name</span></div><div><b data-e>10 min</b><span data-e>of lecture gone</span></div></div>
-      <div class="callout"><p data-e>It has to be <b>parallel</b>: the whole class at once.</p></div>`,
+      <div class="stats"><div><b data-e>200</b><span data-e>students</span></div><div><b data-e>× 5 s</b><span data-e>per name</span></div><div><b data-e>≈ 17 min</b><span data-e>of lecture gone</span></div></div>
+      <div class="callout"><p data-e>The process needs to be <b>parallelized</b>.</p></div>`,
   },
   {
     id: 'parallel', layout: 'left', time: '0:45', set: 'hall', bloom: 0.42, bloomTh: 0.4, fog: 0.02, drift: 0.4, p: { focus: 'qr', dim: 0.4, qr: 1, rings: 0, arcs: 0 },
@@ -55,12 +55,16 @@ export const SLIDES = [
       <ul class="pts">${pt('y', '<b>Parallel:</b> the whole class at once')}${pt('n', '<b>Transferable:</b> a friend signs the sheet for you')}${pt('n', '<b>Transferable:</b> you can hand your AUB ID to a friend')}${pt('n', '<b>Transferable:</b> a photo of the QR gets forwarded')}</ul>`,
   },
   {
-    id: 'origin', layout: 'left', time: '1:00', set: 'hall', fog: 0.02, drift: 0.25, bloom: 0.25, bloomTh: 0.7, p: { focus: 'form', dim: 0.82, rings: 0, arcs: 0 },
+    id: 'origin', layout: 'left', time: '1:00', set: 'hall', steps: 2, fog: 0.02, drift: 0.25, bloom: 0.25, bloomTh: 0.7, p: { focus: 'form', dim: 0.82, rings: 0, arcs: 0 },
     cam: a => ({ pos: at(a.pair, -1.1, 0.55, -2.6), tgt: at(a.pair, 0.75, 0.05, 0), fov: 40 }),
     html: `
       <h2 data-e>“Are the seats around you occupied?”</h2>
       <p class="lead" data-e>Prof. Bazzi’s EECE 331 attendance form</p>
-      <ul class="pts">${pt('y', '<b>Redundant:</b> every seat is checked by several neighbours')}${pt('n', 'Shows a seat is <b>occupied</b>, not <b>who</b> is in it')}</ul>`,
+      <ol class="steps"><li><b>1</b><span data-e>Each student marks which seats <em>around them</em> are occupied</span></li>
+      <li><b>2</b><span data-e>Every seat is reported by <em>several neighbours</em></span></li>
+      <li><b>3</b><span data-e><em>Redundancy is the key:</em> one false answer is outvoted by the others</span></li>
+      <li><b>4</b><span data-e>The answers combine into a map of which seats are filled</span></li></ol>
+      <ul class="pts reveal">${pt('n', 'It shows a seat has <b>someone</b> in it, not <b>who</b> that someone is')}</ul>`,
   },
   {
     id: 'biometrics', layout: 'right', time: '0:40', set: 'hall', fog: 0.09, drift: 0.02, bloom: 0.4, bloomTh: 0.45, p: { focus: 'scan', dim: 0.96, rings: 0, arcs: 0 },
