@@ -7,29 +7,10 @@ photo quiz. The service manages session identities, reconstructs the
 neighbourhood of each participant, assigns photos to reviewers, and aggregates
 the answers. The instructor opens the session and resolves pending cases.
 Registered profile photos are recognition prompts only; the system performs no
-automatic face matching. Figure~\ref{fig:workflow} shows the evidence flow.
-A detected device makes its owner \emph{eligible to be asked about}, never
+automatic face matching. Figure~\ref{fig:sequence} in the next section shows
+the messages exchanged in one session. A detected device makes its owner \emph{eligible to be asked about}, never
 present by itself.
 
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[
- box/.style={draw=aubred,rounded corners,fill=lightblue,align=center,
- text width=11.7cm,minimum height=0.85cm,font=\small},
- arrow/.style={-{Latex[length=2.3mm]},thick},node distance=0.35cm]
-\node[box] (session) {Instructor opens a session; registered clients obtain temporary session IDs};
-\node[box,below=of session] (ble) {Every phone advertises its session ID and listens: directed readings $M_{ij}$ (listener $i$, sender $j$)};
-\node[box,below=of ble] (graph) {Reconstruct relative positions and per-phone offsets (MLE); derive each student's nearest classmates};
-\node[box,below=of graph] (assign) {Coverage-aware assignment of $k$ nearby classmates' photos to each reviewer; no self-review\\Optional announced decoys (independently known absent)};
-\node[box,below=of assign] (human) {Reviewer looks around and answers silently on the phone: tap the classmates they can see};
-\node[box,below=of human] (aggregate) {Validate session and uniqueness; count distinct witnesses; credibility and diversity checks};
-\node[box,below=of aggregate] (decision) {Enough credible confirmations: VERIFIED\\Otherwise: PENDING, more questions or instructor review};
-\foreach \a/\b in {session/ble,ble/graph,graph/assign,assign/human,human/aggregate,aggregate/decision}
- \draw[arrow] (\a)--(\b);
-\end{tikzpicture}
-\caption{Proposed attendance workflow. A reviewer's answers concern other students; the reviewer's own status is decided by others.}
-\label{fig:workflow}
-\end{figure}
 
 \section{Session protocol}
 \begin{enumerate}
@@ -302,13 +283,9 @@ TPR and FAR.
 
 \section{Spring direction: adaptive Bayesian questioning}
 \label{sec:adaptive}
-The first round gives each student nine random photos, restricted to nearby
-classmates and with redundant coverage. Later rounds compose each nine-photo
-screen from four uncertain students, two already-corroborated students (to
-check the reviewer), two random students and, when one is available, one
-independently known-absent decoy. These counts are a starting hypothesis, not
-a validated choice. For conflicting cases the system also chooses the
-reviewer: a classmate with a different vantage point who is not part of the
-same group of friends. Questioning about a student stops once enough credible
-evidence has been collected. This follows budgeted crowd-labelling policies
-such as the optimistic knowledge gradient \cite{chen2015optkg}.
+After a first round of nearby photos, later rounds focus on students whose
+status is still uncertain, mix in already-confirmed students and decoys to
+check the reviewer, and choose reviewers outside the target's group of
+friends; questioning stops once enough credible evidence exists. This follows
+budgeted crowd-labelling policies such as the optimistic knowledge gradient
+\cite{chen2015optkg}.

@@ -1,35 +1,11 @@
 \chapter{Progress Description}
 \label{ch:progress}
 \section{Progress over the Semester}
-Table~\ref{tab:milestones} lists the milestones recorded in the weekly
-minutes (Appendix~\ref{app:minutes}). The work moved from defining the
-problem, through a sequence of protocol designs, to a measured study of
-Bluetooth reconstruction, which became the semester's technical core on
-25 November.
-
-\begin{table}[htbp]
-\centering\small
-\caption{Recorded milestones, September to December 2026.}
-\label{tab:milestones}
-\begin{tabularx}{\textwidth}{@{}P{2.2cm}YP{3.3cm}@{}}
-\toprule Date & Activity or decision & Evidence\\\midrule
-25 Sep & Student brainstorm: threat model, two-layer proposal (BLE proximity + peer checks), candidate stack & Minutes 1\\
-30 Sep & Advisor: verify the person, not a credential; non-invasive; phone lending and collusion & Minutes 2\\
-6 Oct & Purely social protocols explored (raise hand, gestures, position questions) & Minutes 3\\
-13 Oct & Bluetooth + registered profile photos adopted as the research direction & Minutes 4\\
-19--20 Oct & Pilot: one phone measured from 19 seats; advisor asks for reconstruction from all links & Section~\ref{sec:pilot1}; Minutes 5\\
-26 Oct & Simulation of reconstruction methods under pilot-level noise & Section~\ref{sec:sim}\\
-27 Oct & Nine-photo screen vs quiz; reconstruction with no known room shape required; class test agreed & Minutes 6\\
-30 Oct & Dry run of the collection method & Section~\ref{sec:dryrun}\\
-31 Oct & Mid-semester report submitted & ---\\
-10 Nov & Class-test setup reviewed; non-adaptive question sets first & Minutes 7\\
-13 Nov & Class-scale Bluetooth test in Prof.~Bazzi's lecture (ALH) & Section~\ref{sec:classtest}\\
-17 Nov & First real-data reconstruction; weighted MDS with learned phone offsets adopted & Section~\ref{sec:iter-wmds}; Minutes 8\\
-25 Nov & Advisor: treat Bluetooth as an estimation problem; behavioural test moved to spring & Minutes 9\\
-28 Nov--2 Dec & 20 algorithms from six families benchmarked; MLE with offsets selected; novelty check & Sections~\ref{sec:benchmark}--\ref{sec:diagnostics}\\
-\bottomrule
-\end{tabularx}
-\end{table}
+The work moved from defining the problem (September), through a sequence of
+protocol designs (October), to a measured study of Bluetooth reconstruction,
+which the advisor confirmed as the semester's technical core on 25 November.
+Each step is dated in the design iterations (Table~\ref{tab:iterations}) and
+in the meeting records (Appendix~\ref{app:minutes}).
 
 \section{Preliminary Design Alternatives}
 \label{sec:alternatives}
@@ -174,7 +150,7 @@ iteration was triggered by a failure of the previous one, measured or argued.
 3 & 13 Oct & Bluetooth chooses witnesses; peers recognize registered photos & Adopted; open question: is Bluetooth good enough to choose witnesses?\\
 4 & 19 Oct & Rank neighbours by a single link's loudness (pilot) & Side neighbour found, but the seat behind ranked 15th of 19; one link is not enough $\rightarrow$ use all links\\
 5 & 26 Oct & Weighted MDS on all links (simulation) & Beat plain MDS but not simple ranking at 0.5\,m spacing; real data needed\\
-6 & 17 Nov & Weighted MDS + learned phone loudness on class data & Best of 10 methods in the first analysis; exact seats out of reach (Fig.~\ref{fig:wmds-maps}); phone differences dominate\\
+6 & 17 Nov & Weighted MDS + learned phone loudness on class data & Best of 10 methods in the first analysis; exact seats out of reach; phone differences dominate\\
 7 & 28 Nov & Re-implementation on the cleaned dataset & Weighted MDS unstable (non-convex), 29--30/38; MLE with directed offsets 33--34/38\\
 8 & 30 Nov--2 Dec & 20 algorithms, six families, witness-quality metric & MLE with offsets best (93\%); data quality, not the algorithm, is now the limit\\
 \bottomrule
@@ -266,7 +242,22 @@ True seats were used only for scoring, never as input. This was a radio
 measurement test, not an attendance-verification test.
 
 \textbf{Data.} 39 sender seats, 35 usable listener files and 1,165 directed
-readings; 38 phones had a real neighbour within 1\,m. Seat geometry assumed in
+readings; 38 phones had a real neighbour within 1\,m. Figure~\ref{fig:alh-setup}
+shows where the phones sat.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{alh_setup.png}
+\caption{Class test in ALH, 13 November: seats of the 39 participating phones.
+Filled phones advertised their seat code and recorded what they heard; hollow
+phones only advertised. Grey cells are empty seats; rows A--G run from front to
+back.}
+\label{fig:alh-setup}
+\end{figure}
+
+The phones cover most rows but leave large empty areas, especially on the
+right, so several phones (for example A14, A15 and C17) have no classmate
+within 1\,m and few links to the rest of the class. Seat geometry assumed in
 the analysis: 0.5\,m between seats and 0.8\,m between rows, aisles not
 modelled. The real spacing has not yet been measured with a tape; repeating
 the metrics with 0.3\,m seat spacing gave the same conclusions. Each listener's
@@ -302,24 +293,10 @@ seat spacing assumed). Closer phones are louder, with a spread of about
 
 \subsection{First reconstruction (17 November)}
 \label{sec:iter-wmds}
-The first analysis compared ten neighbour-finding and mapping methods on an
-earlier extraction of the data (34 listening phones, 1,134 pairs). Weighted MDS
-with a learned loudness per phone found a phone's real closest neighbour among
-its three picks 83\% of the time, against 74\% for the three loudest phones,
-with a typical map error of about 1.1\,m (Fig.~\ref{fig:wmds-maps}); robust
-quadrilaterals broke down under the noise. These figures come from a different
-extraction and metric setup and are superseded by Section~\ref{sec:benchmark};
-they should not be compared directly with the numbers below.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{iteration_wmds_maps.png}
-\caption{Iteration 6: rebuilt maps from the first analysis. Left, weighted MDS
-with learned phone loudness; right, robust quadrilaterals. Grey lines join each
-phone's estimated and true positions; maps are aligned to the room only for
-drawing and scoring.}
-\label{fig:wmds-maps}
-\end{figure}
+A first analysis of ten methods on an earlier extraction of the data (34
+listening phones, 1,134 pairs) selected weighted MDS with a learned loudness
+per phone (iteration~6). Its figures come from a different extraction and
+metric setup and are superseded by the benchmark below.
 
 \subsection{Benchmark of 20 algorithms}
 \label{sec:benchmark}
@@ -354,13 +331,45 @@ Spectral & Diffusion map & 64\% & 26/38\\
 \end{table}
 
 \textbf{Main result.} Maximum likelihood with per-phone offsets selected good
-witnesses 93\% of the time, against 87\% for weighted MDS with offsets and 81\%
+witnesses 93\% of the time (meeting R1; closest-in-top-3 meets R2), against 87\% for weighted MDS with offsets and 81\%
 for the loudest-signal baseline. The paired 95\% bootstrap intervals exclude
 zero: $+13$ points $[+8,+18]$ over the loudest signal and $+7$ points
 $[+2,+12]$ over weighted MDS with offsets. Under the strict metric (a student's
 five true nearest classmates found among the top seven picks, no tolerance)
 MLE scores 76\%, against 65\% and 62\% for the two other methods. Its map error
 was 1.59\,m against 1.95\,m for weighted MDS.
+
+Figure~\ref{fig:mle-map} shows the map produced by MLE with offsets, aligned
+to the room only for drawing and scoring.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{alh_mle_map.png}
+\caption{Final reconstruction (MLE with per-phone offsets) of the class test.
+Grey lines join each phone's true seat to its reconstructed position; the
+relative map was rotated, reflected and scaled onto the room only for drawing
+and scoring (RMS error 1.59\,m, median 0.94\,m).}
+\label{fig:mle-map}
+\end{figure}
+
+The dense left block is recovered with sub-metre errors, while the sparse right
+side is pulled toward the centre: phones with few links have little to anchor
+them. This is why the map is used only to rank nearby classmates, not to place
+students in seats. Figure~\ref{fig:witness-example} shows what this ranking
+means for one student.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{alh_witness_example.png}
+\caption{Witness selection for the student in seat C8 (one illustrative case).
+Left: the five loudest phones. Right: the five closest phones on the MLE map.
+Dashed green circles mark the five classmates who truly sit closest.}
+\label{fig:witness-example}
+\end{figure}
+
+For C8, the loudest phone is C17, 4.5\,m away, which sounds louder than the true
+neighbour C7 at 0.5\,m; only one of the five loudest phones is a true neighbour.
+The MLE map, which removes each phone's offset, picks three of the five.
 
 \textbf{Closest neighbour.} MLE placed the true closest phone among its three
 picks for 34 of 38 phones, against 29 for the loudest signal and for weighted
@@ -400,14 +409,6 @@ time, longer or repeated recordings should average the noise while the offsets
 stay fixed, and a 30\,s calibration per phone at a known distance could remove
 them directly.
 \end{itemize}
-
-\subsection{Results against the specifications}
-Of the specifications in Table~\ref{tab:requirements}, R1--R6 concern the
-fall work. Witness quality (R1, 93\% against a 90\% target) and closest
-neighbour (R2, 89\% against 80\%) were met on one session; reconstruction
-used no anchors or layout (R3); collection took 10\,s (R4); no hardware was
-added (R5); and only seat codes were advertised (R6). R7--R12 concern the
-complete protocol and are scheduled for the spring trials.
 
 \section{Limitations}
 \begin{itemize}

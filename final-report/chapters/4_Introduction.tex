@@ -32,12 +32,6 @@ nearby receiver, but its owner may have lent it to someone else. The problem
 addressed by this project is to verify the physical presence of the registered
 \emph{individual}, rather than count credentials, devices or occupied seats.
 
-A second difficulty exists even without dishonesty. A participant may
-correctly report an occupied seat but be unable to identify its occupant, or
-may recognize someone seen earlier without seeing them during the current
-check. Occupancy, identity and observation time are separate properties, and
-a protocol must make clear which property each question measures.
-
 The project originated in Prof.~Louay Bazzi's attempt to take attendance in
 EECE 331 during the previous fall semester. He used a form that asked each
 participant whether the seats beside, in front of, and behind them were
@@ -48,14 +42,12 @@ that it established that a seat was \emph{occupied}, not \emph{who} occupied it,
 and each answer was tied to an account that could be used by a proxy.
 This project keeps that redundancy but moves it from seats to identities.
 
-Location-proof research already treats a user's own location claim as
-insufficient and uses corroborating devices or witnesses
-\cite{applaus,khan2014,link2012,proloc2024}. Social authentication offers a
-complementary idea: people who recognize an individual can supply identity
-evidence \cite{schechter2009}. This project combines the two for recurrent
-meetings: classmates supply the identity evidence, and phone-to-phone
-Bluetooth is used only to choose which classmates are in a position to supply
-it.
+This project combines two ideas from the literature (Chapter~\ref{ch:background}):
+corroborating witnesses from location-proof research
+\cite{applaus,proloc2024} and recognition by other people from social
+authentication \cite{schechter2009}. Classmates supply the identity evidence,
+and phone-to-phone Bluetooth only chooses which classmates are in a position
+to supply it.
 
 \section{Desired Needs}
 The intended users are meeting participants, an organizer who opens sessions
@@ -124,7 +116,6 @@ Bluetooth part was to be completed as a self-contained piece of work, framed
 as an estimation problem, with the behavioural (photo-recognition) tests moved
 to the spring semester.
 
-\clearpage
 \section{Agreed Design Constraints: Must and Must Not}
 \label{sec:must-mustnot}
 Table~\ref{tab:must-mustnot} lists the requirements used to compare protocol

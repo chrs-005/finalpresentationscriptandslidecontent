@@ -14,7 +14,7 @@ The criteria are purpose and audience, content and evidence, organization, writi
 |---|---|---|---|
 | 1 | Overall | Reduce repetition; strengthen privacy and ethics; Table 4.1 had only 2 privacy specs | Repeated plans replaced by cross-references; new Section 3.5 *Data Protection and Research Ethics*; privacy specs R13-R16 added |
 | 2 | Purpose and audience | The introduction should open with the problem and objective, then the origin | Section 1.1 now opens with credential vs person and the objective; the EECE 331 origin comes later |
-| 3 | Organization | Meeting-by-meeting history does not belong in the introduction | Already absent from the final draft; history lives in Table 5.1 and Appendix C |
+| 3 | Organization | Meeting-by-meeting history does not belong in the introduction | Kept out of the introduction; dates live in the design-iterations table and Appendix C (the separate milestone table was removed as a duplicate) |
 | 4 | Format | F/G/U/P/D prefixes were undefined and out of order | One prefix (R1-R16) in order, grouped under five labelled category rows |
 | 5 | Writing | Limitation disclaimers repeated throughout | Scope stated once per section; the full list is only in the Limitations section |
 | 6 | Organization | Class-test plan written twice, with no heading | Spring test plan kept only in Table B.1; conclusion and summary point to it |

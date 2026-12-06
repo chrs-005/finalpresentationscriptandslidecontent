@@ -8,50 +8,30 @@ the project relative to both ProLoc's device evidence and Encointer's
 physical meetups.
 
 \section{Witness-based location proofs}
-Zhu and Cao's APPLAUS system uses co-located Bluetooth devices to exchange
-location proofs, with changing pseudonyms to limit exposure of identity and
-location information \cite{applaus}. This establishes a useful architectural
-precedent for collecting corroborating encounters while limiting exposure of
-persistent identifiers.
+Zhu and Cao's APPLAUS uses co-located Bluetooth devices to exchange location
+proofs under changing pseudonyms \cite{applaus}, a precedent for collecting
+corroborating encounters without persistent identifiers. Khan et al. add
+witness endorsements and model collusion among a user, a witness and a
+location authority \cite{khan2014}, which motivates naming each party's trust
+assumptions in our protocol.
 
-Khan et al. study location-proof assertion with witness-oriented endorsements
-and explicitly consider collusion among a user, a witness, and a location
-authority \cite{khan2014}. Their work motivates naming the parties and trust
-assumptions in our protocol. A person making an observation is a different
-trust source from an automated device exchange or a location authority.
+LINK lets nearby phones vouch for a user's claimed location over Bluetooth and
+down-weights users who often vouch for each other \cite{link2012}, which is
+close to our concern about friends covering for an absent student in recurrent
+sessions.
 
-LINK lets nearby users' phones vouch for a user's claimed location over
-Bluetooth, with a central authority deciding \cite{link2012}. It addresses
-colluding neighbors by tracking how often the same users vouch for each other,
-which is close to our concern about friends covering for an absent student.
-Its use of historical behavior is especially relevant to recurrent sessions.
-
-ProLoc is the closest work found \cite{proloc2024}. It estimates, after the
-fact, a region where a phone must have been, from short-range Bluetooth
-encounters with other phones and their reported locations. Its TrustRank-based
-defense starts from trusted devices and limits fabricated groups' influence
-under a bounded-corruption model. ProLoc therefore
-already reconstructs presence from other parties' observations and uses the
-small-cut argument against collusion. Its observations, however, are radio
-encounters between devices, not people stating whom they see.
-
-The common lesson is to separate the origin of a report from the truth of its
-contents. An authenticated witness message can establish which account or key
-submitted it; it cannot make an incorrect observation correct. For this project,
-three trust questions must be answered independently: whether an identity is
-authorized, whether its device participated in a fresh local encounter, and
-whether another participant actually recognized its owner. Witness diversity
-and independent ground truth address the last question; cryptographic record
-integrity addresses a different part of the evidence chain.
+ProLoc is the closest work found \cite{proloc2024}. It estimates where a phone
+must have been from Bluetooth encounters with other phones, and its
+TrustRank-based defense limits the influence of fabricated groups. It therefore
+already reconstructs presence from others' observations, but those
+observations are radio encounters between devices, not people stating whom
+they see.
 
 \section{Proof of personhood and collusion resistance}
-Two adversaries must be distinguished. In a Sybil attack, one entity creates
-or controls multiple apparent identities. In attendance collusion, several
-legitimate registered participants coordinate false answers. Enrollment can
-restrict fake accounts without preventing real classmates from covering for
-an absent peer. Conversely, a detector that separates fabricated identities
-from genuine devices has not necessarily tested dishonest cooperation among
-genuine people \cite{sybilguard2006,martinez2020}.
+Two adversaries must be distinguished: in a Sybil attack one entity controls
+many fake identities, while in attendance collusion real, registered classmates
+coordinate false answers. Enrollment stops the first but not the second
+\cite{sybilguard2006,martinez2020}.
 
 SybilGuard limits fake identities in a social network by relying on the few
 edges between honest users and an attacker's identities
@@ -71,16 +51,12 @@ not intersect, and they find no evidence that web-of-trust designs resist such
 attacks. This is the advisor's concern about isolated cliques. The review
 suggests that overlapping groups should help but does not prove it.
 
-Encointer provides a related physical-meetup protocol \cite{encointer2019}. Participants
-are randomly assigned to small meetups of 3 to 12 people, vote on the
-headcount, and sign each other's presence. No attendee list is assumed: the
-valid set emerges from who signed whom. Its stated security hypothesis assumes
-an honest majority of reputation-bearing participants at each ceremony and
-meetup, with timely submission of claims; the paper does not formally prove
-that hypothesis. Random meetup assignment differs from a recurrent meeting in which
-participants choose their positions.
-Ford's pseudonym parties rest on the same physical fact, that one person can
-be in only one place at a time \cite{ford2020}.
+Encointer randomly assigns participants to meetups of 3 to 12 people who vote
+on the headcount and sign each other's presence \cite{encointer2019}; its
+security rests on an unproved honest-majority hypothesis, and random
+assignment differs from a lecture where people choose their seats. Ford's
+pseudonym parties rest on the same fact, that one person can be in only one
+place at a time \cite{ford2020}.
 
 Peer Truth Serum rewards reports that match a randomly chosen peer's report,
 paying more for rarer answers \cite{faltings2017}. It assumes no collusion, and
@@ -88,61 +64,30 @@ a group that agrees in advance on the same false answer defeats it. For
 attendance, this is a warning: rewarding agreement alone lets friends agree
 that an absent friend was present.
 
-This distinction changes how group size should be interpreted. Adding many
-participants is useful only if the assignment process can reach witnesses
-outside a coordinated subgroup. A large meeting split into isolated seating
-clusters may still give a target only the same few reviewers. Recurrence creates
-another tradeoff: it can improve recognition, but repeatedly choosing the same
-pairs also creates dependent evidence. The relevant experimental variables are
-therefore cohort size, eligible-witness coverage, repeated pairings, and the
-size and placement of dishonest groups, rather than headcount alone.
-
 \section{Social authentication and observer reliability}
-Schechter, Egelman, and Reeder implemented and evaluated an account-recovery
-system in which previously appointed trustees recognize the account holder
-\cite{schechter2009}. This supports the use of human recognition as an
-authentication component. In contrast, classroom witnesses may be unfamiliar
-with the target, may not have an unobstructed view, and may feel pressure to
-approve a peer. Our evaluation must therefore measure recognition under the
-actual assignment conditions instead of assuming trustworthy, familiar trustees.
+Schechter, Egelman, and Reeder evaluated an account-recovery system in which
+appointed trustees recognize the account holder \cite{schechter2009}, which
+supports human recognition as an authentication component. Classroom witnesses,
+however, may not know the target, may not see them clearly, and may feel
+pressure to approve a peer, so recognition must be measured under real
+assignment conditions.
 
-Facebook's photo-based social authentication asked users to name friends in
-random photos. Polakis et al. solved about 22\% of these challenges
-automatically with face recognition on public photos and gained a significant
-advantage on another 56\% \cite{polakis2012}. Questions that can be answered
-from public data, or by joining the group, can be beaten. Questions about the
-room at that moment require fresh observations, although a participant can
-still relay information or answer dishonestly.
+Facebook asked users to name friends in random photos; Polakis et al. solved
+about 22\% of these challenges automatically from public photos
+\cite{polakis2012}. Questions answerable from public data can be beaten;
+questions about who is in the room \emph{now} need a fresh observation.
 
 Wang et al. treat people's reports as noisy sensors and estimate both the truth
-and each reporter's reliability \cite{wang2014humans}. Dawid and Skene provide
-a statistical model for estimating observer error rates from multiple labels
-\cite{dawid1979}. The relevant lesson is to distinguish reviewers' error
-patterns rather than treat all votes as equally accurate. Adapting such a model
-would require sufficient overlapping labels and checks against known truth. It
-is a possible later extension, not an implemented component. In particular,
-negative controls alone cannot estimate how often a witness correctly
-recognizes a genuinely present person.
+and each reporter's reliability \cite{wang2014humans}; Dawid and Skene estimate
+observer error rates from multiple labels \cite{dawid1979}. For this project
+the lesson is to model reviewers' error patterns rather than count all votes
+equally, which needs overlapping labels and checks against known truth.
 
-A reviewer can fail for different reasons: the target may be outside the field
-of view, the photograph may be unfamiliar, the interface may encourage guessing,
-or the reviewer may deliberately misreport. Combining these into a single
-``trustworthiness'' score would obscure what the experiment measures. The
-initial evaluation should retain the response category and observation context,
-then distinguish recognition errors, visibility failures, missing responses,
-and scripted dishonest answers. Agreement among reviewers is useful evidence,
-but it cannot serve as an independent label when the reviewers share the same
-mistake or coordinate their answers.
-
-Wang, An, and Jiang investigate probabilistic spot-checking in peer grading
-\cite{wang2018}. Their analysis motivates studying the cost and allocation of
-known-answer checks. Classroom decoys differ from expert-graded assignments:
-the system needs trustworthy absence information, and attackers may learn to
-recognize controls. The cited optimization is not claimed as a proven solution
-to these attendance-specific issues. In particular, a known-absent control
-can reveal a false positive but does not test whether a reviewer is capable of
-recognizing a visible attendee. Controlled present-target trials are also
-needed before reliability weights can be calibrated.
+Wang, An, and Jiang study probabilistic spot-checking in peer grading
+\cite{wang2018}, which motivates our decoys. Unlike graded assignments,
+classroom decoys need trustworthy absence information, and a known-absent
+decoy reveals false confirmations but not whether a reviewer can recognize a
+visible classmate.
 
 \section{How people recognize each other}
 The protocol assumes classmates can recognize each other. Psychology supports
@@ -157,22 +102,10 @@ The own-race bias literature also reports differences in face-recognition
 performance across racial groups \cite{meissner2001}; this must not be treated
 as a fixed error rate for individual students.
 
-College social-network formation measures a different phenomenon. Overgoor
-et al. study the development of college Facebook networks \cite{overgoor2020};
-network connectivity does not demonstrate that classmates can visually
-recognize each other. Familiarity should be measured in the classroom trials.
-Favoring familiar witnesses may improve recognition while increasing
-dependence and collusion risk, so it must be balanced against diversity.
-
-The laboratory tasks and the proposed meeting task also differ. Matching two
-photographs compares images under a specified test setup; the attendance task
-requires matching a registered image to a live person at a distance, sometimes
-in profile or partly obscured. Published error percentages should therefore
-motivate measurement, not be inserted directly as the protocol's expected
-recognition probability. Trials should record whether the reviewer knows the
-target, can see the face, and considers the registered photo usable. Repeating
-this assessment across sessions tests whether familiarity improves performance
-without assuming that elapsed time alone makes every pair familiar.
+College social networks \cite{overgoor2020} show who is connected, not who can
+recognize whom, so familiarity must be measured in the classroom trials;
+favouring familiar witnesses may improve recognition but raises collusion
+risk.
 
 \section{Bluetooth security}
 Receiving a Bluetooth identifier does not prove room membership or the owner's
@@ -190,30 +123,11 @@ remains vulnerable to dishonest witnesses. Application identifiers must have
 bounded lifetimes; platform control of address rotation must be checked rather
 than assuming the app can synchronize it.
 
-Replay and live relay require different controls. Rejecting an expired token or
-old response addresses a recording reused in a later session. A relay forwards
-current traffic while the real session is still active, so freshness alone
-does not establish locality. Similarly, a correctly authenticated client may
-submit a fabricated RSSI value: protecting transport does not calibrate the
-radio or prove an honest sensor reading. The evaluation should keep these
-attack paths separate instead of reporting one undifferentiated spoofing test.
-
 \section{Relative localization from radio measurements}
-Virtual Compass is a peer-based relative-positioning system implemented on
-mobile phones and laptops \cite{virtualcompass}. It constructs a neighborhood
-graph from Bluetooth and Wi-Fi observations and embeds devices in a relative
-two-dimensional layout. Its implementation shows why pairwise radio
-measurements can be useful without fixed anchors. It uses multiple radios and
-older platforms, so its reported behavior cannot be transferred directly to a
-modern BLE-only classroom deployment. No positioning number from that work is
-treated as a result of this project.
-
-There are two distinct outputs to assess. A proximity graph identifies plausible
-nearby witnesses; a relative map assigns coordinates consistent with pairwise
-measurements. The graph may be useful even when several different maps fit the
-same noisy data. Neither output automatically supplies the registered identity
-of a person or determines which direction their face is pointing. This prevents
-coordinate error from being confused with attendance-verification error.
+Virtual Compass builds a neighbourhood graph from Bluetooth and Wi-Fi
+observations and embeds phones and laptops in a relative 2D layout without
+fixed anchors \cite{virtualcompass}; it uses several radios on older
+platforms, so its results do not transfer directly to BLE-only phones.
 
 \textbf{Bluetooth signal strength is a poor ruler.} On a commuter bus, changing
 only who held the phones moved readings by about 10\,dB, and signal barely
@@ -224,44 +138,19 @@ beacon was heard at all to locate office workers by room \cite{clark2018}. A
 recent survey reports typical Bluetooth positioning errors of 1 to 3\,m
 \cite{shi2024}. Our own pilot (Section~\ref{sec:pilot1}) agrees.
 
-\textbf{Rebuilding a layout from pairwise links.} MDS-MAP builds a
-two-dimensional map of all devices from pairwise distances, or only from who
-hears whom \cite{shang2003}. Multidimensional scaling (MDS) is a suitable
-baseline family for turning pairwise dissimilarities into a low-dimensional
-arrangement \cite{sklearnmds}. Classical MDS derives coordinates from a
-distance matrix; metric MDS optimizes agreement with estimated distances;
-nonmetric MDS fits a monotonic transformation of dissimilarities. These
-alternatives test different assumptions about Bluetooth measurements; none
-recovers information that the measurements lack.
-
-The appropriate comparison depends on which signal property survives the room
-and device effects. Metric reconstruction tests whether calibrated ranges are
-informative; nonmetric reconstruction tests whether relative order is more
-stable than metre estimates. Weighting tests whether a measurable quality
-indicator distinguishes useful links. A link can have low short-term variance
-and still be systematically biased, so repeated samples alone do not justify
-giving it high confidence. Calibration, held-out geometry, and device variation
-must be considered together when interpreting a method's apparent advantage.
+\textbf{Rebuilding a layout from pairwise links.} MDS-MAP builds a 2D map of
+all devices from pairwise distances, or only from who hears whom
+\cite{shang2003}. Classical, metric and nonmetric multidimensional scaling
+(MDS) \cite{sklearnmds} make different assumptions about the readings; none
+recovers information the readings lack.
 
 \textbf{Many listeners against noise.} Prof.~Bazzi's suggestion that many
-devices can confirm each other is the field of cooperative localization.
-Additional informative links can improve estimates under suitable measurement
-and geometry assumptions \cite{patwari2003}. Weighted MDS trusts reliable pairs more
-than noisy ones \cite{costa2006}. Robust quadrilaterals construct local layouts
-from well-conditioned four-node subgraphs, reducing unstable placements;
-sparse or poor geometry can prevent localization \cite{moore2004}.
-Nonparametric belief propagation represents uncertainty and can incorporate
-robust models for outliers \cite{ihler2005}. Since these methods use different
-measurement and geometry assumptions, their suitability must be compared on
-the same classroom dataset.
-
-Geometry also limits what a connected observation network can establish. Some
-sparse arrangements admit multiple configurations consistent with the measured
-links, and nearly collinear local groups can be unstable under small range
-errors. Robust local methods address such ambiguity rather than simply adding
-more votes \cite{moore2004}. For the present study, a known seat grid may help
-diagnose an estimate after reconstruction, but supplying that grid to the
-algorithm would change the problem specified by the advisor.
+devices can confirm each other is the field of cooperative localization, where
+extra links improve estimates \cite{patwari2003}. Weighted MDS trusts reliable
+pairs more \cite{costa2006}, robust quadrilaterals avoid unstable local
+placements \cite{moore2004}, and nonparametric belief propagation models
+outliers \cite{ihler2005}. Their assumptions differ, so they must be compared
+on the same classroom data.
 
 \section{Reconstruction as estimation or as embedding}
 \label{sec:bg-families}
@@ -333,15 +222,6 @@ Fuzzy extractors derive stable keys from noisy inputs using helper data
 requirements. The project therefore investigates human recognition without
 automated biometric matching.
 
-This is a choice about how identity evidence is obtained, not a claim that
-photographs cease to be personal information. Human review still requires a
-controlled photo source, limited distribution, and a policy for observation
-history. A design that avoids an automated matcher but exposes the entire
-roster's photographs or indefinitely retains social-proximity records would
-not satisfy the stated privacy objective. Privacy must therefore be assessed
-across collection, assignment, storage, and access, rather than inferred from
-the absence of face-recognition software.
-
 \section{Summary}
 The preceding work is compared along three practical axes: the identity being
 proved (device, unique person, or registered participant), the trust placed in
@@ -350,7 +230,7 @@ claim. These axes explain why a strong result in one setting may not transfer
 to a silent, freely seated recurrent meeting. Table~\ref{tab:literature}
 summarizes, for each group of work, what it contributes and what it leaves
 open for this project.
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering\small
 \caption{Interpretation of prior work for the proposed attendance system.}
 \label{tab:literature}
@@ -378,7 +258,7 @@ Vaghefi et al. & Unknown transmit power estimated with position & Anchors requir
 Table~\ref{tab:gap} condenses the comparison into the four properties this
 project needs at the same time.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering\small
 \caption{Gap in the literature: properties of the closest groups of work.}
 \label{tab:gap}

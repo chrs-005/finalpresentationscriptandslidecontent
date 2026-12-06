@@ -36,4 +36,6 @@ Built from the mid-semester report (`../mid-report/`), `../PROJECT_CONTEXT.md`, 
 - Session sequence diagram added to chapter 3 (Fig. 3.2).
 - Resources table: "New to learn?" column (template asks for it); CVXPY and networkx added.
 - Spring Gantt: owners, weekly meetings and milestones; stage gates and fallback described.
+- New ALH figures from the final method (`scripts/alh_mle.py`, `scripts/alh_figures.py`): class-test setup (Fig. 5.2), MLE reconstruction map (Fig. 5.4), witness example for seat C8 (Fig. 5.5). The superseded weighted-MDS map figure was removed. Extra figures are generated but not used: `alh_rssi_matrix.png`, `alh_closest_hits.png`, `alh_offsets.png`.
+- Shortened: chapter 2 condensed (about 1,150 words cut, all sources and tables kept), duplicated milestone table, workflow figure and "results against specifications" subsection removed, forced page break removed. There is no official length limit (only the one-page executive summary).
 - Mid-semester feedback from MSFEA CREATES applied; see `MIDREPORT_FEEDBACK.md` for the 12 comments and the action on each.
