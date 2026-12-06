@@ -1,0 +1,65 @@
+\chapter{Detailed Project Schedule}
+\label{app:schedule}
+\section{Fall semester as executed}
+\begin{figure}[htbp]
+\centering
+\begin{ganttchart}[
+ hgrid,vgrid,x unit=1.05cm,y unit chart=0.6cm,
+ bar height=0.48,bar/.append style={fill=aubred!65},
+ milestone/.append style={fill=aubred},
+ bar label font=\footnotesize,milestone label font=\footnotesize,
+ title label font=\footnotesize]{1}{11}
+\gantttitle{Fall 2026 (week starting, day/month)}{11}\\
+\gantttitle{21/9}{1}\gantttitle{28/9}{1}\gantttitle{5/10}{1}\gantttitle{12/10}{1}
+\gantttitle{19/10}{1}\gantttitle{26/10}{1}\gantttitle{2/11}{1}\gantttitle{9/11}{1}
+\gantttitle{16/11}{1}\gantttitle{23/11}{1}\gantttitle{30/11}{1}\\
+\ganttbar{Problem definition}{1}{2}\\
+\ganttbar{Protocol alternatives}{2}{4}\\
+\ganttbar{Literature review}{2}{10}\\
+\ganttbar{Pilot, simulation, dry run}{5}{6}\\
+\ganttmilestone{Mid-semester report}{6}\\
+\ganttbar{Class-test preparation}{7}{8}\\
+\ganttmilestone{Class test}{8}\\
+\ganttbar{Data analysis}{8}{9}\\
+\ganttbar{Algorithm benchmark}{10}{11}\\
+\ganttbar{Final report, presentation}{11}{11}
+\end{ganttchart}
+\caption{Fall semester schedule as executed.}
+\end{figure}
+
+\section{Spring semester plan}
+Owners are proposed and will be confirmed at the first spring advisor meeting.
+
+\begingroup\small
+\begin{longtable}{@{}P{2.4cm}P{6.6cm}P{2.6cm}P{3.0cm}@{}}
+\caption{Spring work plan.}\label{tab:workplan}\\
+\toprule Period & Task and output & Proposed lead & Gate\\\midrule\endfirsthead
+\toprule Period & Task and output & Proposed lead & Gate\\\midrule\endhead
+Feb & Second class test: measured spacing, repeated 60\,s recordings, 30\,s per-phone calibration, blind seat labels; rerun MLE & Tatiana (radio), all & Witness quality confirmed on a new session\\
+Feb--Mar & Build the app: BLE advertise/scan, upload, reconstruction service, photo quiz, instructor view & All & End-to-end demo in a test room\\
+Mar--Apr & Recognition and collusion trials: TPR, FAR, coverage, workload; quiz vs nine-photo screen & Christophe, Joey & University approval for photo use\\
+Apr & Adaptive Bayesian questions, announced decoys, clique detection & Christophe, Joey & Baseline trial results\\
+Apr--May & Final report, presentation and demo & All & Frozen results\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\begin{figure}[htbp]
+\centering
+\begin{ganttchart}[
+ hgrid,vgrid,x unit=0.62cm,y unit chart=0.62cm,
+ bar height=0.48,bar/.append style={fill=aubred!65},
+ milestone/.append style={fill=aubred},
+ bar label font=\footnotesize,milestone label font=\footnotesize,
+ title label font=\footnotesize]{1}{16}
+\gantttitle{Spring 2027}{16}\\
+\gantttitle{Feb}{4}\gantttitle{Mar}{4}\gantttitle{Apr}{4}\gantttitle{May}{4}\\
+\ganttbar{Second class test + calibration}{1}{4}\\
+\ganttbar{Build the app}{3}{8}\\
+\ganttmilestone{End-to-end demo}{8}\\
+\ganttbar{Recognition and collusion trials}{8}{12}\\
+\ganttbar{Adaptive Bayesian questions}{11}{14}\\
+\ganttbar{Final report and demo}{13}{16}
+\end{ganttchart}
+\caption{Spring semester plan.}
+\end{figure}

@@ -1,0 +1,58 @@
+\documentclass[12pt,twoside,a4paper]{report}
+% EECE 501 Fall Semester final report. Build from this folder: latexmk -pdf main.tex
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=16cm,textheight=23cm,centering]{geometry}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,longtable,array,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{pgfgantt}
+\usepackage{pdfpages}
+\usepackage[nottoc]{tocbibind}
+\usepackage{cite}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage{hyperref}
+\hypersetup{hypertexnames=false,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
+ pdftitle={Privacy-Preserving Presence Verification: Fall Semester Final Report},
+ pdfauthor={Christophe El Chabab, Tatiana Nohra, Joey Saade}}
+\definecolor{aubred}{HTML}{79242F}
+\definecolor{lightblue}{HTML}{EEF4F8}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\statusdate}{6 December 2026}
+\newcommand{\projecttitle}{Privacy-Preserving Presence Verification}
+\setlength{\parskip}{0.15em}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=0.2em,topsep=0.3em}
+\renewcommand{\arraystretch}{1.18}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\bibliographystyle{ieeetr}
+\begin{document}
+\include{chapters/1_cover}
+\pagenumbering{roman}\setcounter{page}{2}
+\include{chapters/2_Acknowledgments}
+\include{chapters/3_ExecutiveSummary}
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage\pagenumbering{arabic}
+\include{chapters/4_Introduction}
+\include{chapters/5_TechnicalBackground}
+\include{chapters/6_ProposedSolution}
+\include{chapters/7_Constraints_Standards}
+\include{chapters/8_ProgressDescription}
+\include{chapters/9_Conclusion}
+\appendix
+\include{chapters/10_Resources}
+\include{chapters/11_Schedule}
+\include{chapters/12_Minutes}
+\bibliography{references}
+\end{document}

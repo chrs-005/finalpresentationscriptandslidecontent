@@ -1,0 +1,222 @@
+\chapter{Proposed Solution Methodology}
+\label{ch:methodology}
+\section{Architecture and roles}
+The system combines a mobile client with a central session service. The
+client advertises and scans Bluetooth Low Energy (BLE) packets and presents the
+photo quiz. The service manages session identities, reconstructs the
+neighbourhood of each participant, assigns photos to reviewers, and aggregates
+the answers. The instructor opens the session and resolves pending cases.
+Registered profile photos are recognition prompts only; the system performs no
+automatic face matching. Figure~\ref{fig:workflow} shows the evidence flow.
+A detected device makes its owner \emph{eligible to be asked about}, never
+present by itself.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+ box/.style={draw=aubred,rounded corners,fill=lightblue,align=center,
+ text width=11.7cm,minimum height=0.85cm,font=\small},
+ arrow/.style={-{Latex[length=2.3mm]},thick},node distance=0.35cm]
+\node[box] (session) {Instructor opens a session; registered clients obtain temporary session IDs};
+\node[box,below=of session] (ble) {Every phone advertises its session ID and listens: directed readings $M_{ij}$ (listener $i$, sender $j$)};
+\node[box,below=of ble] (graph) {Reconstruct relative positions and per-phone offsets (MLE); derive each student's nearest classmates};
+\node[box,below=of graph] (assign) {Coverage-aware assignment of $k$ nearby classmates' photos to each reviewer; no self-review\\Optional announced decoys (independently known absent)};
+\node[box,below=of assign] (human) {Reviewer looks around and answers silently on the phone: tap the classmates they can see};
+\node[box,below=of human] (aggregate) {Validate session and uniqueness; count distinct witnesses; credibility and diversity checks};
+\node[box,below=of aggregate] (decision) {Enough credible confirmations: VERIFIED\\Otherwise: PENDING, more questions or instructor review};
+\foreach \a/\b in {session/ble,ble/graph,graph/assign,assign/human,human/aggregate,aggregate/decision}
+ \draw[arrow] (\a)--(\b);
+\end{tikzpicture}
+\caption{Proposed attendance workflow. A reviewer's answers concern other students; the reviewer's own status is decided by others.}
+\label{fig:workflow}
+\end{figure}
+
+\section{Session protocol}
+\begin{enumerate}
+\item \textbf{Enrollment and session opening.} Associate an authorized account
+with its registered photo and a permitted client. Create a session identifier,
+an expiry time, and unpredictable temporary identifiers for the phones.
+\item \textbf{Discovery.} Phones advertise their temporary identifier and scan
+during a bounded collection window (10\,s in the class test). They upload the
+directed readings. Expired or foreign identifiers are rejected.
+\item \textbf{Reconstruction.} The service estimates relative positions and
+per-phone offsets from all readings together (Section~\ref{sec:model}) and
+derives, for every student, a ranked list of nearest classmates.
+\item \textbf{Assignment.} Each reviewer receives $k$ photos drawn from
+classmates near them, excluding themselves. The scheduler tracks incoming
+coverage for every target and caps the outgoing workload per reviewer.
+\item \textbf{Human observation.} The reviewer taps the photos of classmates
+they can currently see. Each answer records reviewer, target, assignment,
+session and time.
+\item \textbf{Aggregation and follow-up.} Apply the decision rule below;
+request more evidence for under-covered targets within the workload cap;
+leave the rest pending for instructor review.
+\end{enumerate}
+
+Two interaction styles remain under comparison: a nine-photo multi-select
+screen (``tap everyone you see'') and an individual quiz (``Do you see
+Karim?''). Whether an explicit \emph{Unsure} option is shown is still being
+decided; either way, a missing or negative answer is never treated as evidence
+of absence.
+
+\section{Attendance decision and assignment capacity}
+For target student $j$, let $W_j$ be the distinct eligible reviewers who gave a
+usable answer about $j$, $m_j=|W_j|$, and $Y_j$ the number of positive
+recognitions. Let $C_j$ indicate that the credibility and witness-diversity
+checks pass. The proposed rule is
+\begin{equation}
+\operatorname{Verified}(j)\iff
+m_j\geq m_{\min}\ \land\ Y_j\geq r\ \land\ C_j=1,
+\label{eq:decision}
+\end{equation}
+with the baseline $m_{\min}=3$, $r=2$ to be calibrated in spring. Otherwise the
+status is pending. If $n$ students each receive $k$ photos and a batch contains
+one decoy with probability $\rho$, the expected number of genuine assignments
+is $\mathbb{E}[A_{\mathrm{genuine}}]=n(k-\rho)$, which must exceed
+$n\,m_{\min}$ with a margin for skipped answers and uneven neighbourhoods.
+For $k=3$ and $\rho=0.25$, only 2.75 genuine assignments per student are
+available, so a single round of three photos cannot guarantee three witnesses
+for everyone; this is one reason the nine-photo screen is being considered.
+
+Under the idealized assumption of independent witnesses with recognition
+probability $p=0.9$ and false-confirmation probability $0.1$, a 2-of-3 rule
+gives 97.2\% acceptance of present students and 2.8\% false acceptance, while
+3-of-5 gives 99.1\% and 0.86\%. These are illustrations of the trade-off
+between threshold and workload, not measured results; collusion and visibility
+break the independence assumption.
+
+\section{Controls against cheating}
+\label{sec:controls}
+Three defences were designed this semester and will be built and tested in
+spring:
+\begin{itemize}
+\item \textbf{Announced decoys.} Some photos show students independently known
+to be absent. Because everyone knows decoys exist, answering ``yes'' to every
+photo is a losing strategy. A missing Bluetooth signal is \emph{not} sufficient
+to label a decoy; the label must come from an independent roster.
+\item \textbf{Clique detection.} Over repeated sessions the service learns who
+always sits together and vouches for each other, and preferentially asks
+independent classmates instead.
+\item \textbf{Adaptive questioning.} After a first random round, each round
+targets the students with the least certain status and chooses reviewers with
+a different vantage point (Section~\ref{sec:adaptive}).
+\end{itemize}
+
+\section{Bluetooth reconstruction as an estimation problem}
+\label{sec:model}
+\subsection{Measurement model}
+Let $M_{ij}$ be the median RSSI (dBm) that phone $i$ records from phone $j$
+during the collection window. The class-test data showed that phones differ
+systematically in how loudly they transmit and how sensitively they receive
+(Section~\ref{sec:data-analysis}). We therefore model
+\begin{equation}
+M_{ij}=A-10\,n\log_{10}\lVert x_i-x_j\rVert+t_j+r_i+\varepsilon_{ij},
+\label{eq:model}
+\end{equation}
+where $x_i\in\mathbb{R}^2$ is the unknown position of phone $i$, $A$ the signal
+at unit distance, $n$ the path-loss exponent \cite{rappaport2002}, $t_j$ the
+transmit offset of sender $j$, $r_i$ the receive offset of listener $i$, and
+$\varepsilon_{ij}$ the noise from bodies, posture and reflections. Directed
+readings are kept: $M_{ij}$ and $M_{ji}$ are separate observations.
+
+\subsection{Identifiability}
+Several parameters cannot be recovered in isolation. Adding a constant to all
+$t_j$ and subtracting it from $A$ leaves every prediction unchanged, and the
+same holds for the $r_i$, so offsets are learned only relative to each other
+and are constrained to have zero mean. The model depends on positions only
+through distances, so the map is defined up to translation, rotation and
+reflection; and a change of scale is absorbed by $A$. The output is therefore a
+\emph{relative} map, normalized to the unit square $[0,1]^2$. Only relative
+positions are needed to choose witnesses.
+
+\subsection{Estimator}
+With Gaussian noise, the maximum-likelihood estimate solves
+\begin{equation}
+\min_{X,\,t,\,r,\,A,\,n}\ \sum_{(i,j)\in E}
+\Bigl(M_{ij}-A+10\,n\log_{10}\lVert x_i-x_j\rVert-t_j-r_i\Bigr)^2
+\quad\text{s.t.}\ \textstyle\sum_j t_j=\sum_i r_i=0,
+\label{eq:mle}
+\end{equation}
+over the set $E$ of observed directed pairs; missing pairs are left out rather
+than filled in. Because heavy-tailed residuals were observed, the squared loss
+can be replaced by a Student-t, Huber \cite{huber1964} or two-component
+(normal plus blocked-link) mixture likelihood. The problem is non-convex, so it
+is initialized from a weighted-MDS or SDP map and run from several starts.
+
+\subsection{From map to witnesses}
+For student $j$, the $k$ classmates with the smallest estimated distance
+$\lVert\hat x_i-\hat x_j\rVert$ form the \emph{proximity set}, the pool from
+which witnesses are drawn. Exact seats are not needed: a witness is useful if
+they are among the classmates who could plausibly see $j$.
+
+\section{Evaluation metrics}
+\label{sec:metrics}
+True seats are used only to score the reconstruction, never as input.
+\begin{itemize}
+\item \textbf{Witness quality at $k$} (headline metric). For each student we
+pick the $k=5$ classmates closest on the reconstructed map. A pick counts as a
+\emph{good witness} if its true distance to the student is at most 1\,m (about
+two seats) more than the distance of that student's true 5th-closest
+classmate. Witness quality is the share of good picks over all students. It is
+relative, so a student sitting alone does not penalize the method.
+\item \textbf{Closest-in-top-3.} The number of phones whose true closest
+neighbour is among the three picks, over phones that have a real neighbour
+within 1\,m.
+\item \textbf{Strict top-5 recall.} The share of each student's five true
+nearest classmates found among the top seven picks, with no tolerance.
+\item \textbf{Map error.} The typical distance in metres between estimated
+and true positions after aligning the relative map onto the true seats
+(diagnostic only).
+\end{itemize}
+Differences between methods are reported with paired 95\% bootstrap intervals
+over students \cite{efron1979}.
+
+\section{Requirement specifications and deliverables}
+\label{sec:specs}
+Table~\ref{tab:requirements} lists the measurable specifications. Each has a
+target value and a verification method; the status column records what was
+achieved by \statusdate.
+
+\begingroup\small
+\begin{longtable}{@{}P{0.7cm}P{4.6cm}P{2.3cm}P{3.3cm}P{3.0cm}@{}}
+\caption{Engineering specifications, targets, and status.}\label{tab:requirements}\\
+\toprule ID & Requirement & Target & Verification & Status\\\midrule\endfirsthead
+\toprule ID & Requirement & Target & Verification & Status\\\midrule\endhead
+R1 & Witness quality of the reconstruction (Section~\ref{sec:metrics}) & $\geq 90\%$ at $k=5$ & Class-test data, true seats withheld & 93\% (MLE + offsets), one session\\
+R2 & True closest neighbour among the 3 picks & $\geq 80\%$ of phones & Same & 34/38 = 89\%\\
+R3 & Reconstruction input & No anchors, no seat grid, no room shape & Code inspection & Met\\
+R4 & Bluetooth collection time per session & $\leq 60$\,s & Timed collection & 10\,s recordings in class test\\
+R5 & Added hardware & None beyond students' phones & Bill of materials & Met (free apps, own phones)\\
+R6 & Advertised identifiers & Temporary session or seat codes, no names or student numbers & Payload inspection & Seat codes \texttt{ATT\_<seat>} used\\
+R7 & Verification of present students (TPR) & $\geq 95\%$ & Ground-truth trials & Spring\\
+R8 & False acceptance of absent students (FAR) & $\leq 1\%$ & Ground-truth trials, $\geq 299$ absent-target cases for a 1\% bound & Spring\\
+R9 & Usable-witness coverage & $\geq 90\%$ of targets with $\geq m_{\min}$ witnesses & Assignment audit & Spring\\
+R10 & Reviewer workload & $\leq 2$ screens of $\leq 9$ photos per session & Assignment audit & Design target\\
+R11 & End-to-end processing after collection & $\leq 60$\,s for 200 students & Timed trial & Spring\\
+R12 & Lecture time used & $\leq 1$\,min, versus about 10\,min for a 200-name roll call & Timed trial & Spring\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\textbf{Deliverables.} For the fall semester: (1)~the problem definition,
+threat model and protocol specification (this report); (2)~a documented
+class-scale Bluetooth dataset with ground truth, anonymized to seat codes;
+(3)~a reproducible benchmark of 20 reconstruction algorithms on that dataset;
+(4)~the offset-aware MLE reconstruction method. For the spring semester:
+(5)~a mobile app combining Bluetooth collection and the photo quiz; (6)~a
+session and assignment service with an instructor view; (7)~an evaluation
+report of recognition, coverage, workload and collusion trials with measured
+TPR and FAR.
+
+\section{Spring direction: adaptive Bayesian questioning}
+\label{sec:adaptive}
+The first round gives each student nine random photos, restricted to nearby
+classmates and with redundant coverage. Later rounds compose each nine-photo
+screen from four uncertain students, two already-corroborated students (to
+check the reviewer), two random students and, when one is available, one
+independently known-absent decoy. These counts are a starting hypothesis, not
+a validated choice. For conflicting cases the system also chooses the
+reviewer: a classmate with a different vantage point who is not part of the
+same group of friends. Questioning about a student stops once enough credible
+evidence has been collected. This follows budgeted crowd-labelling policies
+such as the optimistic knowledge gradient \cite{chen2015optkg}.

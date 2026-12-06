@@ -1,0 +1,58 @@
+\chapter{Technical/Non-Technical Constraints and Applicable Standards}
+\label{ch:constraints}
+Section~\ref{sec:must-mustnot} defines the boundary for solution selection.
+This chapter states the practical constraints with the values measured or
+targeted, and the design decision each one drives.
+
+\section{Technical constraints}
+\begingroup\small
+\begin{longtable}{@{}P{3.0cm}P{6.2cm}P{5.6cm}@{}}
+\caption{Technical constraints and their impact on the design.}\label{tab:tech-constraints}\\
+\toprule Constraint & Quantified limit & Design decision it drives\\\midrule\endfirsthead
+\toprule Constraint & Quantified limit & Design decision it drives\\\midrule\endhead
+Signal noise & Readings swing about 5\,dB with nothing moving (pilot); per-pair spread about 6\,dB (class test); some links 10--25\,dB too loud & One link cannot rank neighbours; all links are fitted jointly with a heavy-tail-tolerant loss\\
+Device differences & Per-phone offsets explain 59\% of variance; transmit offset sd 5.2\,dB, i.e.\ about a $2\times$ distance error at the measured $n\approx1.8$ & Model a transmit and a receive offset for every phone (Eq.~\ref{eq:model})\\
+Weak distance dependence & About $-5.4$\,dB per doubling of distance; distance explains $R^2=0.34$ of variance & Use the map only to select witnesses, not to place exact seats\\
+Platform behaviour & A locked iPhone stops advertising its name; iPhones expose phone names, not advertised names, to other iPhones; LightBlue does not log RSSI & App must stay in the foreground during the 10--60\,s window; a dedicated sniffer or our own app records RSSI\\
+Address rotation & Pilot phone changed its Bluetooth address 3 times in about 70 minutes & Identify phones by an application-level session ID in the payload, not by MAC address\\
+Collection time & $\leq 60$\,s per session (R4); 10\,s used in the class test & Short window keeps the protocol inside the lecture; longer recordings trade time for accuracy\\
+Scaling & $n(n-1)$ directed pairs: 39,800 for 200 students; reconstruction has $4n+2$ unknowns (2 coordinates and 2 offsets per phone, plus $A$ and $n$; about 800) & Sparse storage; warm-started non-convex optimization; processing target $\leq 60$\,s (R11)\\
+Connectivity & Assignment and answers need the service during the session & No connection gives \emph{pending}, never absent\\
+Trust in clients & An authenticated client can still report fabricated RSSI & Bluetooth only selects witnesses; it never counts as presence evidence\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{Non-technical constraints}
+\begingroup\small
+\begin{longtable}{@{}P{3.0cm}P{6.2cm}P{5.6cm}@{}}
+\caption{Non-technical constraints and their impact on the design.}\label{tab:nontech-constraints}\\
+\toprule Constraint & Specific requirement & Design decision it drives\\\midrule\endfirsthead
+\toprule Constraint & Specific requirement & Design decision it drives\\\midrule\endhead
+Economic & No hardware purchase: the baseline runs on students' existing phones and the university's existing servers; the fall tests used only free apps (LightBlue, nRF Connect, BLE Sniffer) & Rejects camera, fingerprint or beacon infrastructure in every room\\
+Time (non-disruption) & At most about 1 minute of lecture time per session (R12), versus about 10 minutes for a 200-name roll call; no standing, speaking, gestures or seat changes (C5) & Silent tap-based quiz; parallel collection\\
+Privacy & No biometric templates; photos shown only to assigned reviewers ($\leq 18$ photos per reviewer per session, R10); no names in radio payloads; raw class-test files with device names kept off the public repository & Temporary IDs; photo access tied to assignments; anonymized seat-code dataset\\
+Ethics and consent & Participation in tests is voluntary with consent before collection; university approval for showing classmates' photos must be confirmed before the spring recognition trials & Spring trials scheduled after approval; instructor-review path for anyone who opts out\\
+Fairness and accessibility & Students without a compatible phone, with an outdated photo, or seated out of view must not be marked absent & Pending status and instructor review; uncertainty never penalized\\
+Social & Friends may vouch for each other (collusion) & Witness diversity, clique detection, announced decoys\\
+Legal & Personal data processing in Lebanon falls under Law No.~81/2018 \cite{lebanonlaw81} & Purpose limitation, retention period and access control documented before deployment\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{Applicable standards}
+\begin{table}[!htbp]
+\centering\small
+\caption{Applicable standards and how they apply to the design.}
+\label{tab:standards}
+\begin{tabularx}{\textwidth}{@{}P{3.6cm}YY@{}}
+\toprule Standard & What it covers & How it applies\\\midrule
+Bluetooth Core Specification \cite{bluetoothcore} & BLE advertising, scanning, address randomization, RSSI reporting & Advertising payload carries the temporary session ID; scanning settings and controller versions are recorded with each dataset\\
+IETF RFC 9110, HTTP Semantics \cite{http9110} & Client--server request semantics over HTTPS & Upload of readings and answers; endpoint and error semantics of the session service\\
+ISO/IEC 29100:2011 Privacy framework \cite{iso29100} & Privacy principles: consent, purpose limitation, data minimization, retention & Photos, proximity data and answers collected only for the session's attendance purpose; retention period defined\\
+ISO/IEC 27001:2022 \cite{iso27001} & Information-security management & Access control for photo store, identity mapping and raw radio logs\\
+ISO/IEC/IEEE 29148:2018 \cite{iso29148} & Requirements engineering & Specifications R1--R12 are stated as measurable, verifiable requirements with a verification method each\\
+Lebanese Law No.~81/2018 \cite{lebanonlaw81} & Electronic transactions and personal data & Legal basis and notice for processing students' photos and attendance records\\
+\bottomrule
+\end{tabularx}
+\end{table}

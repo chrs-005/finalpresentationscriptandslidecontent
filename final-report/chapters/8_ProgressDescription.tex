@@ -1,0 +1,407 @@
+\chapter{Design Alternatives, Implementation and Testing}
+\label{ch:progress}
+\section{Progress over the semester}
+Table~\ref{tab:milestones} lists the milestones recorded in the weekly
+minutes (Appendix~\ref{app:minutes}). The work moved from defining the
+problem, through a sequence of protocol designs, to a measured study of
+Bluetooth reconstruction, which became the semester's technical core on
+25 November.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Recorded milestones, September to December 2026.}
+\label{tab:milestones}
+\begin{tabularx}{\textwidth}{@{}P{2.2cm}YP{3.3cm}@{}}
+\toprule Date & Activity or decision & Evidence\\\midrule
+25 Sep & Student brainstorm: threat model, two-layer proposal (BLE proximity + peer checks), candidate stack & Minutes 1\\
+30 Sep & Advisor: verify the person, not a credential; non-invasive; phone lending and collusion & Minutes 2\\
+6 Oct & Purely social protocols explored (raise hand, gestures, position questions) & Minutes 3\\
+13 Oct & Bluetooth + registered profile photos adopted as the research direction & Minutes 4\\
+19--20 Oct & Pilot: one phone measured from 19 seats; advisor asks for reconstruction from all links & Section~\ref{sec:pilot1}; Minutes 5\\
+26 Oct & Simulation of reconstruction methods under pilot-level noise & Section~\ref{sec:sim}\\
+27 Oct & Nine-photo screen vs quiz; reconstruction with no known room shape required; class test agreed & Minutes 6\\
+30 Oct & Dry run of the collection method & Section~\ref{sec:dryrun}\\
+31 Oct & Mid-semester report submitted & ---\\
+10 Nov & Class-test setup reviewed; non-adaptive question sets first & Minutes 7\\
+13 Nov & Class-scale Bluetooth test in Prof.~Bazzi's lecture (ALH) & Section~\ref{sec:classtest}\\
+17 Nov & First real-data reconstruction; weighted MDS with learned phone offsets adopted & Section~\ref{sec:iter-wmds}; Minutes 8\\
+25 Nov & Advisor: treat Bluetooth as an estimation problem; behavioural test moved to spring & Minutes 9\\
+28 Nov--2 Dec & 20 algorithms from six families benchmarked; MLE with offsets selected; novelty check & Sections~\ref{sec:benchmark}--\ref{sec:diagnostics}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Design alternatives}
+\label{sec:alternatives}
+Alternatives were considered at four levels: the overall verification
+approach, the human interaction, the data-collection method, and the
+reconstruction algorithm.
+
+\subsection{Overall verification approach}
+Table~\ref{tab:alt-high} scores each approach against the five rules of
+Section~\ref{sec:motivation}. Only the combination of a photo quiz with
+Bluetooth-selected witnesses satisfies all five.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Overall approaches against the five design rules (\checkmark{} satisfies, $\times$ violates).}
+\label{tab:alt-high}
+\begin{tabularx}{\textwidth}{@{}YP{1.35cm}P{1.6cm}P{1.45cm}P{1.6cm}P{1.35cm}@{}}
+\toprule Approach & Parallel & Non-trans\-ferable & Non-invasive & Non-disruptive & Any seating\\\midrule
+Roll call & $\times$ & \checkmark & \checkmark & $\times$ & \checkmark\\
+Sign-in sheet, ID tap, QR code, app login & \checkmark & $\times$ & \checkmark & \checkmark & \checkmark\\
+Device proximity only (GPS, BLE proofs) & \checkmark & $\times$ (lent phone) & \checkmark & \checkmark & \checkmark\\
+Biometrics (face, fingerprint) & \checkmark & \checkmark & $\times$ & \checkmark & \checkmark\\
+EECE 331 seat-occupancy form & \checkmark & $\times$ (occupancy only) & \checkmark & \checkmark & $\times$ (seat grid)\\
+Raise a hand; partner reads your number & \checkmark & \checkmark & \checkmark & $\times$ & \checkmark\\
+Live gestures or visual codes & \checkmark & $\times$ (relayed code) & \checkmark & $\times$ & \checkmark\\
+Name who sits near you & \checkmark & \checkmark & \checkmark & \checkmark & $\times$ (unknown names)\\
+Mutual check: A confirms B, B confirms A & \checkmark & $\times$ (friends cover) & \checkmark & \checkmark & \checkmark\\
+Random photo quiz (no Bluetooth) & \checkmark & \checkmark & \checkmark & \checkmark & $\times$ (far targets)\\
+\textbf{Photo quiz + Bluetooth witness selection} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The random photo quiz fails in a subtle way: a student in the back row asked
+``Do you see Karim?'' about someone across the hall can only guess, so the
+answer is not evidence. Bluetooth fixes this by restricting each reviewer's
+photos to classmates who sit near them.
+
+\subsection{Human interaction}
+\begin{table}[htbp]
+\centering\small
+\caption{Interaction styles considered for the photo quiz.}
+\label{tab:styles}
+\begin{tabularx}{\textwidth}{@{}P{3.2cm}YY@{}}
+\toprule Style & Operation & Main trade-off\\\midrule
+Multi-select (nine photos) & Tap everyone you can see among nine faces & Fast and supports decoys; ``select all'' is easy\\
+Individual quiz & Yes / Not seen (/ Unsure) for each photo & Explicit meaning per answer; more taps\\
+Pairwise & Which of two people is visible? & Direct comparison; still permits guessing\\
+Reverse identification & Observe a person, then find their photo & Active observation; uneven coverage\\
+Free recall & Name the people you see & No photo exposure; assumes names are known\\
+Mutual verification & Two students confirm each other & Reciprocal collusion (rejected)\\
+Live challenge & Show a fresh code or action & Violates C5 (rejected)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Multi-select and the individual quiz remain the two candidates
+(Table~\ref{tab:styles}); they will be compared with the same assignment and
+aggregation logic in the spring recognition trials.
+
+\subsection{Data collection}
+\begin{table}[htbp]
+\centering\small
+\caption{Alternatives for collecting phone-to-phone readings.}
+\label{tab:alt-collection}
+\begin{tabularx}{\textwidth}{@{}P{3.6cm}YY@{}}
+\toprule Alternative & Advantage & Drawback / decision\\\midrule
+Custom attendance app & Final product; full control of payload and logging & Weeks of development and distribution before any data; deferred to spring\\
+Laptop listeners at known seats (pilot) & Our own \texttt{bleak} scanner logs every reading & Few listeners; laptop is not a phone; used for pilot only\\
+LightBlue + scan-list screenshots (mid-semester plan) & No install beyond a free app & LightBlue does not log RSSI; iPhones show phone names, not advertised codes; replaced\\
+\textbf{LightBlue / nRF Connect advertising + BLE Sniffer CSV export} & Every phone both sends and records; CSV with RSSI per reading; free apps & \textbf{Chosen for the class test}\\
+Fixed beacons or the lecturer's phone as anchors & Fixes scale and orientation & Adds hardware and room knowledge; violates C6/R3; kept as a diagnostic only\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Reconstruction algorithm}
+Following the advisor's framing (Section~\ref{sec:bg-families}), six families
+were considered (Table~\ref{tab:alt-algos}). Each was re-implemented and scored
+on the same class data (Section~\ref{sec:benchmark}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Reconstruction families and their assumptions.}
+\label{tab:alt-algos}
+\begin{tabularx}{\textwidth}{@{}P{2.8cm}P{4.2cm}Y@{}}
+\toprule Family & Methods implemented & Assumption and limitation\\\midrule
+Baseline & Loudest signal & No map; rank phones by raw RSSI; biased by loud phones\\
+Spectral & Classical MDS (with/without offsets), Laplacian eigenmap, diffusion map, double-centred spectral & Closed form; sensitive to heavy-tailed errors\\
+Stress \& graph embedding & Weighted MDS (with/without offsets), non-metric MDS, Isomap, spring layout, t-SNE & Fits distances or ranks iteratively; symmetric dissimilarities\\
+Metric embedding & Bourgain, minimum-distortion SDP & Worst-case distortion guarantees; ignores noise model\\
+Convex SDP & SDP with L1 loss, SDP with offsets & Convex relaxation; approximate\\
+\textbf{Statistical estimation (MLE)} & Gaussian, Student-t, Huber, blocked-link mixture; all with per-phone offsets & Uses directed readings and a noise model; non-convex, needs a good start\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Design decisions}
+\label{sec:decisions}
+Table~\ref{tab:decisions} records each major decision, the alternatives it
+was taken against, and the constraint or specification that justified it.
+
+\begingroup\small
+\begin{longtable}{@{}P{3.0cm}P{3.6cm}P{3.0cm}P{5.0cm}@{}}
+\caption{Design decisions and their justification.}\label{tab:decisions}\\
+\toprule Decision & Chosen & Rejected & Justification\\\midrule\endfirsthead
+\toprule Decision & Chosen & Rejected & Justification\\\midrule\endhead
+Source of identity evidence & Classmates' recognition of registered photos & Credentials, device proofs, biometrics & C1 (non-transferable) and C4 (non-invasive); Table~\ref{tab:alt-high}\\
+Role of Bluetooth & Choose who gets asked & Proof of presence; inferring absence & Relay and lending attacks (C1); missing signal $\neq$ absent (C7)\\
+Self-verification & Never; others verify you & Self check-in, mutual checks & Lent phone and reciprocal collusion (C3)\\
+Seating input & None (relative map) & Seat grid, anchors, beacons & C6 and R3; works in any room\\
+Data collection (fall) & Free advertiser + BLE Sniffer CSV on every phone & Custom app now; screenshots & RSSI per reading with no development delay; screenshots lacked RSSI\\
+Measurement model & Directed readings with transmit and receive offsets & Symmetric averaged distances & Offsets explain 59\% of variance (Section~\ref{sec:data-analysis})\\
+Reconstruction method & MLE with offsets, warm-started from weighted MDS/SDP & Spectral, embedding, SDP alone & Highest witness quality (93\%) and closest-in-top-3 (34/38); Section~\ref{sec:benchmark}\\
+Headline metric & Witness quality at $k=5$ & Exact seat, map error & Witnesses need to be near, not in an exact seat; relative metric is fair to isolated students\\
+Question sets & Non-adaptive, precomputed first & Adaptive from the start & Agreed 10 Nov: simpler to analyse; adaptivity in spring\\
+Semester focus & Complete Bluetooth study & Behavioural test this fall & Agreed 25 Nov: one complete, measured piece of work\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{Design iterations}
+\label{sec:iterations}
+Table~\ref{tab:iterations} summarizes how the design changed and why. Each
+iteration was triggered by a failure of the previous one, measured or argued.
+
+\begingroup\small
+\begin{longtable}{@{}P{0.6cm}P{2.0cm}P{4.5cm}P{6.9cm}@{}}
+\caption{Design iterations.}\label{tab:iterations}\\
+\toprule \# & Date & Design & What we learned and changed\\\midrule\endfirsthead
+\toprule \# & Date & Design & What we learned and changed\\\midrule\endhead
+1 & 25 Sep & BLE proximity graph with instructor anchor + random peer handshake & Device evidence alone accepts a lent phone; the handshake is disruptive\\
+2 & 6 Oct & Purely social protocols (raise hand, gestures, position questions) & Disruptive, names unknown in large classes, friends vouch; kept only human recognition\\
+3 & 13 Oct & Bluetooth chooses witnesses; peers recognize registered photos & Adopted; open question: is Bluetooth good enough to choose witnesses?\\
+4 & 19 Oct & Rank neighbours by a single link's loudness (pilot) & Side neighbour found, but the seat behind ranked 15th of 19; one link is not enough $\rightarrow$ use all links\\
+5 & 26 Oct & Weighted MDS on all links (simulation) & Beat plain MDS but not simple ranking at 0.5\,m spacing; real data needed\\
+6 & 17 Nov & Weighted MDS + learned phone loudness on class data & Best of 10 methods in the first analysis; exact seats out of reach (Fig.~\ref{fig:wmds-maps}); phone differences dominate\\
+7 & 28 Nov & Re-implementation on the cleaned dataset & Weighted MDS unstable (non-convex), 29--30/38; MLE with directed offsets 33--34/38\\
+8 & 30 Nov--2 Dec & 20 algorithms, six families, witness-quality metric & MLE with offsets best (93\%); data quality, not the algorithm, is now the limit\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{Implementation}
+\label{sec:prelim}
+No attendance application exists yet; the fall implementation consists of the
+measurement tools and the analysis pipeline.
+\begin{itemize}
+\item \textbf{Laptop scanners} (Python, \texttt{bleak}): \texttt{ble\_scan.py}
+logs each device's median and mean RSSI; \texttt{check\_names.py} compares
+system and advertised names; \texttt{ble\_class\_scan.py} records every
+reading (time, listener seat, seat code, RSSI, address).
+\item \textbf{Phone collection}: each phone advertised \texttt{ATT\_<seat>}
+from LightBlue (iPhone) or nRF Connect (Android) and recorded for 10\,s with
+the BLE Sniffer app, which exports a CSV.
+\item \textbf{Data pipeline}: parsing of the listener files, assignment of
+each listener file to its seat, and construction of the directed RSSI matrix
+(\texttt{load.py}, \texttt{build.py}); the anonymized matrix keyed by seat
+codes is archived with the report.
+\item \textbf{Reconstruction benchmark}: implementations of the 20 methods in
+Table~\ref{tab:alt-algos}, the MLE variants of Eq.~\ref{eq:mle}, the metrics
+of Section~\ref{sec:metrics} and paired bootstrap tests (\texttt{bench.py},
+\texttt{real.py}, \texttt{nbr\_metrics.py}). Python 3 with NumPy, SciPy,
+pandas and scikit-learn.
+\end{itemize}
+
+\section{Testing}
+\subsection{Pilot: one phone, 19 seats (19 October)}
+\label{sec:pilot1}
+\textbf{Setup.} An iPhone broadcast from seat 4R2 of a lecture hall with two
+blocks of three fixed seats separated by a 1.5\,m aisle; seats and rows are
+about 0.5\,m apart (estimated). A laptop running our scanner listened for
+10\,s in each of 19 seats, one at a time, over about 70 minutes, giving 19 to
+75 readings per seat (Fig.~\ref{fig:heatmap}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{pilot_heatmap.png}
+\caption{Pilot: average RSSI (dBm) heard at each seat from a phone broadcasting
+at 4R2. Darker is stronger; dashed red marks the four real neighbours.}
+\label{fig:heatmap}
+\end{figure}
+
+\textbf{Results.} The side neighbour was about 13\,dB louder than any other
+seat, and three of the four real neighbours were among the four loudest seats.
+However, the seat directly behind ranked 15th of 19, seats across the aisle
+(about 2\,m) were as loud as seats 1\,m away, and readings swung by about
+5\,dB within one seat while nothing moved. A log-distance fit gave
+$n\approx0.9$ and $A=-45$\,dBm at 1\,m with a typical miss of 4.7\,dB, and the
+phone changed its Bluetooth address three times. \textbf{Conclusion:} one link
+cannot tell who is close; all links must be used together (iteration~4).
+
+\subsection{Simulation of reconstruction (26 October)}
+\label{sec:sim}
+Thirty students were placed at random on two blocks of three seats, five rows
+deep, with readings drawn from the log-distance model plus 3.5\,dB of
+per-link shadowing, 1.5\,dB of per-device offset and 5\,dB of reading noise
+(200 runs). With the estimated 0.5\,m spacing and $n=0.9$, the share of truly
+close neighbours found was 50\% for ranking by loudness, 30\% for plain MDS
+and 46\% for weighted MDS. Weighted MDS beat plain MDS but not simple ranking,
+and grid snapping, which uses the known layout and is therefore only a
+diagnostic, placed only 8\% of phones in their exact seat. The lesson was that
+Bluetooth alone is unlikely to recover exact seats and that the class test
+was needed to measure the real noise (iteration~5).
+
+\subsection{Dry run (30 October)}
+\label{sec:dryrun}
+With two iPhones and a laptop we found that one iPhone can advertise and scan
+at the same time; that a locked phone stops advertising its name; that
+iPhones show other phones' device names rather than the advertised code; that
+LightBlue does not log RSSI values; and that the laptop read $-41$\,dBm at 1\,m
+and $-39$\,dBm at 2--3\,m. These findings led to keeping phones unlocked with
+the app open, lying flat on desks, and to replacing screenshots by the BLE
+Sniffer CSV export (Table~\ref{tab:alt-collection}).
+
+\subsection{Class-scale Bluetooth test (13 November)}
+\label{sec:classtest}
+\textbf{Setup.} In Prof.~Bazzi's lecture in the ALH lecture hall, volunteers'
+phones each advertised their seat code (e.g.\ \texttt{ATT\_B3}) and recorded
+every advertisement they heard for 10\,s, then uploaded the CSV through a form.
+True seats were used only for scoring, never as input. This was a radio
+measurement test, not an attendance-verification test.
+
+\textbf{Data.} 39 sender seats, 35 usable listener files and 1,165 directed
+readings; 38 phones had a real neighbour within 1\,m. Seat geometry assumed in
+the analysis: 0.5\,m between seats and 0.8\,m between rows, aisles not
+modelled. The real spacing has not yet been measured with a tape; repeating
+the metrics with 0.3\,m seat spacing gave the same conclusions. Each listener's
+seat was inferred as the sender code missing from its own file, resolved by
+geometric fit and one-to-one matching; four assignments were close calls.
+
+\subsection{What the class data looks like}
+\label{sec:data-analysis}
+Figure~\ref{fig:signal-distance} shows that closer phones are louder but with
+a wide spread. Fitting Eq.~\ref{eq:model} to the data gave:
+\begin{itemize}
+\item a path-loss exponent $n\approx1.8$, i.e.\ about $-5.4$\,dB per doubling
+of distance; distance alone explains only $R^2=0.34$ of the variance;
+\item \textbf{per-phone offsets explain 59\% of the variance}; the transmit
+offsets have a standard deviation of 5.2\,dB, which at this exponent alone
+makes a phone appear about twice as close or twice as far;
+\item heavy-tailed residuals: some links are 10--25\,dB louder than predicted;
+\item 18\% of phone triangles violate the triangle inequality when readings
+are converted to distances.
+\end{itemize}
+A loud phone therefore looks close to everyone and a deaf one far from
+everyone. This finding motivated the offset model of Eq.~\ref{eq:model}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{signal_vs_distance.png}
+\caption{Class test: signal strength against true distance for every phone
+pair (first analysis, 17 November). Closer phones are louder, with a spread of
+about 6\,dB.}
+\label{fig:signal-distance}
+\end{figure}
+
+\subsection{First reconstruction (17 November)}
+\label{sec:iter-wmds}
+The first analysis compared ten neighbour-finding and mapping methods on an
+earlier extraction of the data (34 listening phones, 1,134 pairs). Weighted MDS
+with a learned loudness per phone found a phone's real closest neighbour among
+its three picks 83\% of the time, against 74\% for the three loudest phones,
+with a typical map error of about 1.1\,m (Fig.~\ref{fig:wmds-maps}); robust
+quadrilaterals broke down under the noise. These figures come from a different
+extraction and metric setup and are superseded by Section~\ref{sec:benchmark};
+they should not be compared directly with the numbers below.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{iteration_wmds_maps.png}
+\caption{Iteration 6: rebuilt maps from the first analysis. Left, weighted MDS
+with learned phone loudness; right, robust quadrilaterals. Grey lines join each
+phone's estimated and true positions; maps are aligned to the room only for
+drawing and scoring.}
+\label{fig:wmds-maps}
+\end{figure}
+
+\subsection{Benchmark of 20 algorithms}
+\label{sec:benchmark}
+On the cleaned dataset (35 listener files, 1,165 directed readings), all
+methods of Table~\ref{tab:alt-algos} were run with no anchors and no layout
+input and scored with the metrics of Section~\ref{sec:metrics}.
+Figure~\ref{fig:wq-all} gives the witness quality of every method and
+Table~\ref{tab:family-best} the best method of each family.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{witness_quality_all.png}
+\caption{Witness quality at $k=5$ for all 20 methods on the class data. The
+dashed line marks the loudest-signal baseline (81\%).}
+\label{fig:wq-all}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Best result of each family (38 phones with a real neighbour). The closest-in-top-3 column gives the family's best count, which may come from a different member than the witness-quality column.}
+\label{tab:family-best}
+\begin{tabular}{@{}lllc@{}}
+\toprule Family & Best method & Witness quality & Closest in top 3\\\midrule
+\textbf{Statistical estimation} & \textbf{MLE + offsets} & \textbf{93\%} & \textbf{34/38}\\
+Stress \& graph embedding & Weighted MDS & 88\% & 29/38\\
+Convex SDP & SDP + offsets & 87\% & 29/38\\
+Metric embedding & Minimum-distortion SDP & 86\% & 31/38\\
+Baseline & Loudest signal & 81\% & 29/38\\
+Spectral & Diffusion map & 64\% & 26/38\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Main result.} Maximum likelihood with per-phone offsets selected good
+witnesses 93\% of the time, against 87\% for weighted MDS with offsets and 81\%
+for the loudest-signal baseline. The paired 95\% bootstrap intervals exclude
+zero: $+13$ points $[+8,+18]$ over the loudest signal and $+7$ points
+$[+2,+12]$ over weighted MDS with offsets. Under the strict metric (a student's
+five true nearest classmates found among the top seven picks, no tolerance)
+MLE scores 76\%, against 65\% and 62\% for the two other methods. Its map error
+was 1.59\,m against 1.95\,m for weighted MDS.
+
+\textbf{Closest neighbour.} MLE placed the true closest phone among its three
+picks for 34 of 38 phones, against 29 for the loudest signal and for weighted
+MDS. With only 38 phones, the bootstrap interval for this improvement starts
+near zero, so this metric is reported as suggestive.
+
+\textbf{Further observations.}
+\begin{itemize}
+\item Methods that only see a symmetric distance matrix stay near 29/38
+closest-in-top-3: the offsets matter more than the choice of geometry
+algorithm.
+\item Loss function (closest in top 3): Gaussian 34, Student-t 33, L1 30,
+$\ell_\infty$ 26. Starting MLE from the SDP solution gives 33; random starts
+give 31, confirming local minima and the need for a good initialization.
+\item The spectral family is the weakest (best 64\%), consistent with its
+sensitivity to heavy-tailed errors.
+\end{itemize}
+
+\subsection{Diagnostics: data, not algorithm, is the limit}
+\label{sec:diagnostics}
+\begin{itemize}
+\item \textbf{The signal is planar.} After double centring, which cancels the
+offsets, exactly two eigenvalues stand above the noise. The offsets recovered
+by MLE correlate at 0.79 with those fitted using the true positions.
+\item \textbf{The noise allows wrong maps.} The lowest achievable distortion
+of an embedding of the data is 12.1, while the true seats have distortion 171:
+many configurations far from the truth explain the readings as well as the
+truth does.
+\item \textbf{Ceiling.} On synthetic classes with the same layout and our
+noise level, closest-neighbour accuracy is capped at about $85\pm6\%$; our
+real-data result lies within that range. Halving the noise raises the ceiling
+to about 95\%, and per-phone calibration removes a map-error floor of about
+1\,m, mainly for phones at the room edges.
+\item \textbf{Redundancy.} The 1,165 readings constrain about 160 unknowns
+(78 coordinates, 78 offsets, $A$ and $n$). Since offsets do not change over
+time, longer or repeated recordings should average the noise while the offsets
+stay fixed, and a 30\,s calibration per phone at a known distance could remove
+them directly.
+\end{itemize}
+
+\subsection{Results against the specifications}
+Of the specifications in Table~\ref{tab:requirements}, R1--R6 concern the
+fall work. Witness quality (R1, 93\% against a 90\% target) and closest
+neighbour (R2, 89\% against 80\%) were met on one session; reconstruction
+used no anchors or layout (R3); collection took 10\,s (R4); no hardware was
+added (R5); and only seat codes were advertised (R6). R7--R12 concern the
+complete protocol and are scheduled for the spring trials.
+
+\section{Limitations}
+\begin{itemize}
+\item All real-data results come from \textbf{one session} in one room. The
+winning method was chosen after comparing many methods on the same data,
+which favours it; a second, independent session is needed to confirm it.
+\item Seat spacing is assumed (0.5\,m by 0.8\,m) and must be measured.
+\item Listener seats were inferred, with four close calls.
+\item The photo-verification protocol, attendance accuracy (TPR, FAR), real
+collusion attacks and the adaptive protocol have \textbf{not been tested}.
+\end{itemize}
