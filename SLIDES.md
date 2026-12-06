@@ -93,7 +93,6 @@ Open questions are marked **⚠ TODO**.
 - Proves who you are, but at a price
 - ✓ **Non-transferable:** only you have your face
 - ✗ **Invasive:** fingerprints, face recognition, cameras in class
-- ✗ **Costly:** scanners or cameras in every room, plus secure storage of biometric data
 
 **Script**
 > "Biometrics would solve identity: nobody can lend you their face. But it means collecting fingerprints or faces and putting cameras on students, and it's costly: hardware in every room and secure storage for biometric data."
