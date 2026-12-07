@@ -44,7 +44,7 @@ export const SLIDES = [
     cam: a => ({ pos: V(-2.5, 7.5, 9.5), tgt: V(1.0, 0.8, -4.0), fov: 46 }),
     html: `
       <h2 data-e>Outline</h2>
-      <ol class="outl"><li><b>1</b><span data-e>Motivation &amp; needs</span></li><li><b>2</b><span data-e>Specifications &amp; constraints</span></li><li><b>3</b><span data-e>Design alternatives</span></li><li><b>4</b><span data-e>Proposed methodology</span></li><li><b>5</b><span data-e>Implementation &amp; testing</span></li><li><b>6</b><span data-e>Literature &amp; our position</span></li><li><b>7</b><span data-e>Next steps &amp; schedule</span></li></ol>`,
+      <ol class="outl"><li><b>1</b><span data-e>Motivation &amp; needs</span></li><li><b>2</b><span data-e>Specifications</span></li><li><b>3</b><span data-e>Design alternatives</span></li><li><b>4</b><span data-e>Proposed methodology</span></li><li><b>5</b><span data-e>Constraints</span></li><li><b>6</b><span data-e>Implementation &amp; testing</span></li><li><b>7</b><span data-e>Literature &amp; our position</span></li><li><b>8</b><span data-e>Next steps &amp; schedule</span></li></ol>`,
   },
   {
     id: 'rollcall', sec: '01 · Motivation & needs', by: 'Tatiana', layout: 'left', time: '0:40', set: 'hall', fog: 0.02, drift: 0.3, p: { focus: 'roll', dim: 0.82, spot: 1, rings: 0, arcs: 0 },
@@ -84,11 +84,11 @@ export const SLIDES = [
       <ul class="pts">${pt('y', '<b>Non-transferable:</b> only you have your face')}${pt('n', '<b>Invasive:</b> fingerprints, face recognition, cameras in class')}</ul>`,
   },
   {
-    id: 'social', sec: '02 · Specifications & constraints', by: 'Tatiana', layout: 'left', time: '1:15', set: 'hall', fog: 0.02, drift: 0, bloom: 0.3, bloomTh: 0.5, p: { focus: 'social', fade: 0.6, dim: 0.85, spot: 0, rings: 0, arcs: 0 },
+    id: 'social', sec: '02 · Specifications', by: 'Tatiana', layout: 'left', time: '1:15', set: 'hall', fog: 0.02, drift: 0, bloom: 0.3, bloomTh: 0.5, p: { focus: 'social', fade: 0.6, dim: 0.85, spot: 0, rings: 0, arcs: 0 },
     cam: a => ({ pos: a.socCen.clone().add(V(1.5, 4.9, -7.4)), tgt: a.socCen.clone().add(V(3.1, -0.35, 0)), fov: 46 }),
     html: `
       <h2 data-e>Social identity: classmates recognize classmates</h2>
-      <p class="lead" data-e>Specifications &amp; constraints: the protocol must be</p>
+      <p class="lead" data-e>Specifications: the protocol must be</p>
       <ul class="pts">${pt('y', '<b>Parallel:</b> whole class at once, results <b>≤ 60 s</b>')}${pt('y', '<b>Non-transferable:</b> a phone or login alone never counts')}${pt('y', '<b>Non-invasive:</b> no biometrics, temporary IDs only')}${pt('y', '<b>Non-disruptive:</b> no standing, speaking or gestures')}${pt('y', '<b>Any seating:</b> no seat map or room layout')}</ul>
       <div class="targets"><div><b data-e>≥ 95%</b><em data-e>of present students verified</em></div><div><b data-e>≤ 1%</b><em data-e>of absent students verified</em></div></div>`,
   },
@@ -134,6 +134,11 @@ export const SLIDES = [
 `,
   },
   {
+    id: 'flow', sec: '04 · Proposed methodology', by: 'Joey', layout: 'wide', time: '1:00', steps: 10, set: 'hall', fog: 0.004, drift: 0, bloom: 0.12, bloomTh: 0.85, p: { focus: 'flow', dim: 0.4, spot: 0, rings: 0, arcs: 0 },
+    cam: a => ({ pos: V(0, 4.2, -3.5), tgt: V(0, 4.2, -11.1), fov: 40 }),
+    html: ``,
+  },
+  {
     id: 'pilot', sec: '04 · Proposed methodology', by: 'Joey', layout: 'left', time: '1:15', set: 'hall', fog: 0.02, drift: 0.05, bloom: 0.2, bloomTh: 0.7, p: { focus: 'none', dim: 0.97, spot: 0, rings: 0, arcs: 0 },
     cam: a => ({ pos: at(a.pilotYou, -3.5, 8.8, 1.0), tgt: at(a.pilotYou, -3.5, 0, -0.35), fov: 46 }),
     html: `
@@ -154,7 +159,22 @@ export const SLIDES = [
       `,
   },
   {
-    id: 'classtest', sec: '05 · Implementation & testing', by: 'Christophe', layout: 'left', time: '1:00', set: 'hall', fog: 0.015, drift: 0, p: { dim: 0.15, rings: 0, arcs: 0 },
+    id: 'constraints', sec: '05 · Constraints', by: 'Christophe', layout: 'wide', time: '1:00', set: 'graph', fog: 0.025, p: { blank: true },
+    cam: a => ({ pos: V(0.6, 3.2, 20), tgt: V(0.6, -4.6, 0), fov: 42 }),
+    html: `
+      <h2 data-e>What limits the design</h2>
+      <div class="cons"><div><h3 data-e>Technical</h3><ul>
+        <li data-e><b>Ordinary phones only:</b> no beacons, cameras or extra hardware</li>
+        <li data-e><b>BLE is noisy:</b> phones differ more than distances do</li>
+        <li data-e><b>The OS limits us:</b> a locked iPhone stops advertising, so the app stays open</li>
+        <li data-e><b>Phones can lie:</b> signal strengths can be faked, so Bluetooth only picks who gets asked, never proof</li></ul></div>
+      <div><h3 data-e>Non-technical</h3><ul>
+        <li data-e><b>Honest majority:</b> most classmates must answer truthfully</li>
+        <li data-e><b>No phone, no penalty:</b> a student without a working phone can’t be marked absent</li>
+        <li data-e><b>Data protection law:</b> students’ photos and readings fall under Lebanese Law No. 81/2018 [12]: purpose, retention and access must be defined</li></ul></div></div>`,
+  },
+  {
+    id: 'classtest', sec: '06 · Implementation & testing', by: 'Christophe', layout: 'left', time: '1:00', set: 'hall', fog: 0.015, drift: 0, p: { dim: 0.15, rings: 0, arcs: 0 },
     cam: a => ({ pos: at(a.lk, -2.5, 5.8, -11.5), tgt: at(a.lk, 3.6, 0.6, 3.0), fov: 50 }),
     html: `
       <h2 data-e>We tested it in a real class</h2>
@@ -162,7 +182,7 @@ export const SLIDES = [
       <div class="stats"><div><b data-e>35</b><span data-e>phones that listened</span></div><div><b data-e>1,165</b><span data-e>directed readings</span></div></div>`,
   },
   {
-    id: 'offsets', sec: '05 · Implementation & testing', by: 'Christophe', layout: 'wide', time: '1:15', set: 'graph', fog: 0.025, p: { blank: true },
+    id: 'offsets', sec: '06 · Implementation & testing', by: 'Christophe', layout: 'wide', time: '1:15', set: 'graph', fog: 0.025, p: { blank: true },
     cam: a => ({ pos: V(0.6, 3.2, 20), tgt: V(0.6, -4.6, 0), fov: 42 }),
     html: `
       <h2 data-e>Same distance, different phone, different signal</h2>
@@ -171,7 +191,7 @@ export const SLIDES = [
       <ul class="pts">${pt('n', 'A loud phone looks <b>close to everyone</b>')}${pt('a', 'Each phone has a fixed <b>transmit</b> and <b>receive offset</b>')}</ul></div></div>`,
   },
   {
-    id: 'model', sec: '05 · Implementation & testing', by: 'Christophe', layout: 'wide', time: '1:30', set: 'graph', fog: 0.025, p: { blank: true },
+    id: 'model', sec: '06 · Implementation & testing', by: 'Christophe', layout: 'wide', time: '1:30', set: 'graph', fog: 0.025, p: { blank: true },
     cam: a => ({ pos: V(0.6, 3.2, 20), tgt: V(0.6, -4.6, 0), fov: 42 }),
     html: `
       <div class="tex"><i>M</i><sub><i>ij</i></sub><span class="op">=</span><i>A</i><span class="op">−</span>10<i>n</i>&#8239;log<sub>10</sub>&#8201;∥<i>x</i><sub><i>i</i></sub><span class="op">−</span><i>x</i><sub><i>j</i></sub>∥<span class="op">+</span><i>t</i><sub><i>j</i></sub><span class="op">+</span><i>r</i><sub><i>i</i></sub><span class="op">+</span><i>ε</i><sub><i>ij</i></sub></div>
@@ -179,7 +199,7 @@ export const SLIDES = [
       <p class="texgoal" data-e>Goal: find every position, relative only, in a unit square.</p>`,
   },
   {
-    id: 'algorithms', sec: '05 · Implementation & testing', by: 'Christophe', layout: 'left', time: '1:00', set: 'skyline', fog: 0.02, bloom: 0.4, bloomTh: 0.45, p: { focus: 'win' },
+    id: 'algorithms', sec: '06 · Implementation & testing', by: 'Christophe', layout: 'left', time: '1:00', set: 'skyline', fog: 0.02, bloom: 0.4, bloomTh: 0.45, p: { focus: 'win' },
     cam: a => ({ pos: at(a.winTop, -6.8, 0.8, 10.5), tgt: at(a.winTop, -4.9, -1.6, 0), fov: 44 }),
     html: `
       <h2 data-e>Best of each family, on the same data</h2>
@@ -187,7 +207,7 @@ export const SLIDES = [
         .map(([f, n, v], i) => `<div class="${i ? '' : 'w'}"><span data-e>${f}</span><em data-e>${n}</em><b data-e>${v}%</b></div>`).join('')}</div>`,
   },
   {
-    id: 'results', sec: '05 · Implementation & testing', by: 'Tatiana', layout: 'left', time: '1:45', set: 'skyline', fog: 0.02, bloom: 0.45, bloomTh: 0.4, p: { focus: 'win' },
+    id: 'results', sec: '06 · Implementation & testing', by: 'Tatiana', layout: 'left', time: '1:45', set: 'skyline', fog: 0.02, bloom: 0.45, bloomTh: 0.4, p: { focus: 'win' },
     cam: a => ({ pos: at(a.winTop, -4.6, 0.2, 7.0), tgt: at(a.winTop, -3.3, -1.2, 0), fov: 42 }),
     html: `
       <div class="big" data-e>93%</div>
@@ -196,16 +216,19 @@ export const SLIDES = [
       <div class="rule"><b data-e>Metric</b><span data-e>a pick counts if it sits <em>within 1 m</em> of your actual 5 closest classmates (≈ two seats)</span></div>`,
   },
   {
-    id: 'literature', sec: '06 · Literature & our position', by: 'Tatiana', layout: 'wide', time: '1:15', set: 'graph', fog: 0.025, p: { blank: true },
+    id: 'literature', sec: '07 · Literature & our position', by: 'Tatiana', layout: 'wide', time: '1:15', set: 'graph', fog: 0.025, p: { blank: true },
     cam: a => ({ pos: V(0.6, 3.2, 20), tgt: V(0.6, -4.6, 0), fov: 42 }),
     html: `
-      <h2 data-e>What exists, and what we add</h2>
-      <table class="lit"><tr><th data-e>Work</th><th data-e>Verifies the person</th><th data-e>Non-disruptive</th><th data-e>Anchor-free phone map</th><th data-e>Per-phone offsets</th></tr>
-      <tr><td data-e>Device location proofs: APPLAUS [1], Khan et al. [2], LINK [3], ProLoc [4]</td><td class="n">✗</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td></tr><tr><td data-e>In-person proof of personhood: Encointer [5], pseudonym parties [6]</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td></tr><tr><td data-e>Social authentication: trustees recognize you [7]; photo version broken by face recognition [8]</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td></tr><tr><td data-e>Phone network localization: Virtual Compass [9], Clark et al. [10]</td><td class="n">✗</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td></tr><tr><td data-e>RSS localization with unknown transmit power [11]</td><td class="n">✗</td><td class="y">✓</td><td class="n">✗</td><td class="p">transmit only</td></tr>
-      <tr class="hl"><td data-e>This project</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr></table>`,
+      <h2 data-e>Where the work sits</h2>
+      <div class="quad"><div class="qbox"></div><div class="qh"></div><div class="qv"></div>
+        <div class="qp" style="left:16%;top:18%"><i></i><div><b data-e>Phone network localization</b><span data-e>Virtual Compass [9], Clark et al. [10]</span></div></div><div class="qp" style="left:8%;top:42%"><i></i><div><b data-e>Device location proofs</b><span data-e>APPLAUS [1], Khan et al. [2], LINK [3], ProLoc [4]</span></div></div><div class="qp" style="left:3%;top:76%"><i></i><div><b data-e>RSS localization</b><span data-e>unknown transmit power, needs fixed anchors [11]</span></div></div><div class="qp" style="left:54%;top:60%"><i></i><div><b data-e>Social authentication</b><span data-e>trustees vouch on request [7, 8]</span></div></div><div class="qp" style="left:60%;top:87%"><i></i><div><b data-e>In-person proof of personhood</b><span data-e>meetups: Encointer [5], pseudonym parties [6]</span></div></div><div class="qp" style="left:80%;top:72%"><i></i><div><b data-e>Biometrics</b><span data-e>cameras, face scans</span></div></div>
+        <div class="qp ours" style="left:64%;top:22%"><div><b data-e>This project</b><span data-e>classmates + Bluetooth</span></div><i></i></div>
+        <div class="qax qx0" data-e>Verifies the device</div><div class="qax qx1" data-e>Verifies the person</div>
+        <div class="qax qy0" data-e>Needs hardware or effort</div><div class="qax qy1" data-e>Silent, ordinary phones</div>
+      </div>`,
   },
   {
-    id: 'next', sec: '07 · Next steps & schedule', by: 'Tatiana', layout: 'wide', time: '1:30', set: 'graph', fog: 0.025, p: { blank: true },
+    id: 'next', sec: '08 · Next steps & schedule', by: 'Tatiana', layout: 'wide', time: '1:30', set: 'graph', fog: 0.025, p: { blank: true },
     cam: a => ({ pos: V(0.6, 3.2, 20), tgt: V(0.6, -4.6, 0), fov: 42 }),
     html: `
       <h2 data-e>How to get higher accuracy</h2>
@@ -213,14 +236,14 @@ export const SLIDES = [
       <div><ul class="pts">${pt('y', 'Conducted a follow-up test with <b>6 phones</b>')}${pt('a', 'Recorded from <b>2.5 s up to 2 min</b> to see how each phone’s offset settles')}${pt('a', 'Offset variability drops from <b style="white-space:nowrap">4.5 dB</b> to <b style="white-space:nowrap">0.7 dB</b>')}${pt('a', 'Fed into the class data to <b>project accuracy</b> for longer windows')}</ul></div></div>`,
   },
   {
-    id: 'quizdesign', sec: '07 · Next steps & schedule', by: 'Tatiana', layout: 'wide', time: '1:15', set: 'graph', fog: 0.025, p: { blank: true },
+    id: 'quizdesign', sec: '08 · Next steps & schedule', by: 'Tatiana', layout: 'wide', time: '1:15', set: 'graph', fog: 0.025, p: { blank: true },
     cam: a => ({ pos: V(0.6, 3.2, 20), tgt: V(0.6, -4.6, 0), fov: 42 }),
     html: `
       <h2 data-e>Making the quiz hard to cheat</h2>
       <div class="cards three qd">${card('<i class="qico"><svg viewBox="0 0 64 64"><rect x="18" y="8" width="34" height="42" rx="5" stroke-dasharray="4 4" opacity=".5"/><rect x="10" y="14" width="34" height="42" rx="5"/><circle cx="27" cy="30" r="7"/><path d="M15 52c2-8 7-11 12-11s10 3 12 11"/></svg></i>Decoys, announced', '')}${card('<i class="qico"><svg viewBox="0 0 64 64"><circle cx="22" cy="26" r="17" stroke-dasharray="3 4" opacity=".55"/><circle cx="15" cy="21" r="4.5"/><circle cx="29" cy="19" r="4.5"/><circle cx="22" cy="33" r="4.5"/><path d="M19.5 20.5h5M17 25l3 4.5M27 23l-3 6"/><circle cx="52" cy="50" r="4.5"/><path d="M38 38l10 9" stroke-dasharray="2 3" opacity=".6"/></svg></i>Clique detection', '')}${card('<i class="qico"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="13"/><circle cx="32" cy="32" r="4" fill="currentColor"/><path d="M32 4v10M32 50v10M4 32h10M50 32h10"/></svg></i>Adaptive questions', '')}</div>`,
   },
   {
-    id: 'spring', sec: '07 · Next steps & schedule', by: 'Joey', layout: 'wide', time: '1:00', set: 'graph', fog: 0.025, p: { blank: true },
+    id: 'spring', sec: '08 · Next steps & schedule', by: 'Joey', layout: 'wide', time: '1:00', set: 'graph', fog: 0.025, p: { blank: true },
     cam: a => ({ pos: V(0.6, 3.2, 20), tgt: V(0.6, -4.6, 0), fov: 42 }),
     html: `
       <h2 data-e>From reconstruction to attendance</h2>
@@ -238,6 +261,6 @@ export const SLIDES = [
     cam: a => ({ pos: V(0.6, 3.2, 20), tgt: V(0.6, -4.6, 0), fov: 42 }),
     html: `
       <h2 data-e>References</h2>
-      <ol class="refs"><li><span>[1]</span><p data-e>Z. Zhu, G. Cao, “APPLAUS: a privacy-preserving location proof updating system,” <i>IEEE INFOCOM, 2011</i>.</p></li><li><span>[2]</span><p data-e>R. Khan, S. Zawoad, M. M. Haque, R. Hasan, “Who, when, and where? Location proof assertion for mobile devices,” <i>DBSec, Springer, 2014</i>.</p></li><li><span>[3]</span><p data-e>M. Talasila, R. Curtmola, C. Borcea, “LINK: location verification through immediate neighbors knowledge,” <i>MobiQuitous 2010, Springer, 2012</i>.</p></li><li><span>[4]</span><p data-e>R. D. Viti, P. Ingo, I. Sheff, P. Druschel, D. Garg, “ProLoc: robust location proofs in hindsight,” <i>arXiv:2404.04297, 2024</i>.</p></li><li><span>[5]</span><p data-e>A. Brenzikofer, “Encointer: local community cryptocurrencies with universal basic income,” <i>arXiv:1912.12141, 2019</i>.</p></li><li><span>[6]</span><p data-e>B. Ford, “Identity and personhood in digital democracy: pseudonym parties and other proofs of personhood,” <i>arXiv:2011.02412, 2020</i>.</p></li><li><span>[7]</span><p data-e>S. Schechter, S. Egelman, R. W. Reeder, “It’s not what you know, but who you know: a social approach to last-resort authentication,” <i>ACM CHI, 2009</i>.</p></li><li><span>[8]</span><p data-e>J. Polakis et al., “All your face are belong to us: breaking Facebook’s social authentication,” <i>ACSAC, 2012</i>.</p></li><li><span>[9]</span><p data-e>N. Banerjee, S. Agarwal, P. Bahl, R. Chandra, A. Wolman, M. Corner, “Virtual Compass: relative positioning to sense mobile social interactions,” <i>Pervasive, Springer, 2010</i>.</p></li><li><span>[10]</span><p data-e>C. Clark et al., “Inter-mobile-device distance estimation using network localization algorithms for digital contact logging applications,” <i>Smart Health, 2020</i>.</p></li><li><span>[11]</span><p data-e>R. M. Vaghefi, M. R. Gholami, R. M. Buehrer, E. G. Ström, “Cooperative received signal strength-based sensor localization with unknown transmit powers,” <i>IEEE Trans. Signal Processing, 2013</i>.</p></li></ol>`,
+      <ol class="refs"><li><span>[1]</span><p data-e>Z. Zhu, G. Cao, “APPLAUS: a privacy-preserving location proof updating system,” <i>IEEE INFOCOM, 2011</i>.</p></li><li><span>[2]</span><p data-e>R. Khan, S. Zawoad, M. M. Haque, R. Hasan, “Who, when, and where? Location proof assertion for mobile devices,” <i>DBSec, Springer, 2014</i>.</p></li><li><span>[3]</span><p data-e>M. Talasila, R. Curtmola, C. Borcea, “LINK: location verification through immediate neighbors knowledge,” <i>MobiQuitous 2010, Springer, 2012</i>.</p></li><li><span>[4]</span><p data-e>R. D. Viti, P. Ingo, I. Sheff, P. Druschel, D. Garg, “ProLoc: robust location proofs in hindsight,” <i>arXiv:2404.04297, 2024</i>.</p></li><li><span>[5]</span><p data-e>A. Brenzikofer, “Encointer: local community cryptocurrencies with universal basic income,” <i>arXiv:1912.12141, 2019</i>.</p></li><li><span>[6]</span><p data-e>B. Ford, “Identity and personhood in digital democracy: pseudonym parties and other proofs of personhood,” <i>arXiv:2011.02412, 2020</i>.</p></li><li><span>[7]</span><p data-e>S. Schechter, S. Egelman, R. W. Reeder, “It’s not what you know, but who you know: a social approach to last-resort authentication,” <i>ACM CHI, 2009</i>.</p></li><li><span>[8]</span><p data-e>J. Polakis et al., “All your face are belong to us: breaking Facebook’s social authentication,” <i>ACSAC, 2012</i>.</p></li><li><span>[9]</span><p data-e>N. Banerjee, S. Agarwal, P. Bahl, R. Chandra, A. Wolman, M. Corner, “Virtual Compass: relative positioning to sense mobile social interactions,” <i>Pervasive, Springer, 2010</i>.</p></li><li><span>[10]</span><p data-e>C. Clark et al., “Inter-mobile-device distance estimation using network localization algorithms for digital contact logging applications,” <i>Smart Health, 2020</i>.</p></li><li><span>[11]</span><p data-e>R. M. Vaghefi, M. R. Gholami, R. M. Buehrer, E. G. Ström, “Cooperative received signal strength-based sensor localization with unknown transmit powers,” <i>IEEE Trans. Signal Processing, 2013</i>.</p></li><li><span>[12]</span><p data-e>Republic of Lebanon, “Law No. 81 of 10 October 2018 on Electronic Transactions and Personal Data,” <i>Official Gazette, 2018</i>.</p></li></ol>`,
   },
 ];

@@ -76,6 +76,41 @@ export function hallSet(ctx) {
   const back = new THREE.Mesh(new THREE.PlaneGeometry(40, 14), H.dark(0x090a12, 0.9)); back.position.set(0, 6.5, STAGE_Z - 5); g.add(back);
   const scr = new THREE.Mesh(new THREE.PlaneGeometry(9, 4.5), new THREE.MeshBasicMaterial({ map: H.canvasTex(512, 256, (x) => { const gr = x.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#04181e'); gr.addColorStop(1, '#0d4652'); x.fillStyle = gr; x.fillRect(0, 0, 512, 256); x.globalAlpha = 0.18; x.strokeStyle = '#2ff3e0'; for (let i = 0; i < 26; i++) { x.beginPath(); x.moveTo(0, i * 10); x.lineTo(512, i * 10); x.stroke(); } }), toneMapped: false }));
   scr.position.set(0, 4.2, STAGE_Z - 4.9); g.add(scr);
+  const scrMap0 = scr.material.map;
+  const flowCv = document.createElement('canvas'); flowCv.width = 2048; flowCv.height = 1024; const fx = flowCv.getContext('2d');
+  const flowTex = new THREE.CanvasTexture(flowCv); flowTex.colorSpace = THREE.SRGBColorSpace; flowTex.anisotropy = 4;
+  const drawFlow = (A) => { // A(i) -> alpha of build step i
+    const x = fx; x.globalAlpha = 1; { const gr = x.createLinearGradient(0, 0, 0, 1024); gr.addColorStop(0, '#121a3c'); gr.addColorStop(1, '#0b1230'); x.fillStyle = gr; x.fillRect(0, 0, 2048, 1024); }
+    const F = (w, sz) => `${w} ${sz}px Inter, system-ui, sans-serif`;
+    const box = (X, Y, W, Hh, n, t1, t2, o = {}) => {
+      x.save(); x.fillStyle = o.fill || 'rgba(24,34,72,1)'; x.strokeStyle = o.stroke || '#2ff3e0'; x.lineWidth = 4; if (o.dash) x.setLineDash([16, 12]);
+      x.beginPath(); x.roundRect(X, Y, W, Hh, 22); x.fill(); x.stroke(); x.restore();
+      x.textAlign = 'center'; const tx = X + W / 2;
+      if (n) { x.fillStyle = '#e8ecff'; x.beginPath(); x.roundRect(X + 18, Y + 18, 50, 50, 10); x.fill(); x.fillStyle = '#0a0c1c'; x.font = F(700, 30); x.fillText(n, X + 43, Y + 54); }
+      const ty = Y + Hh / 2 + (t2 ? -4 : 14) + (n ? 12 : 0); x.fillStyle = '#fff'; x.font = F(700, o.fs || 34); x.fillText(t1, tx, ty);
+      if (t2) { x.fillStyle = '#b8c0e6'; x.font = F(500, 26); x.fillText(t2, tx, ty + 40); }
+    };
+    const arrow = (pts, col = '#2ff3e0', lab, lx, ly) => { x.save(); x.strokeStyle = col; x.fillStyle = col; x.lineWidth = 5; x.beginPath(); x.moveTo(...pts[0]); pts.slice(1).forEach(q => x.lineTo(...q)); x.stroke();
+      const [a, b] = [pts[pts.length - 2], pts[pts.length - 1]], ang = Math.atan2(b[1] - a[1], b[0] - a[0]); x.beginPath(); x.moveTo(b[0], b[1]); x.lineTo(b[0] - 24 * Math.cos(ang - 0.45), b[1] - 24 * Math.sin(ang - 0.45)); x.lineTo(b[0] - 24 * Math.cos(ang + 0.45), b[1] - 24 * Math.sin(ang + 0.45)); x.closePath(); x.fill();
+      if (lab) { x.font = F(500, 28); x.textAlign = 'center'; x.fillText(lab, lx, ly); } x.restore(); };
+    const step = (i, fn) => { const a = A(i); if (a <= 0) return; x.save(); x.globalAlpha = a; x.translate(0, (1 - a) * 18); fn(); x.restore(); };
+    step(0, () => { x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = F(700, 60); x.fillText('How one session works', 70, 100); x.fillStyle = '#8f98c9'; x.font = F(500, 30); x.fillText('Bluetooth picks who gets asked · classmates provide the proof', 70, 148); });
+    step(1, () => box(70, 220, 380, 200, '', 'Start of semester', 'everyone uploads a photo', { dash: true, stroke: '#b9a2ff' }));
+    step(2, () => { arrow([[450, 320], [516, 320]], '#b9a2ff'); box(520, 220, 440, 200, '1', 'Open the app', 'at the start of class'); });
+    step(3, () => { arrow([[960, 320], [1026, 320]]); box(1030, 220, 440, 200, '2', 'Phones hear each other', 'a short Bluetooth recording'); });
+    step(4, () => { arrow([[1470, 320], [1536, 320]]); box(1540, 220, 440, 200, '3', 'Find who sits near you', 'computed on the server'); });
+    step(5, () => { arrow([[1760, 420], [1760, 556]]); box(1540, 560, 440, 200, '4', 'Neighbours get your photo', '“Do you see this person?”', { fs: 29 }); });
+    step(6, () => { arrow([[1540, 660], [1474, 660]]); box(1030, 560, 440, 200, '5', 'They answer', 'Yes · Not seen · Unsure'); });
+    step(7, () => { arrow([[1030, 660], [960, 660]]);
+      x.save(); x.translate(790, 660); x.fillStyle = 'rgba(24,34,72,1)'; x.strokeStyle = '#ffb84d'; x.lineWidth = 4; x.beginPath(); x.moveTo(0, -120); x.lineTo(170, 0); x.lineTo(0, 120); x.lineTo(-170, 0); x.closePath(); x.fill(); x.stroke();
+      x.fillStyle = '#fff'; x.font = F(700, 34); x.textAlign = 'center'; x.fillText('Enough', 0, -6); x.fillText('answers?', 0, 36); x.restore(); });
+    step(8, () => { arrow([[620, 640], [540, 600], [458, 562]], '#2ff3e0', 'Yes', 560, 575); box(70, 480, 380, 150, '', 'Present ✓', 'verified by classmates', { stroke: '#2ff3e0', fill: 'rgba(10,52,58,1)' }); });
+    step(9, () => arrow([[790, 780], [790, 900], [1760, 900], [1760, 764]], '#ffb84d', 'Not yet → another round, aimed at uncertain students', 1275, 950));
+    step(10, () => { arrow([[620, 680], [540, 720], [458, 762]], '#a9b0d8'); box(70, 690, 380, 150, '', 'Instructor review', 'still unclear at the end', { stroke: '#a9b0d8' }); });
+    flowTex.needsUpdate = true;
+  };
+  const FLOW_N = 11; let flowSig = '';
+  let flowOn = 0, flow0 = 0, flowOut = 0; let flowStep = 1; const flowRev = new Array(11).fill(Infinity); addEventListener('deckstep', e => { if (e.detail.id === 'flow') flowStep = e.detail.step; });
   const ss = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.05, 0.05), G(CYAN, 1.6)); ss.position.set(0, 1.9, STAGE_Z - 4.85); g.add(ss);
   for (const x of [-7, 7]) { const s = new THREE.Mesh(new THREE.BoxGeometry(0.08, 7, 0.08), G(VIOLET, 1.3)); s.position.set(x, 3.9, STAGE_Z - 4.8); g.add(s); const L = new THREE.PointLight(VIOLET, 6, 12, 1.6); L.position.set(x, 3, STAGE_Z - 3.8); L.userData.base = 6; g.add(L); }
   const hemi = new THREE.HemisphereLight(0x7f88ff, 0x1a1020, 1.1); g.add(hemi);
@@ -450,7 +485,7 @@ export function hallSet(ctx) {
     { const o = new THREE.Object3D(); holders.forEach((h, i) => { if (!scanners.includes(h)) return; o.position.copy(h.phone); o.rotation.set(-Math.PI / 2 + 0.85, h.seat.yaw, 0, 'YXZ'); o.scale.setScalar(mode === 'qr' ? 0 : 1); o.updateMatrix(); pScr.setMatrixAt(i, o.matrix); }); pScr.instanceMatrix.needsUpdate = true; }
     const nearC = students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0];
     const nearSet = new Set(students.map(x => [x, x.seat.p.distanceTo(nearC.seat.p)]).sort((a, b) => a[1] - b[1]).slice(0, 6).map(x => x[0]));
-    const farT = povTarget(); povG.visible = mode === 'far' || mode === 'quiz'; formT = mode === 'form' ? 1 : 0; pilotG.visible = mode === 'pilot' || mode === 'pilotTop'; pilotOn = mode === 'pilotTop' ? 1 : 0; if (formT) formG.visible = true; scanG.visible = mode === 'scan'; farMarks.visible = mode === 'far'; nearG.visible = mode === 'near'; lkG.visible = mode === 'links'; SG.visible = mode === 'social'; EG.visible = mode === 'end'; if (mode === 'end') { end0 = performance.now(); endTex.offset.x = 0; } if (mode === 'social') soc0 = performance.now(); else socReset();
+    const farT = povTarget(); povG.visible = mode === 'far' || mode === 'quiz'; formT = mode === 'form' ? 1 : 0; pilotG.visible = mode === 'pilot' || mode === 'pilotTop'; pilotOn = mode === 'pilotTop' ? 1 : 0; if (formT) formG.visible = true; scanG.visible = mode === 'scan'; farMarks.visible = mode === 'far'; nearG.visible = mode === 'near'; lkG.visible = mode === 'links'; SG.visible = mode === 'social'; EG.visible = mode === 'end'; { const was = flowOn; flowOn = mode === 'flow' ? 1 : 0; if (flowOn) { flow0 = performance.now(); flowOut = 0; flowRev.fill(Infinity); flowSig = ''; drawFlow(() => 0); scr.material.map = flowTex; scr.material.needsUpdate = true; } else if (was) flowOut = performance.now(); } if (mode === 'end') { end0 = performance.now(); endTex.offset.x = 0; } if (mode === 'social') soc0 = performance.now(); else socReset();
     scrTarget = mode === 'quiz' ? 0 : 0.5; scrT0 = 0;
     { const v = povViewer(); v.mesh.setMatrixAt(v.k, (mode === 'far' || mode === 'quiz') ? zero : v.mat); v.mesh.instanceMatrix.needsUpdate = true; }
     students.forEach(s => { const f = (mode === 'pair' && (s.seat === pairA || s.seat === pairB)) || (mode === 'near' && nearSet.has(s)) || (mode === 'links' && lkStu.includes(s)) || (mode === 'social' && socStu.includes(s)) || (mode === 'end' && s === endStu) || (mode === 'far' && s === farT) || (mode === 'scan' && s === pairA.student) || ((mode === 'pilot') && pilotSeats.has(s.seat)) ? 1 : 0; s.mesh.geometry.attributes.aFocus.setX(s.k, f); s.f = f; });
@@ -485,6 +520,11 @@ export function hallSet(ctx) {
       if (scanG.visible) { scanA += (1 - scanA) * 0.03; if (scanT0 < 0) scanT0 = t; const su = Math.min(1, Math.max(0, (t - scanT0 - 0.6) / 1.8)), se = su * su * (3 - 2 * su); scanG.userData.line.position.y = 0.11 - 0.22 * se; scanG.userData.mats.forEach(m => m.opacity = m.userData.o * Math.min(1, scanA * 1.6) * (m === scanG.userData.line.material ? Math.sin(Math.PI * su) : 1)); } else { scanA = 0; scanT0 = -1; }
       if (nearG.visible) { { const rt = performance.now() / 1000; bt.rotation.y = Math.sin(rt * 0.6) * 0.22; bt.rotation.z = Math.sin(rt * 0.45) * 0.04; bt.position.y = nC.seat.p.y + 2.6 + Math.sin(rt * 0.9) * 0.07; btLight.position.copy(bt.position); } nearLinks.forEach(m => m.material.uniforms.uTime.value = 0); }
       if (lkG.visible) { lkF += (lkT - lkF) * Math.min(1, dt * 6); lkClock = (performance.now() - lk0) / 1000; if (lkOff && performance.now() > lkOff) { lkT = 0; lkOff = 0; } lkMats.forEach((m, k) => m.opacity = Math.max(0, Math.min(1, (lkClock - 2.2 - k * 0.07) / 0.4)) * 0.6 * lkF); }
+      if (flowOn) { const t = (performance.now() - flow0) / 1000, k = Math.min(1, Math.max(0, (t - 1.0) / 0.6)); scr.material.color.setScalar(0.35 + 0.9 * k);
+        for (let i = 0; i < FLOW_N; i++) { const want = i <= flowStep; if (want && flowRev[i] === Infinity) flowRev[i] = Math.max(t, 1.6) + (t < 1.6 ? Math.min(i, 1) * 0.32 : 0); if (!want) flowRev[i] = Infinity; }
+        const al = i => { const v = Math.min(1, Math.max(0, (t - flowRev[i]) / 0.35)); return v * v * (3 - 2 * v); };
+        const sig = Array.from({ length: FLOW_N }, (_, i) => al(i).toFixed(2)).join(','); if (sig !== flowSig) { flowSig = sig; drawFlow(al); } }
+      else if (flowOut) { const u = Math.min(1, (performance.now() - flowOut) / 600); scr.material.color.setScalar(1.25 * (1 - u) + 0.35 * u); if (u >= 1) { flowOut = 0; scr.material.map = scrMap0; scr.material.color.setScalar(1); scr.material.needsUpdate = true; } }
       if (EG.visible) { const el = (performance.now() - end0) / 1000; endLight.intensity = 0.5; endTex.offset.x = el > 3.4 ? 0.5 : 0; }
       if (SG.visible) { const el = (performance.now() - soc0) / 1000;
         sphs.forEach(m => m.visible = false); socLinks.forEach(m => m.visible = false); rogueSph.visible = false; fail7.visible = false;
@@ -908,7 +948,7 @@ export function skylineSet(ctx) {
   const famLabs = [];
   fams.forEach(f => { const ts = towers.filter(t => t.f === f), a = ts.reduce((s, t) => s + t.a, 0) / ts.length;
     const sp = label(f, f === win.f ? '#2ff3e0' : '#9f8cff', 768, 128, 50); sp.position.set(Math.sin(a) * (R - 1.3), 0.3, -Math.cos(a) * (R - 1.3) + R - 2); sp.scale.multiplyScalar(0.95); g.add(sp); famLabs.push(sp); });
-  const ring = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.6, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.5, 2.2, 2.0), toneMapped: false, transparent: true, side: THREE.DoubleSide, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.set(win.x, 0.01, win.z); g.add(ring);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.6, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.5, 2.2, 2.0), toneMapped: false, transparent: true, side: THREE.DoubleSide, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.set(win.x, 0.01, win.z); ring.visible = false;
   const wl = new THREE.PointLight(0x2ff3e0, 5, 5); wl.position.set(win.x, win.h + 0.6, win.z + 0.8); g.add(wl);
   let focT = 0, focA = 0;
   return { group: g, anchors: { winTop: V(win.x, win.h, win.z) }, enter(p = {}) { focT = p.focus === 'win' ? 1 : 0; },
