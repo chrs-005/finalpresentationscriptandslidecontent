@@ -12,7 +12,7 @@ const pgrid = () => { const NB = ['3R2', '4R1', '4R3', '5R2'], cols = ['L3', 'L2
   for (let r = 2; r <= 6; r++) for (const c of cols) { if (c === 'A') { h += `<div class="pa">${r === 4 ? 'aisle' : ''}</div>`; continue; }
     const v = PV[r][c], id = r + c, nb = NB.includes(id) ? ' nb' : '';
     if (v === undefined) h += `<div class="pc nm">${id}</div>`;
-    else if (v === 'YOU') h += `<div class="pc you${nb}">YOU<small>broadcaster</small></div>`;
+    else if (v === 'YOU') h += `<div class="pc you${nb}">Broadcaster</div>`;
     else { const k = Math.max(0, Math.min(1, (v + 55) / 27)); h += `<div class="pc${nb}" style="background:rgba(47,243,224,${(0.06 + k * 0.6).toFixed(2)});box-shadow:0 0 ${Math.round(k * 30)}px rgba(47,243,224,${(k * 0.5).toFixed(2)})"><b>${v}</b>${id}</div>`; } }
   return h; };
 export const SLIDES = [
@@ -48,8 +48,8 @@ export const SLIDES = [
       <div class="callout"><p data-e>The process needs to be <b>parallelized</b>.</p></div>`,
   },
   {
-    id: 'parallel', layout: 'left', time: '0:45', set: 'hall', bloom: 0.42, bloomTh: 0.4, fog: 0.02, drift: 0.4, p: { focus: 'qr', dim: 0.4, qr: 1, rings: 0, arcs: 0 },
-    cam: a => ({ pos: V(-4.0, 4.1, 2.4), tgt: V(-2.5, 1.45, -7.0), fov: 51 }),
+    id: 'parallel', layout: 'left', time: '0:45', set: 'hall', bloom: 0.42, bloomTh: 0.4, fog: 0.02, drift: 0.12, p: { focus: 'qr', dim: 0.4, qr: 1, rings: 0, arcs: 0 },
+    cam: a => ({ pos: V(-5.1, 4.3, 3.2), tgt: V(-3.9, 1.45, -7.0), fov: 51 }),
     html: `
       <h2 data-e>Sign a sheet, tap your AUB ID, or scan a QR code</h2>
       <ul class="pts">${pt('y', '<b>Parallel:</b> the whole class at once')}${pt('n', '<b>Transferable:</b> a friend signs the sheet for you')}${pt('n', '<b>Transferable:</b> you can hand your AUB ID to a friend')}${pt('n', '<b>Transferable:</b> a photo of the QR gets forwarded')}</ul>`,
@@ -59,13 +59,13 @@ export const SLIDES = [
     cam: a => ({ pos: at(a.pair, -1.1, 0.55, -2.6), tgt: at(a.pair, 1.0, 0.05, 0), fov: 40 }),
     html: `
       <h2 data-e>“Are the seats around you occupied?”</h2>
-      <p class="lead" data-e>Prof. Bazzi’s EECE 331 attendance form</p>
-      <ol class="steps"><li><b>1</b><span data-e>Each student marks the seats <em>around them</em> that are occupied</span></li>
-      <li><b>2</b><span data-e>Every seat is checked by <em>several neighbours</em>: redundancy is key</span></li>
-      <li><b>3</b><span data-e>The answers combine into a map of filled seats</span></li>
+      <p class="lead" data-e>Prof. Bazzi’s EECE 331 form</p>
+      <ol class="steps"><li><b>1</b><span data-e>Mark the occupied seats <em>around you</em></span></li>
+      <li><b>2</b><span data-e>Each seat is checked by <em>several neighbours</em></span></li>
+      <li><b>3</b><span data-e>Answers combine into a seat map</span></li>
 </ol>
-      <ul class="pts">${pt('y', '<b>Non-transferable:</b> cheating would need a high degree of collaboration')}</ul>
-      <ul class="pts reveal">${pt('n', 'It shows a seat has <b>someone</b> in it, not <b>who</b> that someone is')}</ul>`,
+      <ul class="pts">${pt('y', '<b>Non-transferable:</b> cheating needs collusion')}</ul>
+      <ul class="pts reveal">${pt('n', 'Shows <b>someone</b> is there, not <b>who</b>')}</ul>`,
   },
   {
     id: 'biometrics', layout: 'right', time: '0:40', set: 'hall', fog: 0.09, drift: 0.02, bloom: 0.4, bloomTh: 0.45, p: { focus: 'scan', dim: 0.96, rings: 0, arcs: 0 },
@@ -128,10 +128,9 @@ export const SLIDES = [
     cam: a => ({ pos: at(a.pilotYou, -3.5, 8.8, 1.0), tgt: at(a.pilotYou, -3.5, 0, -0.35), fov: 46 }),
     html: `
       <h2 data-e>But one signal is a bad ruler</h2>
-      <p class="lead" data-e>Pilot: one phone broadcasts from 4R2, a laptop listens at 19 seats.</p>
-      <p class="note" data-e>Brighter = stronger · dashed = the 4 real neighbours</p>
-      <ul class="pts">${pt('y', 'The side neighbour was by far the loudest: <b>−28 dBm</b>')}${pt('n', 'The seat directly behind ranked <b>15th of 19</b>')}${pt('n', 'Seats across the aisle sounded as close as seats 1 m away')}</ul>
-      <div class="callout"><p data-e>One link can’t tell you who is close. <b>All links together might.</b></p></div>
+      <p class="lead" data-e>Pilot in a Bechtel classroom: one phone broadcasts, a laptop listens at 19 seats.</p>
+      <ul class="pts">${pt('y', 'The side neighbour was by far the loudest: <b style="white-space:nowrap">−28 dBm</b>')}${pt('n', 'The seat directly behind ranked <b>15th of 19</b>')}${pt('n', 'Seats across the aisle sounded as close as seats 1 m away')}</ul>
+      <div class="callout"><p data-e>One reading can’t tell you who is close. <b>All readings together might.</b></p></div>
       <div class="pgrid"><div class="pfront">FRONT</div>${pgrid()}</div>`,
   },
   {
@@ -146,8 +145,8 @@ export const SLIDES = [
       `,
   },
   {
-    id: 'classtest', layout: 'left', time: '1:00', set: 'hall', fog: 0.015, drift: 0.2, p: { dim: 0.15, rings: 0, arcs: 0 },
-    cam: a => ({ pos: V(5.5, 8.5, 9.5), tgt: V(-2.5, 0.2, -3.5), fov: 46 }),
+    id: 'classtest', layout: 'left', time: '1:00', set: 'hall', fog: 0.015, drift: 0, p: { dim: 0.15, rings: 0, arcs: 0 },
+    cam: a => ({ pos: V(3.0, 6.5, 6.5), tgt: V(-6.3, 0.0, -1.0), fov: 50 }),
     html: `
       <h2 data-e>We tested it in a real class</h2>
       <ul class="pts">${pt('a', 'ALH lecture hall, Prof. Bazzi’s class')}${pt('a', 'Phones advertise their seat code (<code>ATT_B3</code>)')}${pt('a', 'Each phone records everyone it hears for 10 s')}${pt('a', 'True seats used <b>only to grade</b>, never as input')}</ul>
