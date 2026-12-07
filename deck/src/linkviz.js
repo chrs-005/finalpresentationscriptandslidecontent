@@ -4,6 +4,7 @@
 // 3 R folds into the reconstructed layout   4 proximity set
 import fMain from './fonts/KaTeX_Main-Regular.woff2';
 import fMath from './fonts/KaTeX_Math-Italic.woff2';
+import fMainB from './fonts/KaTeX_Main-Bold.woff2';
 
 const W = 620, H = 540, CW = 72, CH = 54, MX = 120, MY = 104;
 const cell = (i, j) => [MX + (j + 0.5) * CW, MY + (i + 0.5) * CH];
@@ -34,7 +35,7 @@ export function initLinkViz(slideId = 'matrix') {
 
   const st = document.createElement('style');
   st.textContent = `
-@font-face{font-family:KMain;src:url(${fMain}) format('woff2')}@font-face{font-family:KMath;src:url(${fMath}) format('woff2')}
+@font-face{font-family:KMain;src:url(${fMain}) format('woff2')}@font-face{font-family:KMath;src:url(${fMath}) format('woff2')}@font-face{font-family:KMainB;src:url(${fMainB}) format('woff2')}
 .lv{position:absolute;right:4%;top:50%;width:${W}px;height:${H}px;transform-origin:100% 50%;pointer-events:none}
 .lv .bg{position:absolute;inset:0;border-radius:18px;background:rgba(8,10,26,.78);border:1px solid rgba(120,140,255,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:opacity .7s ease;transition-delay:var(--dl,0s)}
 .lv svg{position:absolute;inset:0;overflow:visible}

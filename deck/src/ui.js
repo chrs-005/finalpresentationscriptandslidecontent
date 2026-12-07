@@ -64,6 +64,33 @@ export function initUI({ slides, onGo }) {
   addEventListener('resize', () => placeBrand(false));
 
   let i = 0, editing = false, photoMode = false, hidden = false;
+  let secKey = null;
+  const secHTML = t => { const m = t.match(/^(\d+)\s*·\s*(.*)$/); return m ? `<b>${+m[1]}</b><span>${m[2].replace(/&(?!amp;)/g, '&amp;')}</span>` : ''; };
+  const setSec = (t, prevI) => {
+    if (t === secKey) return; const old = secKey; secKey = t;
+    const fromOutline = prevI !== undefined && slides[prevI] && slides[prevI].id === 'outline' && t;
+    const cur = sec.querySelector('.si');
+    const nx = document.createElement('div'); nx.className = 'si'; nx.innerHTML = secHTML(t);
+    if (!t) { if (cur) { cur.classList.add('out'); setTimeout(() => cur.remove(), 600); } sec.classList.remove('on'); return; }
+    sec.classList.add('on');
+    if (fromOutline) {
+      const n = +t.match(/^(\d+)/)[1], li = layer.querySelector(`.s-outline .outl li:nth-child(${n})`);
+      if (cur) cur.remove(); nx.style.transition = 'none'; nx.style.opacity = 0; sec.appendChild(nx); sec.style.transition = 'none'; sec.classList.add('on'); void sec.offsetWidth; sec.style.transition = '';
+      if (li) { const r0 = li.getBoundingClientRect(), r1 = nx.getBoundingClientRect();
+        const fl = document.createElement('div'); fl.className = 'secfly outl'; fl.innerHTML = `<li>${li.innerHTML.replace(/ data-e(="")?/g, '')}</li>`; document.body.appendChild(fl);
+        const L = fl.firstChild; li.style.visibility = 'hidden'; Object.assign(fl.style, { left: r0.left + 'px', top: r0.top + 'px', width: r0.width + 'px', height: r0.height + 'px' });
+        const a0 = li.querySelector('span').getBoundingClientRect(), a1 = nx.querySelector('span').getBoundingClientRect();
+        const s = a1.height / a0.height, tx = a1.left - r0.left - s * (a0.left - r0.left), ty = a1.top - r0.top - s * (a0.top - r0.top);
+        requestAnimationFrame(() => requestAnimationFrame(() => { fl.classList.add('go'); fl.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`; }));
+        let done = false; const fin = () => { if (done) return; done = true; nx.style.transition = 'none'; nx.style.opacity = 1; void nx.offsetWidth; fl.remove(); li.style.visibility = ''; requestAnimationFrame(() => { nx.style.cssText = ''; }); };
+        fl.addEventListener('transitionend', e => { if (e.propertyName === 'transform') fin(); }); setTimeout(fin, 2500);
+      } else nx.style.cssText = '';
+      return;
+    }
+    if (!cur) { sec.appendChild(nx); return; }
+    nx.classList.add('pre'); sec.appendChild(nx); void nx.offsetWidth;
+    cur.classList.add('out'); nx.classList.remove('pre'); setTimeout(() => cur.remove(), 700);
+  };
   const show = () => {
     layer.querySelectorAll('.slide').forEach(e => e.classList.toggle('on', +e.dataset.i === i));
     prog.style.width = `${((i + 1) / slides.length) * 100}%`;
@@ -72,7 +99,8 @@ export function initUI({ slides, onGo }) {
     history.replaceState(null, '', '#' + slides[i].id);
     num.querySelector('.by').textContent = slides[i].by || ''; num.classList.toggle('noby', !slides[i].by);
     { const n = i + 1; setDigit(0, Math.floor(n / 10) % 10); setDigit(1, n % 10); }
-    { const t = slides[i].sec || '', m = t.match(/^(\d+)\s*·\s*(.*)$/); sec.innerHTML = m ? `<b>${m[1]}</b><span>${m[2].replace(/&/g, '&amp;')}</span>` : ''; } sec.classList.toggle('on', !!slides[i].sec);
+    setSec(slides[i].sec || '', show.prevI);
+    show.prevI = i;
     requestAnimationFrame(() => placeBrand(show.ran)); show.ran = true;
   };
   const morph = (a, b) => {
