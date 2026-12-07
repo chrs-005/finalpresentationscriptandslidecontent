@@ -105,29 +105,18 @@ Open questions are marked **⚠ TODO**.
 
 **On screen**
 - Social identity: classmates recognize classmates
-- Specifications: the protocol must be
+- Specifications & constraints: the protocol must be
   - ✓ **Parallel:** whole class at once, results **≤ 60 s**
   - ✓ **Non-transferable:** a phone or login alone never counts
   - ✓ **Non-invasive:** no biometrics, temporary IDs only
-  - ✓ **Non-disruptive:** silent taps, **≤ 2** short photo batches each
+  - ✓ **Non-disruptive:** no standing, speaking or gestures
   - ✓ **Any seating:** no seat map or room layout
-- Targets: **≥ 95%** true accepts · **≤ 1%** false accepts · **≥ 90%** usable witnesses (from the midterm report's requirement table, F1–P2)
+- Targets: **≥ 95%** of present students verified · **≤ 1%** of absent students verified (midterm report requirement P2)
 
 **Script**
 > "So we rely on social identity: the people around you know who you are. We set ourselves five rules. The protocol must be parallel, non-transferable, non-invasive, non-disruptive, and work with any seating."
 
 **Visual:** continues from slide 6's lecture hall: the classmates around the scanned student stay seated; links draw between neighbours, then a ✓ pops above each one (classmates vouch for each other).
-
----
-
-## 7b · Constraints & standards (0:50)
-
-**On screen** (three columns, no graphics)
-- **Technical:** ordinary phones only (no beacons/anchors) · iOS/Android limit background Bluetooth scanning · phones differ by about ±5 dB · capped questions per student per session
-- **Non-technical:** privacy (data only for that session; photos only to assigned reviewers) · consent (students upload their own photo) · fairness ("not seen" ≠ absent; no phone or blocked view → instructor review) · social (no honest-majority assumption; cliques and collusion tested)
-- **Standards:** Bluetooth Core Specification [9] · RFC 9110 [10] (HTTP over TLS) · Lebanese Law 81/2018 [11] (electronic transactions and personal data)
-
-**⚠ TODO:** confirm Law 81/2018 is the right data-protection reference with the advisor.
 
 ---
 
@@ -138,6 +127,7 @@ Open questions are marked **⚠ TODO**.
 **On screen**
 - Each idea we tried broke a requirement
 - A table: each idea × the 5 rules from slide 7 (Parallel, Non-transferable, Non-invasive, Non-disruptive, Any seating), ✗ where it breaks
+  - Computer vision with classroom cameras → ✗ Non-invasive (face recognition on camera feeds)
   - Raise a hand, a partner reads your number → ✗ Non-disruptive (interrupts the lecture)
   - Live gestures or visual codes → ✗ Non-transferable, ✗ Non-disruptive (a code can be relayed)
   - Name who sits near you → ✗ Any seating (you don't know neighbours' names in a big class)
@@ -309,7 +299,8 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 **On screen**
 - **93%** · Witness quality
 - of the 5 classmates who get your picture are among your nearest
-- **Metric:** a pick counts if it sits at most **1 m farther from you** than your 5 closest classmates (≈ two seats)
+- **Metric:** a pick counts if it sits **within 1 m** of your actual 5 closest classmates (≈ two seats)
+- *If asked (precise definition):* for each student, a pick is good if its true distance ≤ (true distance to their 5th-closest classmate) + 1 m. 93% = the share of good picks among each student's 5, averaged over all students. It is not "all 5 correct for every student".
 
 **Script**
 > "We don't ask whether a witness is close in absolute terms. We ask whether they're nearly as close as the best witnesses that student could have had. If you sit alone, nobody is close, so we don't punish the algorithm for that. With offsets modelled, 93% of the witnesses we pick qualify."
@@ -323,19 +314,15 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 19 · Related work (1:15)
+## 19 · What exists, and what we add (1:15)
 
-**⚠ TODO:** check whether the template or rubric requires a literature slide. If it doesn't, move this slide to Q&A backup.
-
-**On screen:** a table.
-
-| Work | Verifies the person | Non-disruptive | Anchor-free phone map | Per-phone offsets |
-|---|---|---|---|---|
-| Device location proofs: APPLAUS, LINK, ProLoc | ✗ | ✓ | ✗ | ✗ |
-| In-person meetups: Encointer, pseudonym parties | ✓ | ✗ | ✗ | ✗ |
-| Social authentication: trustees recognize you (Schechter) | ✓ | ✗ | ✗ | ✗ |
-| Phone network localization: Virtual Compass, Clark et al. 2020 | ✗ | ✓ | ✓ | ✗ |
-| **This project** | ✓ | ✓ | ✓ | ✓ |
+**On screen** (table: verifies the person · non-disruptive · anchor-free phone map · per-phone offsets)
+- Device location proofs: APPLAUS [1], Khan et al. [2], LINK [3], ProLoc [4] → ✗ ✓ ✗ ✗
+- In-person proof of personhood: Encointer [5], pseudonym parties [6] → ✓ ✗ ✗ ✗
+- Social authentication: trustees recognize you [7]; photo version broken by face recognition [8] → ✓ ✗ ✗ ✗
+- Phone network localization: Virtual Compass [9], Clark et al. [10] → ✗ ✓ ✓ ✗
+- RSS localization with unknown transmit power [11] → ✗ ✓ ✗ (needs anchors) · transmit offset only
+- **This project** → ✓ ✓ ✓ ✓
 
 **Script**
 > "Device proofs verify phones, not people. Meetup and social-authentication protocols verify people, but they need deliberate interaction. The closest localization work, Clark et al. 2020, maps phones from Bluetooth without anchors, but it averages the two directions of each link and doesn't model each phone's own offsets. We didn't find any work that combines all four."
@@ -372,9 +359,7 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 **On screen**
 - Making the quiz hard to cheat
-- **Decoys, announced:** some photos are of students known to be absent. Everyone knows decoys exist, so saying "yes" to everyone gets you caught.
-- **Clique detection:** learn who always sits together and vouches for each other, and ask independent classmates instead of friends.
-- **Adaptive questions:** each round targets the students we are least sure about, and picks reviewers with a different view (Bayesian allocation).
+- Three cards, titles only (explain orally): **Decoys, announced** · **Clique detection** · **Adaptive questions**
 
 **Script**
 > "Bluetooth tells us who to ask. The next question is how to stop people from gaming the quiz. We brainstormed three ideas. First, decoys: some photos are of students we know are absent, and we tell everyone decoys exist, so saying yes to everyone is a losing strategy. Second, clique detection: over time we learn who always sits together and vouches for each other, and we ask independent classmates instead. Third, adaptive questioning: each round focuses on the students we're least sure about and picks reviewers with a different vantage point, using Bayesian task allocation. These are designed, not yet built; the algorithms and testing are next semester's work."
