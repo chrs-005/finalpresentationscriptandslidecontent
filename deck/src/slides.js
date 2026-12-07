@@ -99,7 +99,7 @@ export const SLIDES = [
       <h2 data-e>Each idea we tried broke a requirement</h2>
       <table class="vt"><tr><th data-e>Idea</th><th data-e>Parallel</th><th data-e>Non-transferable</th><th data-e>Non-invasive</th><th data-e>Non-disruptive</th><th data-e>Any seating</th><th data-e>Why it fails</th></tr>
       ${[['Computer vision with classroom cameras', 'yynyy', 'Face recognition on camera feeds is invasive'],
-         ['Raise a hand, a partner reads your number', 'yyyny', 'Interrupts the lecture'],
+         ['Solve a puzzle with your neighbours', 'ynyny', 'Pieces can be texted to a friend; it distracts from class'],
          ['Live gestures or visual codes', 'ynyny', 'Disruptive, and a code can be relayed to a friend'],
          ['Name who sits near you', 'yyyyn', 'In a big class you don’t know your neighbours’ names'],
          ['Pairs confirm each other', 'ynyyy', 'Two friends cover for each other']]
@@ -137,9 +137,9 @@ export const SLIDES = [
     id: 'pilot', sec: '04 · Proposed methodology', by: 'Joey', layout: 'left', time: '1:15', set: 'hall', fog: 0.02, drift: 0.05, bloom: 0.2, bloomTh: 0.7, p: { focus: 'none', dim: 0.97, spot: 0, rings: 0, arcs: 0 },
     cam: a => ({ pos: at(a.pilotYou, -3.5, 8.8, 1.0), tgt: at(a.pilotYou, -3.5, 0, -0.35), fov: 46 }),
     html: `
-      <h2 data-e>But one signal is a bad ruler</h2>
       <p class="lead" data-e>Pilot in a Bechtel classroom: one phone broadcasts, a laptop listens at 19 seats.</p>
       <ul class="pts">${pt('y', 'The side neighbour was by far the loudest: <b style="white-space:nowrap">−28 dBm</b>')}${pt('n', 'The seat directly behind ranked <b>15th of 19</b>')}${pt('n', 'Seats across the aisle sounded as close as seats 1 m away')}</ul>
+      <p class="concl" data-e>→ One signal is a bad ruler</p>
       <div class="pgrid"><div class="pfront">FRONT</div>${pgrid()}</div>`,
   },
   {

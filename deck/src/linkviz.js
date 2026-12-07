@@ -92,9 +92,9 @@ export function initLinkViz(slideId = 'matrix') {
   const bh = N * CH + 14, bx0 = MX - 8, bx1 = MX + N * CW + 8, by = MY - 7;
   const brk = d => S('path', { d, fill: 'none', stroke: '#e8ecff', 'stroke-width': 1.6, 'stroke-dasharray': 400, 'stroke-dashoffset': 400, opacity: 0 });
   const bL = brk(`M${bx0 + 9},${by} H${bx0} V${by + bh} H${bx0 + 9}`), bR = brk(`M${bx1 - 9},${by} H${bx1} V${by + bh} H${bx1 - 9}`);
-  const eqR = D('big', 'R<span> =</span>');
+  const eqR = D('big', 'M<span> =</span>');
   const colL = Array.from({ length: N }, (_, j) => D('lab', `p<sub>${j + 1}</sub>`));
-  const capM = D('cap', '<i>R</i><sub><i>ij</i></sub> = signal of <i>p</i><sub><i>j</i></sub> heard by <i>p</i><sub><i>i</i></sub> (dBm)');
+  const capM = D('cap', '<i>M</i><sub><i>ij</i></sub> = signal of <i>p</i><sub><i>j</i></sub> heard by <i>p</i><sub><i>i</i></sub> (dBm)');
   const edges = PAIRS.map(([i, j]) => { const L = dist(Q[i], Q[j]); return EDGE.has(`${i}-${j}`) ? S('line', { x1: Q[i][0], y1: Q[i][1], x2: Q[j][0], y2: Q[j][1], stroke: '#2ff3e0', 'stroke-width': 2, 'stroke-dasharray': L, 'stroke-dashoffset': L, opacity: 0 }) : null; });
   const ghost = T.map(p => S('circle', { cx: p[0], cy: p[1], r: 19, fill: 'none', stroke: 'rgba(200,210,255,.35)', 'stroke-dasharray': '3 4', opacity: 0 }));
   const asks = NEAR.map(j => S('line', { x1: Q[YOU][0], y1: Q[YOU][1], x2: Q[j][0], y2: Q[j][1], stroke: '#b9a2ff', 'stroke-width': 2, 'stroke-dasharray': '5 6', opacity: 0 }));
