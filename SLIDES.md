@@ -105,7 +105,7 @@ Open questions are marked **⚠ TODO**.
 
 **On screen**
 - Social identity: classmates recognize classmates
-- Specifications & constraints: the protocol must be
+- Specifications: the protocol must be
   - ✓ **Parallel:** whole class at once, results **≤ 60 s**
   - ✓ **Non-transferable:** a phone or login alone never counts
   - ✓ **Non-invasive:** no biometrics, temporary IDs only
@@ -186,6 +186,27 @@ Open questions are marked **⚠ TODO**.
 
 ---
 
+## 11b · How one session works (1:00)
+
+*Each box appears on click.*
+
+**Visual:** the camera turns to the lecture-hall projection screen; the flowchart fades in on it (no text panel).
+
+**On screen (flowchart, builds box by box like a projected slide; fades out when leaving)**
+- *Start of semester:* everyone uploads a photo
+- ① Open the app (start of class) → ② Phones hear each other (a short Bluetooth recording) → ③ Find who sits near you (on the server; slide 15 explains how)
+- ④ Neighbours get your photo ("Do you see this person?") → ⑤ They answer: Yes · Not seen · Unsure → **m ≥ 3 and Y ≥ 2 ?** (m = reviewers, Y = Yes answers)
+  - Yes → **Present ✓** (verified by classmates)
+  - Not yet → another round, aimed at uncertain students → back to ④ (the report caps it at two rounds; say it orally if asked)
+  - Still unclear at the end → **Instructor review** (never "absent" automatically)
+
+**Source check:** decision rule, answer options, round cap and instructor review all match the midterm report (F3, F4, C8) and PROJECT_CONTEXT §4 ("Verified ⇔ m ≥ 3 ∧ Y ≥ 2 ∧ credibility check; otherwise pending → instructor review"). The credibility/diversity check is not shown on the slide; mention it if asked.
+
+**Script**
+> "Here's one full session. At the start of the semester, every student uploads a photo. In class, they open the app; phones advertise and scan over Bluetooth and upload what they hear. We reconstruct relative positions and get each student's proximity set. Then each student gets photos of their neighbours and answers yes, not seen, or unsure. If there are enough answers, you're marked present. If not, another round asks again, aimed at uncertain students, and anything still unclear goes to the instructor, never straight to absent."
+
+---
+
 ## 12 · The catch: one Bluetooth signal is a bad ruler (1:15)
 
 **On screen**
@@ -220,6 +241,17 @@ Open questions are marked **⚠ TODO**.
 3. The matrix folds into the reconstructed class layout: estimated positions (dashed = true seat), edges to each phone's loudest neighbours.
 4. Proximity set: p₅ (violet) and its 3 closest classmates are highlighted: "ask p₂, p₃, p₆ about p₅". The step on the left lights up with each click.
 
+
+---
+
+## 13b · Constraints: what limits the design (1:00)
+
+**On screen**
+- Technical: ordinary phones only (no beacons, cameras or extra hardware) · BLE is noisy (phones differ more than distances do) · the OS limits us (a locked iPhone stops advertising, so the app stays open) · phones can lie (signal strengths can be faked, so Bluetooth only picks who gets asked, never proof)
+- Non-technical: honest majority (most classmates must answer truthfully) · no phone, no penalty (a student without a working phone can't be marked absent) · data protection law (photos and readings fall under Lebanese Law No. 81/2018 [12]: purpose, retention and access must be defined)
+
+**Script**
+> "A few things limit the design. Technically: we only use ordinary phones, no beacons or cameras. Bluetooth is noisy; differences between phones are bigger than differences in distance. The operating system limits us too: a locked iPhone stops advertising, so the app has to stay open while we measure. And a phone could report fake signal strengths, which is why Bluetooth only decides who gets asked; it never counts as proof. On the non-technical side: the system needs most classmates to answer honestly. A student without a working phone can never be marked absent because of it. And students' photos and signal readings are personal data under Lebanese Law 81 of 2018, so purpose, retention and access have to be defined."
 
 ---
 
@@ -315,15 +347,14 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 19 · What exists, and what we add (1:15)
+## 19 · Where the work sits (1:15)
 
-**On screen** (table: verifies the person · non-disruptive · anchor-free phone map · per-phone offsets)
-- Device location proofs: APPLAUS [1], Khan et al. [2], LINK [3], ProLoc [4] → ✗ ✓ ✗ ✗
-- In-person proof of personhood: Encointer [5], pseudonym parties [6] → ✓ ✗ ✗ ✗
-- Social authentication: trustees recognize you [7]; photo version broken by face recognition [8] → ✓ ✗ ✗ ✗
-- Phone network localization: Virtual Compass [9], Clark et al. [10] → ✗ ✓ ✓ ✗
-- RSS localization with unknown transmit power [11] → ✗ ✓ ✗ (needs anchors) · transmit offset only
-- **This project** → ✓ ✓ ✓ ✓
+**On screen** (2×2 quadrant chart)
+- x axis: verifies the device → verifies the person; y axis: needs hardware or effort → silent, ordinary phones
+- Top-left: Phone network localization (Virtual Compass [9], Clark et al. [10]); Device location proofs (APPLAUS [1], Khan et al. [2], LINK [3], ProLoc [4])
+- Bottom-left: RSS localization, unknown transmit power, needs fixed anchors [11]
+- Bottom-right: Social authentication [7, 8]; Biometrics (cameras, face scans); In-person proof of personhood (Encointer [5], pseudonym parties [6])
+- Top-right (highlighted): **This project**, classmates + Bluetooth
 
 **Script**
 > "Device proofs verify phones, not people. Meetup and social-authentication protocols verify people, but they need deliberate interaction. The closest localization work, Clark et al. 2020, maps phones from Bluetooth without anchors, but it averages the two directions of each link and doesn't model each phone's own offsets. We didn't find any work that combines all four."
