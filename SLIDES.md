@@ -74,12 +74,12 @@ Open questions are marked **⚠ TODO**.
 ## 5 · Where it started (1:00)
 
 **On screen** (click reveals the last line)
-- "Are the seats around you occupied?" · Prof. Bazzi's EECE 331 attendance form
-1. Each student marks the seats **around them** that are occupied
-2. Every seat is checked by **several neighbours**: redundancy is key
-3. The answers combine into a map of filled seats
-- ✓ **Non-transferable:** cheating would need a high degree of collaboration
-- *(click)* ✗ It shows a seat has **someone** in it, not **who** that someone is
+- "Are the seats around you occupied?" · Prof. Bazzi's EECE 331 form
+1. Mark the occupied seats **around you**
+2. Each seat is checked by **several neighbours**
+3. Answers combine into a seat map
+- ✓ **Non-transferable:** cheating needs collusion
+- *(click)* ✗ Shows **someone** is there, not **who**
 
 **Script**
 > "Prof. Bazzi's form had a great property: redundancy. Every seat was reported by several neighbours, so the class checked itself. But it only showed that a seat was taken, not who was sitting there. That's the gap we set out to close."
@@ -187,15 +187,14 @@ Open questions are marked **⚠ TODO**.
 ## 12 · The catch: one Bluetooth signal is a bad ruler (1:15)
 
 **On screen**
-- Pilot: one phone broadcasts from 4R2, a laptop listens at 19 seats
-- Brighter = stronger · dashed = the 4 real neighbours
+- Pilot in a Bechtel classroom: one phone broadcasts, a laptop listens at 19 seats
 - ✓ The side neighbour was by far the loudest
 - ✗ The seat directly behind ranked **15th of 19**
 - ✗ Seats across the aisle sounded as close as seats 1 m away
-- One link can't tell you who is close. **All links together might.**
+- One reading can't tell you who is close. **All readings together might.**
 
 **Script**
-> "Bluetooth only picks who gets asked; it's never the proof. But is it even good at that? In our pilot, one phone broadcast while we measured from 19 seats. The side neighbour stood out, but the person right behind ranked 15th, and the signal jumped around even when nothing moved. One link on its own is unreliable. Every phone hears every other phone, though, so maybe all the links together can rebuild the map."
+> "Bluetooth only picks who gets asked; it's never the proof. But is it even good at that? In our pilot, one phone broadcast while we measured from 19 seats. The side neighbour stood out, but the person right behind ranked 15th, and the signal jumped around even when nothing moved. One reading on its own is unreliable. Every phone hears every other phone, though, so maybe all the readings together can rebuild the map."
 
 **Visual:** 2D seat grid on the right (restyled pilot heatmap): each measured seat is a tile with its dBm value, brighter = stronger; the 4 real neighbours dashed; YOU in violet. Dimmed hall behind.
 
