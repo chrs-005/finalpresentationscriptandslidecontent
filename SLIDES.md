@@ -128,7 +128,7 @@ Open questions are marked **⚠ TODO**.
 - Each idea we tried broke a requirement
 - A table: each idea × the 5 rules from slide 7 (Parallel, Non-transferable, Non-invasive, Non-disruptive, Any seating), ✗ where it breaks
   - Computer vision with classroom cameras → ✗ Non-invasive (face recognition on camera feeds)
-  - Raise a hand, a partner reads your number → ✗ Non-disruptive (interrupts the lecture)
+  - Solve a puzzle with your neighbours → ✗ Non-transferable, ✗ Non-disruptive (pieces can be texted to a friend; solving it distracts from the lecture)
   - Live gestures or visual codes → ✗ Non-transferable, ✗ Non-disruptive (a code can be relayed)
   - Name who sits near you → ✗ Any seating (you don't know neighbours' names in a big class)
   - Pairs confirm each other → ✗ Non-transferable (friends cover for each other)
@@ -193,6 +193,7 @@ Open questions are marked **⚠ TODO**.
 - ✓ The side neighbour was by far the loudest
 - ✗ The seat directly behind ranked **15th of 19**
 - ✗ Seats across the aisle sounded as close as seats 1 m away
+- **Conclusion (bottom, large):** → One signal is a bad ruler
 
 **Script**
 > "Bluetooth only picks who gets asked; it's never the proof. But is it even good at that? In our pilot, one phone broadcast while we measured from 19 seats. The side neighbour stood out, but the person right behind ranked 15th, and the signal jumped around even when nothing moved. One reading on its own is unreliable. Every phone hears every other phone, though, so maybe all the readings together can rebuild the map."
