@@ -77,9 +77,9 @@ Open questions are marked **⚠ TODO**.
 - "Are the seats around you occupied?" · Prof. Bazzi's EECE 331 form
 1. Mark the occupied seats **around you**
 2. Each seat is checked by **several neighbours**
-3. Answers combine into a seat map
+3. **Redundancy:** answers combine into a seat map
 - ✓ **Non-transferable:** cheating needs collusion
-- *(click)* ✗ Shows **someone** is there, not **who**
+- *(click)* ✗ Proves **presence**, not **identity**
 
 **Script**
 > "Prof. Bazzi's form had a great property: redundancy. Every seat was reported by several neighbours, so the class checked itself. But it only showed that a seat was taken, not who was sitting there. That's the gap we set out to close."
@@ -115,7 +115,7 @@ Open questions are marked **⚠ TODO**.
 **Script**
 > "So we rely on social identity: the people around you know who you are. We set ourselves five rules. The protocol must be parallel, non-transferable, non-invasive, non-disruptive, and work with any seating."
 
-**Visual:** continues from slide 6's lecture hall: the hall fades to black, the 17 students nearest the scanned student lift out of their seats and glide up into bubbles that form a network; then a red outsider appears with a red link.
+**Visual:** continues from slide 6's lecture hall: the hall fades to black, the 17 students nearest the scanned student quickly lift out of their seats into bubbles that form a network of links. No outsider.
 
 ---
 
@@ -124,13 +124,13 @@ Open questions are marked **⚠ TODO**.
 **⚠ TODO (everyone):** add any variations that are missing.
 
 **On screen**
-- Each idea we tried broke a rule
+- Each idea we tried broke a requirement
 - A table: each idea × the 5 rules from slide 7 (Parallel, Non-transferable, Non-invasive, Non-disruptive, Any seating), ✗ where it breaks
   - Raise a hand, a partner reads your number → ✗ Non-disruptive (interrupts the lecture)
   - Live gestures or visual codes → ✗ Non-transferable, ✗ Non-disruptive (a code can be relayed)
   - Name who sits near you → ✗ Any seating (you don't know neighbours' names in a big class)
-  - Mutual check: A confirms B, B confirms A → ✗ Non-transferable (friends cover for each other)
-  - Photo quiz + Bluetooth (ours) → all ✓ (classmates vouch for you; Bluetooth picks who gets asked)
+  - Pairs confirm each other → ✗ Non-transferable (friends cover for each other)
+  - Our solution → all ✓
 
 **Script**
 > "We went through many protocols, and each broke one of our rules. Raising hands or gestures disrupts the lecture, and a code can be passed to a friend. Naming your neighbours fails because in a big class you don't know names. Letting two students confirm each other lets friends cover for each other. Only one design passes all five."
@@ -191,7 +191,6 @@ Open questions are marked **⚠ TODO**.
 - ✓ The side neighbour was by far the loudest
 - ✗ The seat directly behind ranked **15th of 19**
 - ✗ Seats across the aisle sounded as close as seats 1 m away
-- One reading can't tell you who is close. **All readings together might.**
 
 **Script**
 > "Bluetooth only picks who gets asked; it's never the proof. But is it even good at that? In our pilot, one phone broadcast while we measured from 19 seats. The side neighbour stood out, but the person right behind ranked 15th, and the signal jumped around even when nothing moved. One reading on its own is unreliable. Every phone hears every other phone, though, so maybe all the readings together can rebuild the map."
@@ -227,13 +226,12 @@ Open questions are marked **⚠ TODO**.
 - → ALH lecture hall, Prof. Bazzi's class
 - → Phones advertise their seat code (`ATT_B3`)
 - → Each phone records everyone it hears for 10 s
-- → True seats used **only to grade**, never as input
-- **35** phones that listened · **1,165** directed readings · **0** anchors or room layout
+- **35** phones that listened · **1,165** directed readings
 
 **Script**
 > "In Prof. Bazzi's class, every student's phone advertised its seat code using LightBlue or nRF Connect and recorded everyone it heard with BLE Sniffer. That gave us 1,165 readings of who heard whom and how loudly. The true seats were used only to check our answers, never as input."
 
-**Visual:** the same 3D lecture hall, seen from the back toward the stage, all students lit.
+**Visual:** the same 3D lecture hall, seen from the front (continuing from slide 13), pulled back to show the whole class on the right.
 
 **⚠ TODO:** confirm the exact test date and the number of usable listener files (35?).
 
@@ -250,7 +248,7 @@ Open questions are marked **⚠ TODO**.
 **Script**
 > "When we looked at the data, the first surprise was the phones themselves. Average loudness differs by about five decibels from phone to phone, even at the same distance. That's big: at our path-loss rate, five decibels alone makes a phone look about twice as close or twice as far. More than half of all the variation comes from the phones, not from distance. A loud phone looks close to everyone. So each phone has its own transmit and receive offset, and our model has to include them."
 
-**Visual:** the phone in its glass cube sends out expanding signal rings in its own plane. On the next slide the rings fade as the large dome grows around the same phone.
+**Visual:** the real class data: mean RSSI vs true distance for all 1,165 readings (log scale) with the log-distance fit line; readings at the same distance spread over ~30 dB. Stats and points on the right.
 
 ---
 
@@ -269,6 +267,8 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 **Script**
 > "So each reading is a distance effect, plus how loud the sender is, plus how sensitive the listener is, plus noise. Only relative positions matter, so we normalize the map to a unit square."
+
+**Visual:** no 3D graphics; the equation full width in LaTeX-style type, with a 3×2 legend below and the goal line.
 
 ---
 
@@ -295,9 +295,8 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 **On screen**
 - **93%** · Witness quality
-- of the 5 classmates we ask about you are among your nearest
-- **A pick counts** if it sits at most **1 m farther from you** than your 5th-closest classmate (≈ two seats)
-- Strict, no tolerance: your 5 nearest found in our top 7: MLE **76%** vs 65% and 62%.
+- of the 5 classmates who get your picture are among your nearest
+- **Metric:** a pick counts if it sits at most **1 m farther from you** than your 5 closest classmates (≈ two seats)
 
 **Script**
 > "We don't ask whether a witness is close in absolute terms. We ask whether they're nearly as close as the best witnesses that student could have had. If you sit alone, nobody is close, so we don't punish the algorithm for that. With offsets modelled, 93% of the witnesses we pick qualify."
@@ -335,19 +334,24 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 20 · What limits us now (1:30)
+## 20 · How to get higher accuracy (1:30)
 
 **On screen**
-- The data, not the algorithm
-- ✗ Simulation at our noise level: no algorithm does much better. We're near the ceiling.
-- → **Offsets don't change over time:** longer recordings average the noise away
-- → **30 s calibration** per phone removes the offsets directly
-- → **Massive redundancy:** 1,165 readings for ~160 unknowns
+- How to get higher accuracy
+- Chart: witness quality vs recording time per phone. Measured (solid): 2.5 s 82%, 5 s 88%, 10 s 93%. Projected (dashed): 30 s 96.8%, 1 min 98.0%, 2 min 98.8%.
+- ✓ Conducted a follow-up test with **6 phones**
+- → Recorded from **2.5 s up to 2 min** to see how each phone's offset settles
+- → Offset variability drops from **4.5 dB** to **0.7 dB**
+- → Fed into the class data to **project accuracy** for longer windows
 
 **Script**
-> "Our diagnostics say the data limits us now, not the algorithm. The good news: the offsets are fixed properties of each phone, so recording longer or repeating the session averages the noise while the offsets stay put. A short calibration per phone could remove them entirely. And we have far more readings than unknowns."
+> "How do we push accuracy higher? We conducted a follow-up test with six phones and recorded them from 2.5 seconds up to two minutes, to see how each phone's offset settles over time. The offset variability drops from 4.5 dB to 0.7 dB. Feeding that back into the class data gives the curve: 82, 88, 93 percent measured, and about 97 percent at 30 seconds and 99 at two minutes projected."
 
-> The ~160 unknowns are 78 coordinates + 78 offsets + A and n. **⚠ TODO:** check this framing.
+**Backup (if asked)**
+- Projection model (diminishing error): Â(t) = 100 − 7·(10/t)^0.7, fitted to the measured points.
+- Offset uncertainty (SD) by window: 2.5 s 4.5 dB · 5 s 3.5 dB (−22%) · 10 s 2.5 dB (−44%) · 30 s 1.4 dB (−69%) · 60 s 1.0 dB (−78%) · 120 s 0.7 dB (−84%).
+
+**Visual:** no 3D graphics; the projection chart on the left, points on the right.
 
 ---
 
@@ -358,12 +362,11 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 - **Decoys, announced:** some photos are of students known to be absent. Everyone knows decoys exist, so saying "yes" to everyone gets you caught.
 - **Clique detection:** learn who always sits together and vouches for each other, and ask independent classmates instead of friends.
 - **Adaptive questions:** each round targets the students we are least sure about, and picks reviewers with a different view (Bayesian allocation).
-- **Status:** brainstormed this semester. Algorithm design and testing come next semester.
 
 **Script**
 > "Bluetooth tells us who to ask. The next question is how to stop people from gaming the quiz. We brainstormed three ideas. First, decoys: some photos are of students we know are absent, and we tell everyone decoys exist, so saying yes to everyone is a losing strategy. Second, clique detection: over time we learn who always sits together and vouches for each other, and we ask independent classmates instead. Third, adaptive questioning: each round focuses on the students we're least sure about and picks reviewers with a different vantage point, using Bayesian task allocation. These are designed, not yet built; the algorithms and testing are next semester's work."
 
-**Visual:** the classmate network, with one red outlier who isn't confirmed.
+**Visual:** the classmate network, with one red outsider who isn't confirmed.
 
 ---
 
@@ -371,9 +374,9 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 **On screen:** a Gantt chart, Feb–May:
 - Second class test: longer recordings + calibration
+- Adaptive Bayesian questions
 - Build the app: Bluetooth + photo quiz
 - Recognition and collusion trials
-- Adaptive Bayesian questions
 - Final report
 
 **Script**
@@ -393,17 +396,14 @@ M<sub>ij</sub> = A − 10n·log<sub>10</sub>‖x<sub>i</sub> − x<sub>j</sub>�
 
 ---
 
-## 23 · Conclusion (0:45)
+## 23 · Thank you (0:20)
 
 **On screen**
-- Attendance you can't hand to a friend
-- ✓ Non-transferable and non-invasive: classmates, not cameras
-- ✓ Phones alone pick good witnesses **93%** of the time
-- → Next: more data, then the full attendance system
-- Thank you. Questions?
+- Big "Thank you"
+- A student in the hall holding the quiz phone: "Question 1 of 1 · **Questions?**", buttons **I see the vision** / **I don't see it** (the first one gets tapped)
 
 **Script**
-> "To sum up: we verify the person, not the phone, using classmates instead of cameras. Phones alone already pick good witnesses 93% of the time, and the next step is more data and the full system. Thank you."
+> "Thank you. We're happy to take your questions."
 
 ---
 
