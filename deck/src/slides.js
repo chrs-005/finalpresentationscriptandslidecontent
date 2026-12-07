@@ -18,7 +18,7 @@ const pgrid = () => { const NB = ['3R2', '4R1', '4R3', '5R2'], cols = ['L3', 'L2
   return h; };
 export const SLIDES = [
   {
-    id: 'cover', layout: 'left', time: '0:20', set: 'hall', live: true, fog: 0.018, p: { dim: 0, rings: 0.5, arcs: 1.6 },
+    id: 'cover', by: 'Christophe', layout: 'left', time: '0:20', set: 'hall', live: true, fog: 0.018, p: { dim: 0, rings: 0.5, arcs: 1.6 },
     cam: a => ({ pos: V(-6.2, 5.4, 6.8), tgt: V(2.2, 1.2, -3.2), fov: 50 }),
     html: `
       <div class="eyebrow brand-ph" aria-hidden="true">EECE 501 · Final Year Project · Fall 2026</div>
@@ -30,7 +30,7 @@ export const SLIDES = [
       </div>`,
   },
   {
-    id: 'team', layout: 'center', time: '0:30', set: 'hall', fog: 0.03, p: { dim: 1, rings: 0, arcs: 0 },
+    id: 'team', by: 'Christophe', layout: 'center', time: '0:30', set: 'hall', fog: 0.03, p: { dim: 1, rings: 0, arcs: 0 },
     cam: a => ({ pos: V(-2.5, 7.5, 9.5), tgt: V(1.0, 0.8, -4.0), fov: 46 }),
     html: `
       <div class="team nofx">${[['m1', 'Christophe El Chabab', 'p1', 1], ['m2', 'Tatiana Nohra', 'p2', 0], ['m3', 'Joey Saade', 'p3', 0]].map(([m, n, ph, dual]) => `
@@ -40,7 +40,14 @@ export const SLIDES = [
       <p class="note adv" data-e>Advised by <b>Prof. Louay Bazzi</b></p>`,
   },
   {
-    id: 'rollcall', layout: 'left', time: '0:40', set: 'hall', fog: 0.02, drift: 0.3, p: { focus: 'roll', dim: 0.82, spot: 1, rings: 0, arcs: 0 },
+    id: 'outline', by: 'Christophe', layout: 'wide', time: '0:20', set: 'hall', fog: 0.03, p: { dim: 1, rings: 0, arcs: 0 },
+    cam: a => ({ pos: V(-2.5, 7.5, 9.5), tgt: V(1.0, 0.8, -4.0), fov: 46 }),
+    html: `
+      <h2 data-e>Outline</h2>
+      <ol class="outl"><li><b>01</b><span data-e>Motivation &amp; needs</span></li><li><b>02</b><span data-e>Specifications &amp; constraints</span></li><li><b>03</b><span data-e>Design alternatives</span></li><li><b>04</b><span data-e>Proposed methodology</span></li><li><b>05</b><span data-e>Implementation &amp; testing</span></li><li><b>06</b><span data-e>Literature &amp; our position</span></li><li><b>07</b><span data-e>Next steps &amp; schedule</span></li></ol>`,
+  },
+  {
+    id: 'rollcall', sec: '01 · Motivation & needs', by: 'Tatiana', layout: 'left', time: '0:40', set: 'hall', fog: 0.02, drift: 0.3, p: { focus: 'roll', dim: 0.82, spot: 1, rings: 0, arcs: 0 },
     cam: a => ({ pos: at(a.rollHead, 1.0, 1.1, -3.6), tgt: at(a.rollHead, 1.5, -0.3, 0), fov: 50 }),
     html: `
       <h2 data-e>How do you take attendance in a 200-seat hall?</h2>
@@ -49,14 +56,14 @@ export const SLIDES = [
       <div class="callout"><p data-e>The process needs to be <b>parallelized</b>.</p></div>`,
   },
   {
-    id: 'parallel', layout: 'left', time: '0:45', set: 'hall', bloom: 0.42, bloomTh: 0.4, fog: 0.02, drift: 0.12, p: { focus: 'qr', dim: 0.4, qr: 1, rings: 0, arcs: 0 },
+    id: 'parallel', sec: '01 · Motivation & needs', by: 'Tatiana', layout: 'left', time: '0:45', set: 'hall', bloom: 0.42, bloomTh: 0.4, fog: 0.02, drift: 0.12, p: { focus: 'qr', dim: 0.4, qr: 1, rings: 0, arcs: 0 },
     cam: a => ({ pos: V(-5.1, 4.3, 3.2), tgt: V(-3.9, 1.45, -7.0), fov: 51 }),
     html: `
       <h2 data-e>Sign a sheet, tap your AUB ID, or scan a QR code</h2>
       <ul class="pts">${pt('y', '<b>Parallel:</b> the whole class at once')}${pt('n', '<b>Transferable:</b> a friend signs the sheet for you')}${pt('n', '<b>Transferable:</b> you can hand your AUB ID to a friend')}${pt('n', '<b>Transferable:</b> a photo of the QR gets forwarded')}</ul>`,
   },
   {
-    id: 'origin', layout: 'left', time: '1:00', set: 'hall', steps: 2, fog: 0.02, drift: 0.25, bloom: 0.25, bloomTh: 0.7, p: { focus: 'form', dim: 0.82, rings: 0, arcs: 0 },
+    id: 'origin', sec: '01 · Motivation & needs', by: 'Tatiana', layout: 'left', time: '1:00', set: 'hall', steps: 2, fog: 0.02, drift: 0.25, bloom: 0.25, bloomTh: 0.7, p: { focus: 'form', dim: 0.82, rings: 0, arcs: 0 },
     cam: a => ({ pos: at(a.pair, -1.1, 0.55, -2.6), tgt: at(a.pair, 1.0, 0.05, 0), fov: 40 }),
     html: `
       <h2 data-e>“Are the seats around you occupied?”</h2>
@@ -69,7 +76,7 @@ export const SLIDES = [
       <ul class="pts reveal">${pt('n', 'Proves <b>presence</b>, not <b>identity</b>')}</ul>`,
   },
   {
-    id: 'biometrics', layout: 'right', time: '0:40', set: 'hall', fog: 0.09, drift: 0.02, bloom: 0.4, bloomTh: 0.45, p: { focus: 'scan', dim: 0.96, rings: 0, arcs: 0 },
+    id: 'biometrics', sec: '01 · Motivation & needs', by: 'Tatiana', layout: 'right', time: '0:40', set: 'hall', fog: 0.09, drift: 0.02, bloom: 0.4, bloomTh: 0.45, p: { focus: 'scan', dim: 0.96, rings: 0, arcs: 0 },
     cam: a => ({ pos: a.scanCam, tgt: a.scanTgt, fov: 36 }),
     html: `
       <h2 class="huge" data-e>Biometrics?</h2>
@@ -77,15 +84,23 @@ export const SLIDES = [
       <ul class="pts">${pt('y', '<b>Non-transferable:</b> only you have your face')}${pt('n', '<b>Invasive:</b> fingerprints, face recognition, cameras in class')}</ul>`,
   },
   {
-    id: 'social', layout: 'left', time: '1:15', set: 'hall', fog: 0.02, drift: 0, bloom: 0.22, bloomTh: 0.55, p: { focus: 'social', fade: 1, dim: 0.97, spot: 0, rings: 0, arcs: 0 },
-    cam: a => ({ pos: a.socC.clone().addScaledVector(a.socFwd, 9.5).addScaledVector(a.socRight, -3.9).add(V(0, 0.9, 0)), tgt: a.socC.clone().addScaledVector(a.socRight, -3.9).add(V(0, 0.45, 0)), fov: 46 }),
+    id: 'social', sec: '02 · Specifications & constraints', by: 'Tatiana', layout: 'left', time: '1:15', set: 'hall', fog: 0.02, drift: 0, bloom: 0.3, bloomTh: 0.5, p: { focus: 'social', fade: 0.6, dim: 0.85, spot: 0, rings: 0, arcs: 0 },
+    cam: a => ({ pos: a.socCen.clone().add(V(0.8, 5.0, -7.6)), tgt: a.socCen.clone().add(V(2.4, -0.3, 0)), fov: 46 }),
     html: `
       <h2 data-e>Social identity: classmates recognize classmates</h2>
-      <p class="lead" data-e>The protocol must be:</p>
-      <ul class="pts">${pt('y', '<b>Parallel:</b> the whole class at once')}${pt('y', '<b>Non-transferable:</b> proves the person, not a phone or login')}${pt('y', '<b>Non-invasive:</b> no biometrics')}${pt('y', '<b>Non-disruptive:</b> no standing, speaking or gestures')}${pt('y', '<b>Any seating:</b> no seat map')}</ul>`,
+      <p class="lead" data-e>Specifications: the protocol must be</p>
+      <ul class="pts">${pt('y', '<b>Parallel:</b> whole class at once, results <b>≤ 60 s</b>')}${pt('y', '<b>Non-transferable:</b> a phone or login alone never counts')}${pt('y', '<b>Non-invasive:</b> no biometrics, temporary IDs only')}${pt('y', '<b>Non-disruptive:</b> silent taps, <b>≤ 2</b> short photo batches each')}${pt('y', '<b>Any seating:</b> no seat map or room layout')}</ul>
+      <div class="targets"><div><b data-e>≥ 95%</b><em data-e>true accepts</em></div><div><b data-e>≤ 1%</b><em data-e>false accepts</em></div><div><b data-e>≥ 90%</b><em data-e>usable witnesses</em></div></div>`,
   },
   {
-    id: 'variations', layout: 'wide', time: '1:15', set: 'graph', fog: 0.025, p: { blank: true },
+    id: 'constraints', sec: '02 · Specifications & constraints', by: 'Tatiana', layout: 'wide', time: '0:50', set: 'graph', fog: 0.025, p: { blank: true },
+    cam: a => ({ pos: V(0.6, 3.2, 20), tgt: V(0.6, -4.6, 0), fov: 42 }),
+    html: `
+      <h2 data-e>Constraints &amp; standards</h2>
+      <div class="cgrid"><div class="ccol"><h3 data-e>Technical</h3><ul><li data-e><b>Ordinary phones only:</b> no beacons, anchors or extra hardware</li><li data-e><b>OS limits:</b> iOS / Android restrict background Bluetooth scanning</li><li data-e><b>Device spread:</b> phones differ by about ±5 dB</li><li data-e><b>Bounded effort:</b> capped questions per student per session</li></ul></div><div class="ccol"><h3 data-e>Non-technical</h3><ul><li data-e><b>Privacy:</b> data used only for that session; photos shown only to assigned reviewers</li><li data-e><b>Consent:</b> students upload their own photo</li><li data-e><b>Fairness:</b> “not seen” ≠ absent; no phone or blocked view → instructor review</li><li data-e><b>Social:</b> no honest-majority assumption; cliques and collusion are tested</li></ul></div><div class="ccol"><h3 data-e>Standards</h3><ul><li data-e><b>Bluetooth Core Specification</b> [9]: BLE advertising and scanning</li><li data-e><b>RFC 9110</b> [10]: HTTP semantics, sent over TLS</li><li data-e><b>Lebanese Law 81/2018</b> [11]: electronic transactions and personal data</li></ul></div></div>`,
+  },
+  {
+    id: 'variations', sec: '03 · Design alternatives', by: 'Joey', layout: 'wide', time: '1:15', set: 'graph', fog: 0.025, p: { blank: true },
     cam: a => ({ pos: V(0.6, 3.2, 20), tgt: V(0.6, -4.6, 0), fov: 42 }),
     html: `
       <h2 data-e>Each idea we tried broke a requirement</h2>
@@ -98,18 +113,18 @@ export const SLIDES = [
       <tr class="hl"><td data-e>Our solution</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="why"></td></tr></table>`,
   },
   {
-    id: 'quiz', layout: 'left', time: '1:15', set: 'hall', fog: 0.14, drift: 0.01, bloom: 0.3, bloomTh: 0.55, p: { focus: 'quiz', dim: 0.92, rings: 0, arcs: 0 },
+    id: 'quiz', sec: '04 · Proposed methodology', by: 'Joey', layout: 'left', time: '1:15', set: 'hall', fog: 0.14, drift: 0.01, bloom: 0.3, bloomTh: 0.55, p: { focus: 'quiz', dim: 0.92, rings: 0, arcs: 0 },
     cam: a => ({ pos: a.quizCam, tgt: a.quizTgt, fov: 40 }),
     html: `
       <h2 data-e>Our solution: a photo quiz</h2>
       <ol class="steps"><li><b>1</b><span data-e>During class, each student gets a short quiz on their phone</span></li>
       <li><b>2</b><span data-e>It shows a few classmates’ <em>profile pictures</em></span></li>
-      <li><b>3</b><span data-e>They tap the ones they <em>can see</em> in the room</span></li>
+      <li><b>3</b><span data-e>They tap the ones they <em>can see</em> in the room: familiar faces are recognized reliably [12]</span></li>
       <li><b>4</b><span data-e>You are <em>verified</em> when enough classmates confirm you</span></li></ol>
 `,
   },
   {
-    id: 'far', layout: 'left', time: '0:40', set: 'hall', bloom: 0.35, bloomTh: 0.5, fog: 0.012, drift: 0.04, p: { focus: 'far', dim: 0.55, spot: 1, rings: 0, arcs: 0 },
+    id: 'far', sec: '04 · Proposed methodology', by: 'Joey', layout: 'left', time: '0:40', set: 'hall', bloom: 0.35, bloomTh: 0.5, fog: 0.012, drift: 0.04, p: { focus: 'far', dim: 0.55, spot: 1, rings: 0, arcs: 0 },
     cam: a => ({ pos: a.povCam, tgt: a.povTgt, fov: 52 }),
     html: `
       <h2 data-e>But what if they sit far away?</h2>
@@ -117,7 +132,7 @@ export const SLIDES = [
       <ul class="pts">${pt('n', 'The quiz may ask about someone <b>across the hall</b>')}${pt('n', 'Your answer is then a <b>guess</b>, not evidence')}</ul>`,
   },
   {
-    id: 'near', layout: 'left', time: '0:50', set: 'hall', bloom: 0.32, bloomTh: 0.6, fog: 0.02, drift: 0.3, p: { focus: 'near', dim: 0.85, spot: 1, rings: 0, arcs: 0 },
+    id: 'near', sec: '04 · Proposed methodology', by: 'Joey', layout: 'left', time: '0:50', set: 'hall', bloom: 0.32, bloomTh: 0.6, fog: 0.02, drift: 0.3, p: { focus: 'near', dim: 0.85, spot: 1, rings: 0, arcs: 0 },
     cam: a => ({ pos: at(a.near, 0.0, 4.8, 6.8), tgt: at(a.near, 0.0, 3.3, 0.0), fov: 46 }),
     html: `
       <div class="fix"><span data-e>The fix</span><i>→</i><b data-e>Bluetooth</b></div>
@@ -125,7 +140,7 @@ export const SLIDES = [
 `,
   },
   {
-    id: 'pilot', layout: 'left', time: '1:15', set: 'hall', fog: 0.02, drift: 0.05, bloom: 0.2, bloomTh: 0.7, p: { focus: 'none', dim: 0.97, spot: 0, rings: 0, arcs: 0 },
+    id: 'pilot', sec: '04 · Proposed methodology', by: 'Joey', layout: 'left', time: '1:15', set: 'hall', fog: 0.02, drift: 0.05, bloom: 0.2, bloomTh: 0.7, p: { focus: 'none', dim: 0.97, spot: 0, rings: 0, arcs: 0 },
     cam: a => ({ pos: at(a.pilotYou, -3.5, 8.8, 1.0), tgt: at(a.pilotYou, -3.5, 0, -0.35), fov: 46 }),
     html: `
       <h2 data-e>But one signal is a bad ruler</h2>
@@ -134,10 +149,10 @@ export const SLIDES = [
       <div class="pgrid"><div class="pfront">FRONT</div>${pgrid()}</div>`,
   },
   {
-    id: 'matrix', layout: 'left', time: '1:00', set: 'hall', fog: 0.02, drift: 0, steps: 4, bloom: 0.35, bloomTh: 0.6, p: { focus: 'links', dim: 0.82, spot: 0.8, rings: 0, arcs: 0 },
+    id: 'matrix', sec: '04 · Proposed methodology', by: 'Christophe', layout: 'left', time: '1:00', set: 'hall', fog: 0.02, drift: 0, steps: 4, bloom: 0.35, bloomTh: 0.6, p: { focus: 'links', dim: 0.82, spot: 0.8, rings: 0, arcs: 0 },
     cam: a => ({ pos: at(a.lk, -0.4, 4.4, -5.6), tgt: at(a.lk, 1.5, 0.4, 0.6), fov: 42 }),
     html: `
-      <h2 data-e>So what’s the fix? Use every link.</h2>
+      <h2 data-e>So what’s the fix? Use every connection.</h2>
       <ol class="steps"><li><b>1</b><span data-e><em>Everyone transmits and listens</em> at the same time</span></li>
       <li><b>2</b><span data-e>→ a full <em>matrix of RSSI readings</em>: who hears whom, and how loud</span></li>
       <li><b>3</b><span data-e><em>Reconstruct the class layout</em> from it, accurately enough</span></li>
@@ -145,7 +160,7 @@ export const SLIDES = [
       `,
   },
   {
-    id: 'classtest', layout: 'left', time: '1:00', set: 'hall', fog: 0.015, drift: 0, p: { dim: 0.15, rings: 0, arcs: 0 },
+    id: 'classtest', sec: '05 · Implementation & testing', by: 'Christophe', layout: 'left', time: '1:00', set: 'hall', fog: 0.015, drift: 0, p: { dim: 0.15, rings: 0, arcs: 0 },
     cam: a => ({ pos: at(a.lk, -2.5, 5.8, -11.5), tgt: at(a.lk, 3.6, 0.6, 3.0), fov: 50 }),
     html: `
       <h2 data-e>We tested it in a real class</h2>
@@ -153,7 +168,7 @@ export const SLIDES = [
       <div class="stats"><div><b data-e>35</b><span data-e>phones that listened</span></div><div><b data-e>1,165</b><span data-e>directed readings</span></div></div>`,
   },
   {
-    id: 'offsets', layout: 'wide', time: '1:15', set: 'graph', fog: 0.025, p: { blank: true },
+    id: 'offsets', sec: '05 · Implementation & testing', by: 'Christophe', layout: 'wide', time: '1:15', set: 'graph', fog: 0.025, p: { blank: true },
     cam: a => ({ pos: V(0.6, 3.2, 20), tgt: V(0.6, -4.6, 0), fov: 42 }),
     html: `
       <h2 data-e>Same distance, different phone, different signal</h2>
@@ -162,7 +177,7 @@ export const SLIDES = [
       <ul class="pts">${pt('n', 'A loud phone looks <b>close to everyone</b>')}${pt('a', 'Each phone has a fixed <b>transmit</b> and <b>receive offset</b>')}</ul></div></div>`,
   },
   {
-    id: 'model', layout: 'wide', time: '1:30', set: 'graph', fog: 0.025, p: { blank: true },
+    id: 'model', sec: '05 · Implementation & testing', by: 'Christophe', layout: 'wide', time: '1:30', set: 'graph', fog: 0.025, p: { blank: true },
     cam: a => ({ pos: V(0.6, 3.2, 20), tgt: V(0.6, -4.6, 0), fov: 42 }),
     html: `
       <div class="tex"><i>M</i><sub><i>ij</i></sub><span class="op">=</span><i>A</i><span class="op">−</span>10<i>n</i>&#8239;log<sub>10</sub>&#8201;∥<i>x</i><sub><i>i</i></sub><span class="op">−</span><i>x</i><sub><i>j</i></sub>∥<span class="op">+</span><i>t</i><sub><i>j</i></sub><span class="op">+</span><i>r</i><sub><i>i</i></sub><span class="op">+</span><i>ε</i><sub><i>ij</i></sub></div>
@@ -170,7 +185,7 @@ export const SLIDES = [
       <p class="texgoal" data-e>Goal: find every position, relative only, in a unit square.</p>`,
   },
   {
-    id: 'algorithms', layout: 'left', time: '1:00', set: 'skyline', fog: 0.02, bloom: 0.4, bloomTh: 0.45, p: { focus: 'win' },
+    id: 'algorithms', sec: '05 · Implementation & testing', by: 'Christophe', layout: 'left', time: '1:00', set: 'skyline', fog: 0.02, bloom: 0.4, bloomTh: 0.45, p: { focus: 'win' },
     cam: a => ({ pos: at(a.winTop, -6.8, 0.8, 10.5), tgt: at(a.winTop, -4.9, -1.6, 0), fov: 44 }),
     html: `
       <h2 data-e>Best of each family, on the same data</h2>
@@ -178,7 +193,7 @@ export const SLIDES = [
         .map(([f, n, v], i) => `<div class="${i ? '' : 'w'}"><span data-e>${f}</span><em data-e>${n}</em><b data-e>${v}%</b></div>`).join('')}</div>`,
   },
   {
-    id: 'results', layout: 'left', time: '1:45', set: 'skyline', fog: 0.02, bloom: 0.45, bloomTh: 0.4, p: { focus: 'win' },
+    id: 'results', sec: '05 · Implementation & testing', by: 'Tatiana', layout: 'left', time: '1:45', set: 'skyline', fog: 0.02, bloom: 0.45, bloomTh: 0.4, p: { focus: 'win' },
     cam: a => ({ pos: at(a.winTop, -4.6, 0.2, 7.0), tgt: at(a.winTop, -3.3, -1.2, 0), fov: 42 }),
     html: `
       <div class="big" data-e>93%</div>
@@ -187,19 +202,19 @@ export const SLIDES = [
       <div class="rule"><b data-e>Metric</b><span data-e>a pick counts if it sits at most <em>1 m farther from you</em> than your 5 closest classmates (≈ two seats)</span></div>`,
   },
   {
-    id: 'literature', layout: 'wide', time: '1:15', set: 'graph', fog: 0.025, p: { blank: true },
+    id: 'literature', sec: '06 · Literature & our position', by: 'Tatiana', layout: 'wide', time: '1:15', set: 'graph', fog: 0.025, p: { blank: true },
     cam: a => ({ pos: V(0.6, 3.2, 20), tgt: V(0.6, -4.6, 0), fov: 42 }),
     html: `
       <h2 data-e>What exists, and what we add</h2>
       <table class="lit"><tr><th data-e>Work</th><th data-e>Verifies the person</th><th data-e>Non-disruptive</th><th data-e>Anchor-free phone map</th><th data-e>Per-phone offsets</th></tr>
-      <tr><td data-e>Device location proofs: APPLAUS, LINK, ProLoc</td><td class="n">✗</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td></tr>
-      <tr><td data-e>In-person meetups: Encointer, pseudonym parties</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td></tr>
-      <tr><td data-e>Social authentication: trustees recognize you (Schechter)</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td></tr>
-      <tr><td data-e>Phone network localization: Virtual Compass, Clark et al. 2020</td><td class="n">✗</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td></tr>
+      <tr><td data-e>Device location proofs: APPLAUS [1], LINK [2], ProLoc [3]</td><td class="n">✗</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td></tr>
+      <tr><td data-e>In-person meetups: Encointer [4], pseudonym parties [5]</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td></tr>
+      <tr><td data-e>Social authentication: trustees recognize you [6]</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td></tr>
+      <tr><td data-e>Phone network localization: Virtual Compass [7], Clark et al. [8]</td><td class="n">✗</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td></tr>
       <tr class="hl"><td data-e>This project</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr></table>`,
   },
   {
-    id: 'next', layout: 'wide', time: '1:30', set: 'graph', fog: 0.025, p: { blank: true },
+    id: 'next', sec: '07 · Next steps & schedule', by: 'Tatiana', layout: 'wide', time: '1:30', set: 'graph', fog: 0.025, p: { blank: true },
     cam: a => ({ pos: V(0.6, 3.2, 20), tgt: V(0.6, -4.6, 0), fov: 42 }),
     html: `
       <h2 data-e>How to get higher accuracy</h2>
@@ -207,14 +222,14 @@ export const SLIDES = [
       <div><ul class="pts">${pt('y', 'Conducted a follow-up test with <b>6 phones</b>')}${pt('a', 'Recorded from <b>2.5 s up to 2 min</b> to see how each phone’s offset settles')}${pt('a', 'Offset variability drops from <b style="white-space:nowrap">4.5 dB</b> to <b style="white-space:nowrap">0.7 dB</b>')}${pt('a', 'Fed into the class data to <b>project accuracy</b> for longer windows')}</ul></div></div>`,
   },
   {
-    id: 'quizdesign', layout: 'wide', time: '1:15', set: 'graph', fog: 0.025, p: { blank: true },
+    id: 'quizdesign', sec: '07 · Next steps & schedule', by: 'Tatiana', layout: 'wide', time: '1:15', set: 'graph', fog: 0.025, p: { blank: true },
     cam: a => ({ pos: V(0.6, 3.2, 20), tgt: V(0.6, -4.6, 0), fov: 42 }),
     html: `
       <h2 data-e>Making the quiz hard to cheat</h2>
       <div class="cards three qd">${card('<i class="qico"><svg viewBox="0 0 64 64"><rect x="18" y="8" width="34" height="42" rx="5" stroke-dasharray="4 4" opacity=".5"/><rect x="10" y="14" width="34" height="42" rx="5"/><circle cx="27" cy="30" r="7"/><path d="M15 52c2-8 7-11 12-11s10 3 12 11"/></svg></i>Decoys, announced', 'Some photos are of students known to be absent. Everyone knows decoys exist, so saying “yes” to everyone gets you caught.')}${card('<i class="qico"><svg viewBox="0 0 64 64"><circle cx="22" cy="26" r="17" stroke-dasharray="3 4" opacity=".55"/><circle cx="15" cy="21" r="4.5"/><circle cx="29" cy="19" r="4.5"/><circle cx="22" cy="33" r="4.5"/><path d="M19.5 20.5h5M17 25l3 4.5M27 23l-3 6"/><circle cx="52" cy="50" r="4.5"/><path d="M38 38l10 9" stroke-dasharray="2 3" opacity=".6"/></svg></i>Clique detection', 'Learn who always sits together and vouches for each other. Ask independent classmates instead of friends.')}${card('<i class="qico"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="13"/><circle cx="32" cy="32" r="4" fill="currentColor"/><path d="M32 4v10M32 50v10M4 32h10M50 32h10"/></svg></i>Adaptive questions', 'Each round targets the students we are least sure about, with reviewers who have a different view (Bayesian allocation).')}</div>`,
   },
   {
-    id: 'spring', layout: 'wide', time: '1:00', set: 'graph', fog: 0.025, p: { blank: true },
+    id: 'spring', sec: '07 · Next steps & schedule', by: 'Joey', layout: 'wide', time: '1:00', set: 'graph', fog: 0.025, p: { blank: true },
     cam: a => ({ pos: V(0.6, 3.2, 20), tgt: V(0.6, -4.6, 0), fov: 42 }),
     html: `
       <h2 data-e>From reconstruction to attendance</h2>
@@ -222,9 +237,16 @@ export const SLIDES = [
       <div class="g-row g-axis"><span></span><div class="g-track">${['Feb', 'Mar', 'Apr', 'May'].map(m => `<em data-e>${m}</em>`).join('')}</div></div></div>`,
   },
   {
-    id: 'conclusion', layout: 'left', time: '0:20', set: 'hall', fog: 0.02, drift: 0.15, bloom: 0.3, bloomTh: 0.55, p: { focus: 'end', dim: 0.45, rings: 0, arcs: 0 },
-    cam: a => ({ pos: a.endP.clone().addScaledVector(a.endD, 0.33), tgt: a.endP.clone().addScaledVector(a.endRight, -0.085).add(V(0, -0.024, 0)), fov: 31 }),
+    id: 'conclusion', by: 'Joey', layout: 'left', time: '0:20', set: 'hall', fog: 0.02, drift: 0.15, bloom: 0.3, bloomTh: 0.55, p: { focus: 'end', dim: 0.45, rings: 0, arcs: 0 },
+    cam: a => ({ pos: a.endP.clone().addScaledVector(a.endD, 0.33), tgt: a.endP.clone().addScaledVector(a.endRight, -0.15).add(V(0, -0.085, 0)), fov: 31 }),
     html: `
       <h1 class="title endthx" data-e>Thank you</h1>`,
+  },
+  {
+    id: 'references', by: 'Joey', layout: 'wide', time: '0:00', set: 'graph', fog: 0.025, p: { blank: true },
+    cam: a => ({ pos: V(0.6, 3.2, 20), tgt: V(0.6, -4.6, 0), fov: 42 }),
+    html: `
+      <h2 data-e>References</h2>
+      <ol class="refs"><li><span>[1]</span><p data-e>Z. Zhu, G. Cao, “APPLAUS: a privacy-preserving location proof updating system,” <i>IEEE INFOCOM, 2011</i>.</p></li><li><span>[2]</span><p data-e>M. Talasila, R. Curtmola, C. Borcea, “LINK: location verification through immediate neighbors knowledge,” <i>MobiQuitous 2010, Springer LNICST 73, 2012</i>.</p></li><li><span>[3]</span><p data-e>R. D. Viti, P. Ingo, I. Sheff, P. Druschel, D. Garg, “ProLoc: robust location proofs in hindsight,” <i>arXiv:2404.04297, 2024</i>.</p></li><li><span>[4]</span><p data-e>A. Brenzikofer, “Encointer: local community cryptocurrencies with universal basic income,” <i>arXiv:1912.12141, 2019</i>.</p></li><li><span>[5]</span><p data-e>B. Ford, “Identity and personhood in digital democracy: pseudonym parties and other proofs of personhood,” <i>arXiv:2011.02412, 2020</i>.</p></li><li><span>[6]</span><p data-e>S. Schechter, S. Egelman, R. W. Reeder, “It’s not what you know, but who you know: a social approach to last-resort authentication,” <i>ACM CHI, 2009</i>.</p></li><li><span>[7]</span><p data-e>N. Banerjee, S. Agarwal, P. Bahl, R. Chandra, A. Wolman, M. Corner, “Virtual Compass: relative positioning to sense mobile social interactions,” <i>Pervasive Computing, Springer, 2010</i>.</p></li><li><span>[8]</span><p data-e>C. Clark et al., “Inter-mobile-device distance estimation using network localization algorithms for digital contact logging applications,” <i>Smart Health, 2020</i>.</p></li><li><span>[9]</span><p data-e>Bluetooth SIG, “Bluetooth Core Specification, version 6.0,” <i>Bluetooth SIG, 2024</i>.</p></li><li><span>[10]</span><p data-e>R. Fielding, M. Nottingham, J. Reschke, “HTTP Semantics, RFC 9110,” <i>IETF, 2022</i>.</p></li><li><span>[11]</span><p data-e>Republic of Lebanon, “Law No. 81 on Electronic Transactions and Personal Data,” <i>Official Gazette, 2018</i>.</p></li><li><span>[12]</span><p data-e>A. M. Burton, S. Wilson, M. Cowan, V. Bruce, “Face recognition in poor-quality video: evidence from security surveillance,” <i>Psychological Science 10(3), 1999</i>.</p></li></ol>`,
   },
 ];

@@ -371,6 +371,16 @@ export function hallSet(ctx) {
   const socLinks = E7.map(([a, b]) => { const m = H.tube([nodeW[a], nodeW[b]], 0.010, H.flowMat(CYAN, 0.22, 0.3)); m.material.uniforms.uA.value = 0; SG.add(m); return m; });
   const failMat7 = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.1, 0.2, 0.28), toneMapped: false, transparent: true, opacity: 0 });
   const fail7 = H.tube([rogueW, rogueW.clone().lerp(nodeW[4], 0.5).add(V(0, 0.2, 0)), nodeW[4]], 0.014, failMat7); fail7.visible = false;
+
+  // SOCIAL v2: classmates stay seated; links between neighbours, then ✓ marks
+  const SG2 = new THREE.Group(); SG.add(SG2);
+  const socHead = socStu.map(x => x.head.clone().add(V(0, 0.12, 0)));
+  const socCen = socHead.reduce((a, b) => a.add(b), V(0, 0, 0)).multiplyScalar(1 / socHead.length);
+  const sEdges = []; socStu.forEach((a, i) => { socStu.map((b, j) => [j, a.seat.p.distanceTo(b.seat.p)]).filter(([j]) => j !== i).sort((x, y) => x[1] - y[1]).slice(0, 3).forEach(([j]) => { const k = i < j ? i + ',' + j : j + ',' + i; if (!sEdges.includes(k)) sEdges.push(k); }); });
+  const sLinks = sEdges.map(k => { const [i, j] = k.split(',').map(Number), A = socHead[i], B = socHead[j], M = A.clone().lerp(B, 0.5).add(V(0, 0.25 + 0.1 * A.distanceTo(B), 0));
+    const m = H.tube(new THREE.QuadraticBezierCurve3(A, M, B).getPoints(20), 0.011, H.flowMat(CYAN, 0.25, 0.35)); m.material.uniforms.uA.value = 0; m.userData.d = Math.min(socHead[0].distanceTo(A), socHead[0].distanceTo(B)); SG2.add(m); return m; });
+  const chkTex = H.canvasTex(128, 128, (x) => { x.fillStyle = 'rgba(47,243,224,0.95)'; x.beginPath(); x.arc(64, 64, 56, 0, 7); x.fill(); x.strokeStyle = '#04151a'; x.lineWidth = 14; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); x.moveTo(36, 66); x.lineTo(56, 86); x.lineTo(92, 44); x.stroke(); });
+  const chks = socHead.map((h, i) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: chkTex, transparent: true, depthTest: false, toneMapped: false })); sp.position.copy(h).add(V(0, 0.32, 0)); sp.scale.setScalar(0.001); sp.userData.d = h.distanceTo(socHead[0]); SG2.add(sp); return sp; });
   const faceCam = Math.atan2(sFwd.x, sFwd.z);
   let soc0 = 0;
   const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
@@ -454,7 +464,7 @@ export function hallSet(ctx) {
   }
   return {
     group: g,
-    anchors: { endP: endP.clone(), endD: endD.clone(), endRight: eRight.clone(), endCC: CC.clone(), socC: SC.clone(), socFwd: sFwd.clone(), socRight: sRightW.clone(), lk: nC.seat.p.clone(), rollHead: rollStu.head.clone(), pilotYou: pilotG.userData.you.clone(), scanCam: scanCam.clone(), scanTgt: scanTgt.clone(), quizCam: quizCam.clone(), quizTgt: quizTgt.clone(), povCam: povCam.clone(), povTgt: povTgt.clone(), near: (students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0]).seat.p.clone(), rogue: rogueSeat.p.clone(), rogueDesk: holders.at(-1).phone.clone(), pair: pa.clone().add(pb).multiplyScalar(0.5), pairHead: pairA.student.head.clone().add(pairB.student.head).multiplyScalar(0.5) },
+    anchors: { socCen: socCen.clone(), endP: endP.clone(), endD: endD.clone(), endRight: eRight.clone(), endCC: CC.clone(), socC: SC.clone(), socFwd: sFwd.clone(), socRight: sRightW.clone(), lk: nC.seat.p.clone(), rollHead: rollStu.head.clone(), pilotYou: pilotG.userData.you.clone(), scanCam: scanCam.clone(), scanTgt: scanTgt.clone(), quizCam: quizCam.clone(), quizTgt: quizTgt.clone(), povCam: povCam.clone(), povTgt: povTgt.clone(), near: (students.find(x => x.seat.r === 2 && x.seat.s === 4) || students[0]).seat.p.clone(), rogue: rogueSeat.p.clone(), rogueDesk: holders.at(-1).phone.clone(), pair: pa.clone().add(pb).multiplyScalar(0.5), pairHead: pairA.student.head.clone().add(pairB.student.head).multiplyScalar(0.5) },
     enter(p = {}) { Object.assign(target, { fade: 0, dim: 0, rings: 0, arcs: 1, rogue: 0, pair: 0, spot: 0, qr: 0, pilot: 0 }, p); setFocus(p.focus || 'none'); },
     update(t, dt) {
       const k = 1 - Math.exp(-dt * 2.2);
@@ -477,9 +487,10 @@ export function hallSet(ctx) {
       if (lkG.visible) { lkF += (lkT - lkF) * Math.min(1, dt * 6); lkClock = (performance.now() - lk0) / 1000; if (lkOff && performance.now() > lkOff) { lkT = 0; lkOff = 0; } lkMats.forEach((m, k) => m.opacity = Math.max(0, Math.min(1, (lkClock - 2.2 - k * 0.07) / 0.4)) * 0.6 * lkF); }
       if (EG.visible) { const el = (performance.now() - end0) / 1000; endLight.intensity = 0.5; endTex.offset.x = el > 3.4 ? 0.5 : 0; }
       if (SG.visible) { const el = (performance.now() - soc0) / 1000;
-        socStu.forEach((stu, i) => { const v = Math.max(0, Math.min(1, (el - 0.35 - i * 0.03) / 1.1)); socPose(stu, v, nodeW[i], 0.62 * sphR[i] / (0.52 * SS) * SS); const sv = sm((v - 0.55) / 0.45); sphs[i].scale.setScalar(Math.max(0.001, sv * sphR[i])); });
-        rogueSph.visible = false; fail7.visible = false;
-        const la = Math.max(0, Math.min(1, (el - 1.6) / 0.6)); socLinks.forEach(m => m.material.uniforms.uA.value = la); { const g7 = Math.max(0, Math.min(1, (el - 3.4) / 0.7)), e7 = 1 - Math.pow(1 - g7, 3); failMat7.opacity = g7 > 0 ? 0.75 : 0; const nI = fail7.geometry.index.count; fail7.geometry.setDrawRange(0, Math.floor(e7 * nI / 36) * 36); } }
+        sphs.forEach(m => m.visible = false); socLinks.forEach(m => m.visible = false); rogueSph.visible = false; fail7.visible = false;
+        sLinks.forEach(m => { m.material.uniforms.uA.value = sm((el - 0.5 - m.userData.d * 0.35) / 0.6); });
+        chks.forEach(c => { const v = Math.max(0, Math.min(1, (el - 1.8 - c.userData.d * 0.3) / 0.35)), b = v < 1 ? v * 1.15 : 1; c.scale.setScalar(Math.max(0.001, 0.26 * Math.min(1, b))); });
+      }
       arcU.uA.value = st.arcs * (1 - st.dim * 0.92);
       holders.forEach((h, i) => { const f = h.rogue ? 0 : (h.f || 0); const lit = (h.rogue ? (0.15 + st.rogue) : (1 - st.dim * (1 - f) * 0.97)) * (1 - st.fade); const c = h.rogue ? RED : CYAN; pScr.instanceColor.setXYZ(i, c.r * 1.6 * lit + 0.2 * lit, c.g * 1.6 * lit + 0.2 * lit, c.b * 1.6 * lit + 0.2 * lit); });
       pScr.instanceColor.needsUpdate = true;

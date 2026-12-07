@@ -45,6 +45,17 @@ export function initLinkViz(slideId = 'matrix') {
 .lv .ph.you{background:rgba(139,92,255,.35);border-color:#b9a2ff}.lv .ph.near{background:rgba(47,243,224,.42)}
 .lv .big{font:30px KMath,serif;color:#fff}.lv .big span{font:30px KMain,serif}
 .lv .cap{font:22px KMain,serif;color:#dfe6ff;white-space:nowrap}.lv .cap i{font-family:KMath,serif;font-style:normal}.lv .cap sub{font:15px KMain,serif;vertical-align:-4px}.lv .cap sup{font:15px KMain,serif;vertical-align:8px}
+.lv{transition:transform 1.1s cubic-bezier(.65,0,.35,1)}
+.sysd{position:absolute;right:4%;top:50%;width:${W}px;height:${H}px;transform-origin:100% 50%;pointer-events:none}
+.sysd .blk{position:absolute;left:20px;right:20px;height:64px;display:flex;align-items:center;gap:16px;padding:0 20px;border-radius:14px;background:rgba(8,10,26,.85);border:1px solid rgba(47,243,224,.35);font:600 21px Inter,sans-serif;color:#e8ecff;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease;transition-delay:var(--dl,0s)}
+.sysd .blk b{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(47,243,224,.15);border:1.5px solid rgba(47,243,224,.8);color:#2ff3e0;font:600 17px Inter,sans-serif}
+.sysd .blk span{font-weight:400;color:#aab2d8;font-size:18px;margin-left:auto}
+.sysd .blk.ok{border-color:rgba(47,243,224,.8);background:rgba(10,40,44,.85)}
+.sysd .tag{position:absolute;left:178px;top:84px;display:flex;align-items:center;gap:10px;font:600 18px Inter,sans-serif;color:#e8ecff;background:rgba(8,10,26,.95);padding:4px 12px 4px 6px;border-radius:999px;border:1px solid rgba(47,243,224,.5);opacity:0;transition:opacity .5s;transition-delay:var(--dl,0s)}
+.sysd .tag b{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(47,243,224,.8);color:#2ff3e0;font-size:14px}
+.sysd .ar{position:absolute;left:50%;width:2px;margin-left:-1px;background:linear-gradient(#2ff3e0,rgba(47,243,224,.3));opacity:0;transition:opacity .5s;transition-delay:var(--dl,0s)}
+.sysd .ar::after{content:"";position:absolute;left:-5px;bottom:-2px;border:6px solid transparent;border-top:8px solid #2ff3e0}
+.sysd.on .blk{opacity:1;transform:none}.sysd.on .tag,.sysd.on .ar{opacity:1}
 .lv line,.lv path,.lv circle{transition:opacity .6s ease,stroke-dashoffset 1s ease;transition-delay:var(--dl,0s)}`;
   document.head.appendChild(st);
 
@@ -55,8 +66,19 @@ export function initLinkViz(slideId = 'matrix') {
   const S = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; };
   const D = (cls, html) => { const e = document.createElement('div'); e.className = 'e ' + cls; e.innerHTML = html; box.appendChild(e); return e; };
   const put = (e, x, y, o = 1, s = 1, dl = 0) => { e.style.setProperty('--x', x + 'px'); e.style.setProperty('--y', y + 'px'); e.style.setProperty('--s', s); e.style.setProperty('--dl', dl + 's'); e.style.opacity = o; };
-  let scale = 1;
-  const fit = () => { const F = window.__frame(); scale = Math.min(F.fw * 0.43 / W, F.fh * 0.8 / H); box.style.transform = `translateY(-50%) scale(${scale})`; }; fit(); addEventListener('resize', () => { fit(); proj = null; });
+  const sysd = document.createElement('div'); sysd.className = 'sysd'; slide.appendChild(sysd);
+  const MS = 0.42, MY0 = 98, MH = H * MS;
+  sysd.innerHTML = `<div class="blk" style="top:0;--dl:.55s"><b>1</b>Phones advertise &amp; scan (BLE)</div>
+    <div class="ar" style="top:66px;height:26px;--dl:.75s"></div>
+    <div class="tag" style="--dl:.2s"><b>2</b>Reconstruct seating → proximity sets</div>
+    <div class="ar" style="top:${MY0 + MH + 4}px;height:24px;--dl:.95s"></div>
+    <div class="blk" style="top:${MY0 + MH + 32}px;--dl:1.05s"><b>3</b>Photo quiz to your neighbours</div>
+    <div class="ar" style="top:${MY0 + MH + 98}px;height:22px;--dl:1.3s"></div>
+    <div class="blk ok" style="top:${MY0 + MH + 124}px;--dl:1.4s"><b>4</b>Enough ✓ → verified</div>`;
+  let scale = 1, mini = false;
+  const fit = () => { const F = window.__frame(); scale = Math.min(F.fw * 0.43 / W, F.fh * 0.8 / H);
+    box.style.transform = `translateY(-50%) scale(${scale})` + (mini ? ` translate(${-(W / 2 - W * MS / 2)}px, ${MY0 + MH / 2 - H / 2}px) scale(${MS})` : '');
+    sysd.style.transform = `translateY(-50%) scale(${scale})`; }; fit(); addEventListener('resize', () => { fit(); proj = null; });
   // screen point of a 3D position, in box coordinates
   let proj = null;
   const project = () => { const r = box.getBoundingClientRect(); const f = v => { const [sx, sy] = window.__proj(v); return [(sx - r.left) / scale, (sy - r.top) / scale]; };
@@ -86,6 +108,8 @@ export function initLinkViz(slideId = 'matrix') {
   let cur = 0, tmr = 0, pop = false;
   function apply(step) {
     clearTimeout(tmr);
+    const wantMini = step >= 5; if (wantMini !== mini) { mini = wantMini; fit(); sysd.classList.toggle('on', mini); }
+    if (step >= 5) { if (cur < 4) { project(); draw(4, false); } return; }
     // step 1 waits for the camera to land in the hall, then reads the 3D positions
     if (step === 1 && cur === 0) { cur = 1; draw(0, false); tmr = setTimeout(() => { project(); draw(1, true); }, 2500); return; }
     if (!proj || step === 1) project();
@@ -125,5 +149,5 @@ export function initLinkViz(slideId = 'matrix') {
     put(capP, W / 2, H - 46, p4 ? 1 : 0, 1, p4 ? 0.5 : 0);
   }
   draw(0, false); cur = 0;
-  addEventListener('deckstep', e => { const { id, step } = e.detail; if (id === slideId) apply(step); else if (cur) { clearTimeout(tmr); cur = 0; pop = false; proj = null; draw(0, false); cur = 0; } });
+  addEventListener('deckstep', e => { const { id, step } = e.detail; if (id === slideId) apply(step); else if (cur || mini) { clearTimeout(tmr); mini = false; fit(); sysd.classList.remove('on'); cur = 0; pop = false; proj = null; draw(0, false); cur = 0; } });
 }

@@ -43,13 +43,23 @@ export function initUI({ slides, onGo }) {
   const imgs = {};
   const brand = document.createElement('div'); brand.id = 'brand'; brand.textContent = 'EECE 501 · Final Year Project · Fall 2026';
   const num = document.createElement('div'); num.id = 'num';
-  document.body.append(brand, num);
+  const sec = document.createElement('div'); sec.id = 'sec';
+  const strip = () => '<span class="dg"><span class="st">' + [0, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0].map(d => `<i>${d}</i>`).join('') + '</span></span>';
+  num.innerHTML = `<span class="by"></span><span class="odo">${strip()}${strip()}</span><span class="tot"> / ${String(slides.length).padStart(2, '0')}</span>`;
+  const sts = [...num.querySelectorAll('.st')], dPrev = [null, null];
+  const setDigit = (k, d) => { const el = sts[k], p = dPrev[k]; dPrev[k] = d; const H = 1.25, pos = x => `translateY(${-x * H}em)`;
+    if (p === null || p === d) { el.style.transition = 'none'; el.style.transform = pos(d === 0 ? 10 : 10 - d); return; }
+    const fwd = (d - p + 10) % 10 <= 5;
+    if (fwd && d === 0) { el.style.transition = ''; el.style.transform = pos(0); setTimeout(() => { el.style.transition = 'none'; el.style.transform = pos(10); }, 620); return; }
+    if (!fwd && p === 0) { el.style.transition = 'none'; el.style.transform = pos(0); void el.offsetWidth; el.style.transition = ''; el.style.transform = pos(10 - d); return; }
+    el.style.transition = ''; el.style.transform = pos(d === 0 ? 10 : 10 - d); };
+  document.body.append(brand, num, sec);
   const placeBrand = (animate) => {
     brand.classList.toggle('anim', !!animate);
     const ph = slides[i].id === 'cover' && layer.querySelector('.s-cover .brand-ph');
     const F = window.__frame ? window.__frame() : { fl: 0, ft: 0, p: innerWidth / 1920 }, pad = F.fl + 88 * F.p, top = F.ft + 40 * F.p;
     if (ph) { const r = ph.getBoundingClientRect(); brand.style.left = r.left + 'px'; brand.style.top = r.top + 'px'; brand.classList.add('big'); }
-    else { brand.classList.remove('big'); brand.style.left = pad + 'px'; brand.style.top = top + 'px'; }
+    else { brand.classList.remove('big'); brand.style.left = pad + 'px'; brand.style.top = (F.ft + F.fh - 26 * F.p - brand.offsetHeight) + 'px'; }
   };
   addEventListener('resize', () => placeBrand(false));
 
@@ -60,7 +70,9 @@ export function initUI({ slides, onGo }) {
     count.textContent = `${i + 1} / ${slides.length}`;
     Object.entries(imgs).forEach(([k, im]) => im.classList.toggle('on', photoMode && slides[i].photo === k));
     history.replaceState(null, '', '#' + slides[i].id);
-    num.textContent = `${String(i + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    num.querySelector('.by').textContent = slides[i].by || ''; num.classList.toggle('noby', !slides[i].by);
+    { const n = i + 1; setDigit(0, Math.floor(n / 10) % 10); setDigit(1, n % 10); }
+    { const t = slides[i].sec || '', m = t.match(/^(\d+)\s*·\s*(.*)$/); sec.innerHTML = m ? `<b>${m[1]}</b><span>${m[2].replace(/&/g, '&amp;')}</span>` : ''; } sec.classList.toggle('on', !!slides[i].sec);
     requestAnimationFrame(() => placeBrand(show.ran)); show.ran = true;
   };
   const morph = (a, b) => {
