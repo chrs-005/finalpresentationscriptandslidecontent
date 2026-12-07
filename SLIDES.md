@@ -105,17 +105,29 @@ Open questions are marked **⚠ TODO**.
 
 **On screen**
 - Social identity: classmates recognize classmates
-- The protocol must be:
-  - ✓ **Parallel:** the whole class at once
-  - ✓ **Non-transferable:** proves the person, not a phone or login
-  - ✓ **Non-invasive:** no biometrics
-  - ✓ **Non-disruptive:** no standing, speaking or gestures
-  - ✓ **Any seating:** no seat map
+- Specifications: the protocol must be
+  - ✓ **Parallel:** whole class at once, results **≤ 60 s**
+  - ✓ **Non-transferable:** a phone or login alone never counts
+  - ✓ **Non-invasive:** no biometrics, temporary IDs only
+  - ✓ **Non-disruptive:** silent taps, **≤ 2** short photo batches each
+  - ✓ **Any seating:** no seat map or room layout
+- Targets: **≥ 95%** true accepts · **≤ 1%** false accepts · **≥ 90%** usable witnesses (from the midterm report's requirement table, F1–P2)
 
 **Script**
 > "So we rely on social identity: the people around you know who you are. We set ourselves five rules. The protocol must be parallel, non-transferable, non-invasive, non-disruptive, and work with any seating."
 
-**Visual:** continues from slide 6's lecture hall: the hall fades to black, the 17 students nearest the scanned student quickly lift out of their seats into bubbles that form a network of links. No outsider.
+**Visual:** continues from slide 6's lecture hall: the classmates around the scanned student stay seated; links draw between neighbours, then a ✓ pops above each one (classmates vouch for each other).
+
+---
+
+## 7b · Constraints & standards (0:50)
+
+**On screen** (three columns, no graphics)
+- **Technical:** ordinary phones only (no beacons/anchors) · iOS/Android limit background Bluetooth scanning · phones differ by about ±5 dB · capped questions per student per session
+- **Non-technical:** privacy (data only for that session; photos only to assigned reviewers) · consent (students upload their own photo) · fairness ("not seen" ≠ absent; no phone or blocked view → instructor review) · social (no honest-majority assumption; cliques and collusion tested)
+- **Standards:** Bluetooth Core Specification [9] · RFC 9110 [10] (HTTP over TLS) · Lebanese Law 81/2018 [11] (electronic transactions and personal data)
+
+**⚠ TODO:** confirm Law 81/2018 is the right data-protection reference with the advisor.
 
 ---
 
@@ -202,7 +214,7 @@ Open questions are marked **⚠ TODO**.
 ## 13 · So what's the fix? Use every link (1:00)
 
 **On screen**
-- So what's the fix? Use every link.
+- So what's the fix? Use every connection.
 1. **Everyone transmits and listens** at the same time
 2. → a full **matrix of RSSI readings**: who hears whom, and how loud
 3. **Reconstruct the class layout** from it, accurately enough
@@ -216,6 +228,7 @@ Open questions are marked **⚠ TODO**.
 2. On the click, a dBm reading pops up on each link, then the readings fly into a LaTeX-style matrix **R** (rows = listener, columns = transmitter); phones become the row/column labels.
 3. The matrix folds into the reconstructed class layout: estimated positions (dashed = true seat), edges to each phone's loudest neighbours.
 4. Proximity set: p₅ (violet) and its 3 closest classmates are highlighted: "ask p₂, p₃, p₆ about p₅". The step on the left lights up with each click.
+
 
 ---
 
