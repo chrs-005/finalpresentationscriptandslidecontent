@@ -35,7 +35,7 @@ const builders = { hall: S.hallSet, tiles: S.tileSet, stack: S.stackSet, graph: 
 const sets = {};
 for (const [k, f] of Object.entries(builders)) { const s = f(ctx); s.group.visible = false; scene.add(s.group); sets[k] = s; }
 const anchors = { ...sets.hall.anchors, ...(sets.tiles.anchors || {}), ...(sets.skyline.anchors || {}) };
-const K = SLIDES.map(s => ({ set: s.set, p: s.p || {}, fog: s.fog ?? 0.03, drift: s.drift ?? 1, ...s.cam(anchors) }));
+const K = SLIDES.map(s => ({ set: s.set, p: s.p || {}, fog: s.fog ?? 0.03, drift: s.drift ?? 1, ...s.cam(anchors), path: s.path ? s.path(anchors) : null, pathDur: s.pathDur || 10 }));
 
 // ---------------- camera + transitions ----------------
 const dipEl = document.getElementById('flash');
@@ -64,6 +64,12 @@ let animT = 0, settle0 = 0; // animation clock: runs during transitions, then ea
 const snap = document.getElementById('snap'), snapCtx = snap.getContext('2d');
 function camUpdate(now) {
   const t = Math.min(1, (now - tr.t0) / tr.dur), fr = tr.from, to = tr.to; if (!to) return;
+  if (to.path && tr.swapped) {
+    const el = now - tr.t0, P = to.path(Math.min(1, el / to.pathDur)), w = tr.dip ? 1 : Math.min(1, el / 1.4), wb = w * w * (3 - 2 * w);
+    cur.pos.lerpVectors(fr.pos, P.pos, wb); cur.tgt.lerpVectors(fr.tgt, P.tgt, wb); cur.fov = fr.fov + (P.fov - fr.fov) * wb; scene.fog.density = to.fog;
+    if (tr.dip) { const f = Math.min(1, el / 0.55), sm = f * f * (3 - 2 * f); snap.style.opacity = (1 - sm).toFixed(3); snap.style.transform = `scale(${(1 + 0.07 * sm).toFixed(4)})`; snap.style.filter = `blur(${(sm * 8).toFixed(1)}px)`; } else snap.style.opacity = 0;
+    dipEl.style.opacity = 0; return;
+  }
   dipEl.style.opacity = 0;
   if (tr.dip) {
     // cross-scene: freeze the old frame, cross-fade it away while the new scene glides in (no black)
