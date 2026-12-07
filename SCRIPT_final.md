@@ -45,7 +45,7 @@ We need a protocol that is parallel, non-transferable, non-invasive, non-disrupt
 **J** But what if the quiz asks about someone across the hall? You can't verify someone you can't see, so your answer becomes a guess, not evidence.
 
 **Slide 12 · Thue fix: Bluetooth**
-**J** The fix is using Bluetooth to localize the students and reconstruct who sits next to whom. That way, students will only be asked to identify their neighbors, whose faces they can clearly see.
+**J** The fix is using Bluetooth to localize the students and reconstruct who sits next to whom. That way, students will only be asked to identify their neighbors, whose faces they can clearly see. A good system doesn't ask people to be perfect; it asks them only what they can answer well.
 
 **Slide 13 · How one session works**
 **T** Here's one full session. At the start of the semester, every student uploads a photo. *(click)* In class, everyone opens the app. *(click)* The phones hear each other over a short Bluetooth recording. *(click)* On our server, we find who sits near whom. *(click)* Then your neighbours get your photo and are asked: do you see this person? *(click)* They answer yes, not seen, or unsure. *(click)* If at least three classmates answered and at least two said yes, you're marked present. *(click)* If not, we run another round, aimed at the students we're unsure about. *(click)* Anything still unclear goes to the instructor. Nobody is ever marked absent automatically. *(added)*
