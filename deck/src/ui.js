@@ -45,9 +45,13 @@ export function initUI({ slides, onGo }) {
   const num = document.createElement('div'); num.id = 'num';
   const sec = document.createElement('div'); sec.id = 'sec';
   const strip = () => '<span class="dg"><span class="st">' + [0, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0].map(d => `<i>${d}</i>`).join('') + '</span></span>';
-  num.innerHTML = `<span class="by"></span><span class="odo">${strip()}${strip()}</span><span class="tot"> / ${String(slides.length).padStart(2, '0')}</span>`;
+  num.innerHTML = `<span class="by"></span><span class="sep"></span><span class="odo">${strip()}${strip()}</span><span class="tot"> / ${String(slides.length).padStart(2, '0')}</span>`;
   const sts = [...num.querySelectorAll('.st')], dPrev = [null, null];
-  const setDigit = (k, d) => { const el = sts[k], p = dPrev[k]; dPrev[k] = d; const H = 1.25, pos = x => `translateY(${-x * H}em)`;
+  let rowPx = 0; const fitRows = () => { const fs = parseFloat(getComputedStyle(num.querySelector('.odo')).fontSize) || 14; rowPx = Math.round(fs * 1.25);
+    num.querySelectorAll('.dg, .st i, .tot').forEach(e => { e.style.height = rowPx + 'px'; e.style.lineHeight = rowPx + 'px'; });
+    sts.forEach((el, k) => { const d = dPrev[k]; if (d !== null) { el.style.transition = 'none'; el.style.transform = `translateY(${-(d === 0 ? 10 : 10 - d) * rowPx}px)`; } }); };
+  addEventListener('resize', () => requestAnimationFrame(fitRows));
+  const setDigit = (k, d) => { if (!rowPx) fitRows(); const el = sts[k], p = dPrev[k]; dPrev[k] = d; const pos = x => `translateY(${-x * rowPx}px)`;
     if (p === null || p === d) { el.style.transition = 'none'; el.style.transform = pos(d === 0 ? 10 : 10 - d); return; }
     const fwd = (d - p + 10) % 10 <= 5;
     if (fwd && d === 0) { el.style.transition = ''; el.style.transform = pos(0); setTimeout(() => { el.style.transition = 'none'; el.style.transform = pos(10); }, 620); return; }
@@ -69,9 +73,11 @@ export function initUI({ slides, onGo }) {
   const setSec = (t, prevI) => {
     if (t === secKey) return; const old = secKey; secKey = t;
     const fromOutline = prevI !== undefined && slides[prevI] && slides[prevI].id === 'outline' && t;
-    const cur = sec.querySelector('.si');
+    document.querySelectorAll('.secfly').forEach(f => f.remove()); layer.querySelectorAll('.s-outline .outl li').forEach(l => l.style.visibility = '');
+    const all = [...sec.querySelectorAll('.si')], cur = all.filter(e => !e.classList.contains('out')).pop() || null;
+    all.forEach(e => { if (e !== cur) { e.classList.add('out'); clearTimeout(e._rm); e._rm = setTimeout(() => e.remove(), 700); } });
     const nx = document.createElement('div'); nx.className = 'si'; nx.innerHTML = secHTML(t);
-    if (!t) { if (cur) { cur.classList.add('out'); setTimeout(() => cur.remove(), 600); } sec.classList.remove('on'); return; }
+    if (!t) { if (cur) { cur.classList.add('out'); cur._rm = setTimeout(() => cur.remove(), 600); } sec.classList.remove('on'); return; }
     sec.classList.add('on');
     if (fromOutline) {
       const n = +t.match(/^(\d+)/)[1], li = layer.querySelector(`.s-outline .outl li:nth-child(${n})`);
@@ -89,7 +95,7 @@ export function initUI({ slides, onGo }) {
     }
     if (!cur) { sec.appendChild(nx); return; }
     nx.classList.add('pre'); sec.appendChild(nx); void nx.offsetWidth;
-    cur.classList.add('out'); nx.classList.remove('pre'); setTimeout(() => cur.remove(), 700);
+    cur.classList.add('out'); nx.classList.remove('pre'); cur._rm = setTimeout(() => cur.remove(), 700);
   };
   const show = () => {
     layer.querySelectorAll('.slide').forEach(e => e.classList.toggle('on', +e.dataset.i === i));
@@ -97,7 +103,9 @@ export function initUI({ slides, onGo }) {
     count.textContent = `${i + 1} / ${slides.length}`;
     Object.entries(imgs).forEach(([k, im]) => im.classList.toggle('on', photoMode && slides[i].photo === k));
     history.replaceState(null, '', '#' + slides[i].id);
-    num.querySelector('.by').textContent = slides[i].by || ''; num.classList.toggle('noby', !slides[i].by);
+    { const by = num.querySelector('.by'), nb = slides[i].by || ''; num.classList.toggle('noby', !nb);
+      if (by.dataset.v === undefined) { by.textContent = nb; by.dataset.v = nb; }
+      else if (by.dataset.v !== nb) { by.dataset.v = nb; by.classList.add('out'); clearTimeout(by._t); by._t = setTimeout(() => { by.textContent = by.dataset.v; by.classList.remove('out'); }, 260); } }
     { const n = i + 1; setDigit(0, Math.floor(n / 10) % 10); setDigit(1, n % 10); }
     setSec(slides[i].sec || '', show.prevI);
     show.prevI = i;

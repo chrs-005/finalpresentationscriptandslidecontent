@@ -27,7 +27,7 @@ const H = S.helpers(env);
 const loader = new GLTFLoader();
 const parsed = async () => Promise.all(CHARS.map(n => loader.parseAsync(b64(ASSETS[n]), '')));
 const variants = (await parsed()).map(g => bakeSitting(g, 'sit'));
-const raised = (await parsed()).slice(0, 4).map(g => bakeSitting(g, 'raise'));
+const raised = (await parsed()).map(g => bakeSitting(g, 'raise'));
 const prof = bakeSitting((await parsed())[13], 'point');
 const ctx = { H, U, env, variants, raised, prof };
 
@@ -82,7 +82,13 @@ function camUpdate(now) {
     snap.style.opacity = 0;
     const k = ease(t);
     cur.pos.lerpVectors(fr.pos, to.pos, k); cur.pos.y += Math.sin(k * Math.PI) * Math.min(3, fr.pos.distanceTo(to.pos) * 0.15);
-    cur.tgt.lerpVectors(fr.tgt, to.tgt, k); cur.fov = fr.fov + (to.fov - fr.fov) * k;
+    { // rotate the view direction along an arc (slerp) instead of dragging the target point across the scene
+      const d0 = fr.tgt.clone().sub(fr.pos), d1 = to.tgt.clone().sub(to.pos), L0 = d0.length(), L1 = d1.length();
+      if (L0 < 1e-4 || L1 < 1e-4 || t >= 1) cur.tgt.lerpVectors(fr.tgt, to.tgt, t >= 1 ? 1 : k); else {
+      const q = new THREE.Quaternion().setFromUnitVectors(d0.clone().normalize(), d1.clone().normalize()), kr = t * t * (3 - 2 * t);
+      const dir = d0.normalize().applyQuaternion(new THREE.Quaternion().slerp(q, kr));
+      cur.tgt.copy(cur.pos).addScaledVector(dir, L0 + (L1 - L0) * k); } }
+    cur.fov = fr.fov + (to.fov - fr.fov) * k;
     scene.fog.density = fr.fog + (to.fog - fr.fog) * k;
   }
 }
@@ -105,7 +111,7 @@ if (start === 0) { // opening swoop
   cur.pos.set(0, 30, 40); cur.tgt.set(0, 0, -2); cur.fov = 50;
   tr.from = { pos: cur.pos.clone(), tgt: cur.tgt.clone(), fov: 50, fog: 0.015 }; tr.t0 = performance.now() / 1000; tr.dur = 5.5; tr.dip = false;
 }
-const clock = new THREE.Clock();
+const clock = new THREE.Clock(); let driftCur = K[tr.i].drift;
 function frame() {
   const dt = Math.min(0.05, clock.getDelta()), now = performance.now() / 1000;
   const since = now - settle0, rate = SLIDES[tr.i].live ? 1 : Math.max(0, Math.min(1, 1 - (since - 2.6) / 1.4));
@@ -113,7 +119,7 @@ function frame() {
   U.uTime.value = animT;
   camUpdate(now);
   activeSet?.update(animT, dt, camera);
-  const d = K[tr.i].drift;
+  driftCur += (K[tr.i].drift - driftCur) * (1 - Math.exp(-dt * 1.6)); const d = driftCur;
   camera.position.copy(cur.pos).add(new THREE.Vector3(Math.sin(animT * 0.21) * 0.18, Math.sin(animT * 0.17) * 0.1, Math.cos(animT * 0.19) * 0.18).multiplyScalar(d));
   camera.fov = cur.fov; camera.updateProjectionMatrix(); camera.lookAt(cur.tgt);
   bloom.strength += (bloomT.s - bloom.strength) * 0.05; bloom.threshold += (bloomT.th - bloom.threshold) * 0.05;

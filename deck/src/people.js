@@ -49,8 +49,9 @@ export function bakeSitting(gltf, pose = 'sit') {
 }
 
 // Dark clay with neon rim. Per-instance focus; non-focused figures fade to silhouettes when uDim → 1.
-export function clayMaterial(U) {
+export function clayMaterial(U, morph = false) {
   return new THREE.ShaderMaterial({
+    defines: morph ? { MORPH: '' } : {},
     uniforms: {
       uTime: U.uTime, uDim: U.uDim, uSpot: U.uSpot, uSpotOn: U.uSpotOn, uClip: { value: -10 }, uBright: { value: 1 },
       uKey: { value: new THREE.Vector3(-0.4, 0.8, 0.45).normalize() },
@@ -58,8 +59,15 @@ export function clayMaterial(U) {
     vertexShader: `
       attribute float aFocus; attribute float aSeed;
       varying vec3 vW; varying float vFocus; varying float vLY; varying float vSeed;
+      #ifdef MORPH
+      attribute vec3 position2; attribute float aMix;
+      #endif
       void main(){
-        vec4 wp = modelMatrix * instanceMatrix * vec4(position,1.0);
+        vec3 P = position;
+        #ifdef MORPH
+        P = mix(position, position2, aMix);
+        #endif
+        vec4 wp = modelMatrix * instanceMatrix * vec4(P,1.0);
         vW = wp.xyz; vFocus = aFocus; vLY = position.y; vSeed = aSeed;
         gl_Position = projectionMatrix * viewMatrix * wp;
       }`,
